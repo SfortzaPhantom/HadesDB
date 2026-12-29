@@ -24,7 +24,8 @@ class ReleaseTests(unittest.TestCase):
                              'tools/github_release.py', 'data/profiles.json', 'docs/WORKFLOW.md',
                              'Start CDN.cmd', 'Start Server.cmd', 'tools/windows_release.py'):
                     self.assertIn(name, names)
-                for pattern in ('*.py', 'tests/*.py', 'web/*.js', 'web/*.css', 'tools/*.py', 'docs/*.md'):
+                for pattern in ('*.py', 'tests/*.py', 'web/*.js', 'web/*.css', 'tools/*.py', 'docs/*.md',
+                                'Local/*', 'Server/*', 'Netlify/*'):
                     for path in release.ROOT.glob(pattern):
                         self.assertIn(path.relative_to(release.ROOT).as_posix(), names)
                 self.assertIn(b'window.HADES_CDN = null', source.read('public/config.js'))

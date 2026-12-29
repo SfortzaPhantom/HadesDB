@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "netlify": "npm run build && node release.mjs",
+    "netlify": "npm run build && node Netlify/release.mjs",
     "build": "esbuild web/app.js --bundle --format=esm --minify --outdir=public --loader:.woff2=file --legal-comments=eof"
   },
   "dependencies": {

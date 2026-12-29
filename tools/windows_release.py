@@ -163,12 +163,11 @@ def main():
         files.update({'public/' + name: data for name, data in assets.items()})
         files['public/config.js'] = local_config
         for name in source.FILES:
-            if name in ('README.md', 'AGENTS.md') or name.startswith('docs/'):
+            if name in ('README.md', 'AGENTS.md') or name.startswith('docs/') or name.endswith('/README.md'):
                 files[name] = ROOT / name
         write_zip('Hades-Local.zip', files)
     files = {name: ROOT / name for name in source.FILES}
     files.update(licenses(False))
-    files['Start Server.cmd'] = ROOT / 'Start Server.cmd'
     files.update({'client/' + name: data for name, data in assets.items()})
     files['client/config.js'] = b'window.HADES_CDN = "/"\n'
     write_zip('Hades-Server.zip', files)

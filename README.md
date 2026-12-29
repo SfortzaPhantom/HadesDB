@@ -4,11 +4,17 @@ Hades is an unofficial browser for Aether Gazer Global on PC. Explore characters
 
 ## Run from a checkout
 
-- For the local reader on Windows, run `Start Hades.cmd` and select your Global cache in Settings.
-- For a data-only origin, run `Start CDN.cmd` with the Global cache path. To serve the site from the same origin, follow the [server setup](docs/SERVER.md#manual-setup-and-indexes) or use the server package below.
-- For a Git-connected Netlify site, set `HADES_CDN` to the public HTTPS directory containing `api/`. The build publishes `dist/netlify`. See the [deployment guide](docs/DEPLOYMENT.md).
+| Edition | Start here | Shared source |
+| --- | --- | --- |
+| [Local](Local/README.md) | Windows reader and cache selection | `server.py`, `local_settings.py` |
+| [Server](Server/README.md) | Data origin or complete site | `cdn_origin.py`, `cdn_export.py` |
+| [Netlify](Netlify/README.md) | Hosted client with an external CDN | `web/`, `public/`, `netlify.toml` |
+
+All three editions share the browser in `web/` and `public/`. Run build commands from the repository root.
 
 ## Choose a package
+
+Find the three distributions under [GitHub Releases](https://github.com/SfortzaPhantom/HadesDB/releases).
 
 | Archive | Contents | First step |
 | --- | --- | --- |
