@@ -1,0 +1,20 @@
+{
+  "name": "hades",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "netlify": "npm run build && node release.mjs",
+    "build": "esbuild web/app.js --bundle --format=esm --minify --outdir=public --loader:.woff2=file --legal-comments=eof"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.96.0",
+    "mp4-muxer": "5.2.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "gltf-validator": "^2.0.0-dev.3.10"
+  }
+}

@@ -1,0 +1,51 @@
+.eventLibrary{width:min(1400px,93%);margin:0 auto;padding:26px 0 64px}
+.eventGrid,.eventStages,.eventRewards,.eventImages{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,295px),1fr));gap:18px}
+.eventLibrary .filters{margin-bottom:20px}
+.eventLibrary .filters select{max-width:205px}
+.eventTile,.eventStage,.eventReward{background:linear-gradient(145deg,#22263e,#17192a);border:1px solid #343953;border-radius:9px;overflow:hidden}
+.eventTile{display:flex;flex-direction:column;justify-content:start;align-items:stretch;gap:0;min-width:0}
+.eventCover{position:relative;display:grid;place-items:center;aspect-ratio:2.55;overflow:hidden;background:radial-gradient(ellipse at 50% 140%,#516198,#252d53);color:var(--silver)}
+.eventCover img,.eventImages img{width:100%;height:100%;object-fit:cover;position:absolute;transition:transform .35s}
+.eventCover small{position:absolute;bottom:0;left:0;padding:5px 12px;color:#eff4ff;font-size:11px;background:#13172be0;border-top-right-radius:6px;backdrop-filter:blur(8px)}
+.eventInfo{display:flex;flex-direction:column;gap:8px;flex:1;padding:13px 15px 16px}
+.eventTile:hover{border-color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){.eventTile:hover img,.eventImages button:hover img{transform:scale(1.05)}}
+.eventMeta,.eventCounts{display:flex;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim);gap:6px}
+.eventMeta{justify-content:space-between;color:var(--accent)}
+.eventMeta code{color:var(--dim)}
+.eventTile b{font-size:17px;font-weight:720;line-height:1.3;letter-spacing:-.3px;overflow-wrap:anywhere}
+.eventCounts{font-weight:550;margin-top:auto}
+.eventCounts span:not(:first-child):before{content:'·';margin-right:6px;color:var(--rose)}
+.eventHero{isolation:isolate;position:relative;min-height:260px;display:flex;align-items:end;overflow:hidden;background:linear-gradient(140deg,#3b4369,#1d2138);border:1px solid #444961;border-radius:9px}
+.eventHero>img,.eventHero:after{position:absolute;inset:0;z-index:-1;height:100%;width:100%;object-fit:cover;object-position:center 38%}
+.eventHero:after{content:'';background:linear-gradient(90deg,#121528e8,transparent 90%),linear-gradient(0deg,#101325c9,transparent)}
+.eventLead{padding:clamp(20px,3vw,48px);max-width:85%}
+.eventLead h1{font-size:clamp(25px,3vw,46px);margin:10px 0;text-wrap:balance;overflow-wrap:anywhere}
+.eventLead .crumb{color:#c6d9ff}
+.eventLead .eventCounts{color:#f5f6ff;margin:8px 0 20px;font-size:14px}
+.eventLead .soft,.eventBlock .soft{height:auto;min-height:36px;white-space:normal;padding:5px 12px}
+.eventTop{margin-bottom:18px}
+.eventBlock h2{margin:28px 0 14px}
+.eventBlock .sceneRow b{margin-bottom:5px}
+.eventBlock .sceneRow small{font-size:13px;max-width:95ch}
+.eventDescription{font-size:15px;max-width:90ch;white-space:pre-line}
+.eventStages{grid-template-columns:repeat(auto-fill,minmax(min(100%,385px),1fr))}
+.eventStage,.eventReward{display:flex;gap:12px;padding:12px;align-items:center}
+.eventStage b,.eventReward small{display:block;overflow-wrap:anywhere}
+.eventStage p{margin:5px 0;white-space:pre-line}
+.eventStage img{width:26%;max-height:120px;object-fit:contain}
+.eventRewards{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.eventReward img{width:48px;height:48px;object-fit:contain}
+.eventImages{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.eventImages button{aspect-ratio:2.1;position:relative;overflow:hidden;border-radius:6px;background:#252943}
+.eventBlock .chips>span{padding:7px 12px;background:var(--soft);border-radius:5px;color:var(--silver)}
+.eventTasks>div{border-bottom:1px solid var(--line);padding:13px 0}
+.eventTasks p{margin:5px 0}
+.eventTasks small{color:var(--accent)}
+@media(max-width:1160px){header nav{gap:7px}header nav button{gap:5px;font-size:12px}}
+@media(max-width:1100px){header nav button span{display:none}header nav button{padding:0 6px}}
+@media(max-width:760px){.eventLibrary .filters select{flex:auto;max-width:none}.eventLibrary .filters .search{min-width:100%}.eventGrid{gap:12px}.eventLead{max-width:100%}.eventImages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){header nav{gap:0}header nav button{padding:0 5px}header .brand b{display:none}}
+@media(max-width:475px){header .brand{display:none!important}header .divider{display:none}header #help{display:none}}
+@media(max-width:400px){header nav button{padding:0 4px}header nav button svg{width:17px}}
+@media(max-width:355px){header nav button{padding:0 3px}header nav button svg{width:16px}header #browse{display:none}}

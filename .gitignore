@@ -1,0 +1,27 @@
+.venv/
+.cache/
+node_modules/
+__pycache__/
+*.pyc
+public/app.js
+public/app.css
+public/*.woff2
+*.log
+dist/
+movies/
+audio/
+/Alpha Persei EN/
+/Alpha Persei Global/
+/Global/
+/docs/reports/
+/data/story_assets.json
+*.bytes
+*.originals.jsonl
+*.usm
+*.ys
+*.acb
+*.awb
+*.db
+.env
+.env.*
+.netlify/

@@ -1,0 +1,3098 @@
+[
+  {
+    "id": "1",
+    "name": "Saintess' Banner",
+    "effect": "Additional ATK +180.",
+    "path": "textureconfig/equip/icon_l/1.ys",
+    "images": [
+      "textureconfig/equip/icon_l/1.ys",
+      "textures/equip/portrait/1.ys",
+      "textureconfig/equip/icon_s/1.ys",
+      "textures/equip/icon/1.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Max HP +8%"
+      ],
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "DEF +4%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Max HP +8%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "2",
+    "name": "Lance of Destruction",
+    "effect": "Ultimate damage +10%.",
+    "path": "textureconfig/equip/icon_l/2.ys",
+    "images": [
+      "textureconfig/equip/icon_l/2.ys",
+      "textures/equip/portrait/2.ys",
+      "textureconfig/equip/icon_s/2.ys",
+      "textures/equip/icon/2.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Max HP +8%"
+      ],
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "DEF +4%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Max HP +8%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "3",
+    "name": "Envoy of Valhalla",
+    "effect": "Additional HP +900.",
+    "path": "textureconfig/equip/icon_l/3.ys",
+    "images": [
+      "textureconfig/equip/icon_l/3.ys",
+      "textures/equip/icon/3.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Max HP +8%"
+      ],
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "DEF +4%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Max HP +8%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "4",
+    "name": "Orpheus' Harp",
+    "effect": "Additional DEF +60.",
+    "path": "textures/equip/portrait/4.ys",
+    "images": [
+      "textures/equip/portrait/4.ys",
+      "textureconfig/equip/icon_s/4.ys",
+      "textures/equip/icon/4.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Max HP +8%"
+      ],
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "DEF +4%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Max HP +8%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "5",
+    "name": "Witch's Judgment",
+    "effect": "Direct damage +35% against targets below 40% HP.",
+    "path": "textures/equip/icon/5.ys",
+    "images": [
+      "textures/equip/icon/5.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "DMG taken from Elites and Bosses -2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "DEF +4%",
+        "DMG to humanoid enemies +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to AGI Mechas +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Visbanes +2.5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "6",
+    "name": "Hippocratic Oath",
+    "effect": "Healing +10%, with an extra 30% for targets below 40% HP.",
+    "path": "textureconfig/equip/icon_s/6.ys",
+    "images": [
+      "textureconfig/equip/icon_s/6.ys",
+      "textures/equip/icon/6.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Healing effects +5%"
+      ],
+      [
+        "ATK +4%",
+        "Healing effects +5%"
+      ],
+      [
+        "ATK +4%",
+        "Healing received +5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken from humanoid enemies -2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG taken from AGI Mechas -2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG taken from Visbanes -2.5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "7",
+    "name": "Blazing Scarab",
+    "effect": "Hits have a 30% chance to scorch nearby enemies for 10s. Cooldown 15s.",
+    "path": "textures/equip/portrait/7.ys",
+    "images": [
+      "textures/equip/portrait/7.ys",
+      "textureconfig/equip/icon_s/7.ys",
+      "textures/equip/icon/7.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "DEF +4%",
+        "DMG to humanoid enemies +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to AGI Mechas +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Visbanes +2.5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "8",
+    "name": "Mythic Warriors",
+    "effect": "Physical damage +5%. Physical skill and ultimate hits build five stacks of 2% Physical damage.",
+    "path": "textureconfig/equip/icon_l/8.ys",
+    "images": [
+      "textureconfig/equip/icon_l/8.ys",
+      "textures/equip/portrait/8.ys",
+      "textureconfig/equip/icon_s/8.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Physical DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Physical DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "9",
+    "name": "Lightning Cutter",
+    "effect": "Thunder damage +10%. Skill and ultimate hits call a bolt for 90% ATK every 5s.",
+    "path": "textureconfig/equip/icon_l/9.ys",
+    "images": [
+      "textureconfig/equip/icon_l/9.ys",
+      "textures/equip/portrait/9.ys",
+      "textureconfig/equip/icon_s/9.ys",
+      "textures/equip/icon/9.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Thunder DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Thunder DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "10",
+    "name": "Obelisk of Light",
+    "effect": "Light damage +10%. Skill hits debuff nearby enemies, cutting Light resistance and ATK by 5% for 10s.",
+    "path": "textureconfig/equip/icon_l/10.ys",
+    "images": [
+      "textureconfig/equip/icon_l/10.ys",
+      "textures/equip/portrait/10.ys",
+      "textureconfig/equip/icon_s/10.ys",
+      "textures/equip/icon/10.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Light DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Light DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "11",
+    "name": "Gale Sovereign",
+    "effect": "Wind damage +10%, plus 5% per visible skill or ultimate on cooldown.",
+    "path": "textureconfig/equip/icon_l/11.ys",
+    "images": [
+      "textureconfig/equip/icon_l/11.ys",
+      "textures/equip/portrait/11.ys",
+      "textureconfig/equip/icon_s/11.ys",
+      "textures/equip/icon/11.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Wind DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Wind DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "12",
+    "name": "Vanargand's Seal",
+    "effect": "Ice damage +10%. Ice skills and ultimates gain 20% crit damage, with a further 40% against frozen targets.",
+    "path": "textures/equip/portrait/12.ys",
+    "images": [
+      "textures/equip/portrait/12.ys",
+      "textures/equip/icon/12.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Ice DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Ice DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "13",
+    "name": "Dark Plague",
+    "effect": "Shadow damage +10%. Shadow hits add damage that bypasses DEF.",
+    "path": "textureconfig/equip/icon_l/13.ys",
+    "images": [
+      "textureconfig/equip/icon_l/13.ys",
+      "textures/equip/portrait/13.ys",
+      "textureconfig/equip/icon_s/13.ys",
+      "textures/equip/icon/13.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Shadow DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Shadow DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "14",
+    "name": "Mermaid's Tear",
+    "effect": "Water damage +10%. Hits cut Water resistance by 5% for 10s. Hitting a weakened target raises crit rate.",
+    "path": "textureconfig/equip/icon_l/14.ys",
+    "images": [
+      "textureconfig/equip/icon_l/14.ys",
+      "textures/equip/portrait/14.ys",
+      "textureconfig/equip/icon_s/14.ys",
+      "textures/equip/icon/14.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Water DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Water DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "15",
+    "name": "Prometheus' Flame",
+    "effect": "Fire damage +10%. Each defeat adds 10% Fire damage for 10s, up to three stacks.",
+    "path": "textureconfig/equip/icon_l/15.ys",
+    "images": [
+      "textureconfig/equip/icon_l/15.ys",
+      "textures/equip/portrait/15.ys",
+      "textureconfig/equip/icon_s/15.ys",
+      "textures/equip/icon/15.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Fire DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Fire DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "16",
+    "name": "Sword of Roland",
+    "effect": "Modified Mode grants 50% extra damage.",
+    "path": "textureconfig/equip/icon_l/16.ys",
+    "images": [
+      "textureconfig/equip/icon_l/16.ys",
+      "textures/equip/portrait/16.ys",
+      "textureconfig/equip/icon_s/16.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Mod Index Multiplier +5%"
+      ],
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Mod Index Multiplier +5%"
+      ],
+      [
+        "ATK +4%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "17",
+    "name": "Golden Fleece",
+    "effect": "At Omega, crit damage rises by 35%.",
+    "path": "textureconfig/equip/icon_l/17.ys",
+    "images": [
+      "textureconfig/equip/icon_l/17.ys",
+      "textures/equip/portrait/17.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Rating gain rate +5%"
+      ],
+      [
+        "Max HP +8%",
+        "Crit Rate +4%"
+      ],
+      [
+        "DEF +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "ATK +4%",
+        "Rating gain rate +5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "18",
+    "name": "Swordsman's Creed",
+    "effect": "A dodge effect grants 75% crit rate for 3s.",
+    "path": "textureconfig/equip/icon_l/18.ys",
+    "images": [
+      "textureconfig/equip/icon_l/18.ys",
+      "textures/equip/portrait/18.ys",
+      "textureconfig/equip/icon_s/18.ys",
+      "textures/equip/icon/18.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Dodge Energy recovery speed +10%"
+      ],
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Dodge Energy cost -5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Dodge effect CD -1s"
+      ],
+      [
+        "ATK +4%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "19",
+    "name": "Griffins' Pride",
+    "effect": "Each Modifying Level adds 3% crit rate, capped at 15%.",
+    "path": "textureconfig/equip/icon_s/19.ys",
+    "images": [
+      "textureconfig/equip/icon_s/19.ys",
+      "textures/equip/icon/19.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Rating gain rate +5%"
+      ],
+      [
+        "Max HP +8%",
+        "Crit Rate +4%"
+      ],
+      [
+        "DEF +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "ATK +4%",
+        "Rating gain rate +5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "20",
+    "name": "Nibelungenlied",
+    "effect": "Ultimates charge 30% faster and deal 30% extra damage.",
+    "path": "textureconfig/equip/icon_l/20.ys",
+    "images": [
+      "textureconfig/equip/icon_l/20.ys",
+      "textures/equip/portrait/20.ys",
+      "textureconfig/equip/icon_s/20.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "DMG to humanoid enemies +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to AGI Mechas +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG to Visbanes +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Ultimate Skill charge speed +5%"
+      ],
+      [
+        "ATK +4%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "21",
+    "name": "Fountain of Youth",
+    "effect": "Max HP +20%. Recovers 2% HP every 10s.",
+    "path": "textureconfig/equip/icon_l/21.ys",
+    "images": [
+      "textureconfig/equip/icon_l/21.ys",
+      "textures/equip/portrait/21.ys",
+      "textureconfig/equip/icon_s/21.ys",
+      "textures/equip/icon/21.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "DMG taken from humanoid enemies -2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG taken from AGI Mechas -2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken from Visbanes -2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Healing received +5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "22",
+    "name": "Calydonian Rage",
+    "effect": "Rage users gain 10% skill damage. Each Modifying Level speeds up Rage gain by 7%, up to 35%.",
+    "path": "textureconfig/equip/icon_l/22.ys",
+    "images": [
+      "textureconfig/equip/icon_l/22.ys",
+      "textures/equip/portrait/22.ys",
+      "textureconfig/equip/icon_s/22.ys",
+      "textures/equip/icon/22.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "23",
+    "name": "Jörmungandr",
+    "effect": "Spending Energy can restore 35% of capacity. Each point spent adds 1% to the chance.",
+    "path": "textureconfig/equip/icon_l/23.ys",
+    "images": [
+      "textureconfig/equip/icon_l/23.ys",
+      "textures/equip/portrait/23.ys",
+      "textureconfig/equip/icon_s/23.ys",
+      "textures/equip/icon/23.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "24",
+    "name": "Cupbearer of the Gods",
+    "effect": "Spending Traces can refund them and grant 18% ATK for 10s. Skill and ultimate casts raise the chance.",
+    "path": "textureconfig/equip/icon_l/24.ys",
+    "images": [
+      "textureconfig/equip/icon_l/24.ys",
+      "textures/equip/portrait/24.ys",
+      "textureconfig/equip/icon_s/24.ys",
+      "textures/equip/icon/24.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "25",
+    "name": "Ship of Theseus",
+    "effect": "Spending Divine Grace grants 15% crit rate for 3s, then refunds 10% of the triggering cost.",
+    "path": "textureconfig/equip/icon_l/25.ys",
+    "images": [
+      "textureconfig/equip/icon_l/25.ys",
+      "textures/equip/portrait/25.ys",
+      "textureconfig/equip/icon_s/25.ys",
+      "textures/equip/icon/25.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "26",
+    "name": "Spartan Battlecry",
+    "effect": "Rage users gain 10% skill damage and spend 20% less Rage.",
+    "path": "textureconfig/equip/icon_l/26.ys",
+    "images": [
+      "textureconfig/equip/icon_l/26.ys",
+      "textures/equip/portrait/26.ys",
+      "textureconfig/equip/icon_s/26.ys",
+      "textures/equip/icon/26.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "27",
+    "name": "Alexander's Conquest",
+    "effect": "Energy capacity +30. Hits restore 1 Energy at most once per second.",
+    "path": "textureconfig/equip/icon_l/27.ys",
+    "images": [
+      "textureconfig/equip/icon_l/27.ys",
+      "textures/equip/portrait/27.ys",
+      "textureconfig/equip/icon_s/27.ys",
+      "textures/equip/icon/27.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "28",
+    "name": "Moon Drifter",
+    "effect": "Trace users gain 10% skill damage. Skill and ultimate hits have a 30% chance to add one Trace every 10s.",
+    "path": "textureconfig/equip/icon_l/28.ys",
+    "images": [
+      "textureconfig/equip/icon_l/28.ys",
+      "textures/equip/portrait/28.ys",
+      "textures/equip/icon/28.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "29",
+    "name": "Philosopher's Fantasies",
+    "effect": "Divine Grace users gain 10% skill damage and recover 1 Divine Grace per second.",
+    "path": "textureconfig/equip/icon_l/29.ys",
+    "images": [
+      "textureconfig/equip/icon_l/29.ys",
+      "textureconfig/equip/icon_s/29.ys",
+      "textures/equip/icon/29.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "30",
+    "name": "Eljudnir",
+    "effect": "Each skill or ultimate builds a stack of 4% direct Shadow damage, up to five. Taking a hit temporarily doubles the bonus.",
+    "path": "textureconfig/equip/icon_l/30.ys",
+    "images": [
+      "textureconfig/equip/icon_l/30.ys",
+      "textures/equip/portrait/30.ys",
+      "textureconfig/equip/icon_s/30.ys",
+      "textures/equip/icon/30.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Shadow DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "Skill DMG +2.5%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Shadow DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "31",
+    "name": "Virgo's Meteor",
+    "effect": "Triggering Zero Time cuts 1.5s off current skill and ultimate cooldowns.",
+    "path": "textureconfig/equip/icon_l/31.ys",
+    "images": [
+      "textureconfig/equip/icon_l/31.ys",
+      "textures/equip/portrait/31.ys",
+      "textureconfig/equip/icon_s/31.ys",
+      "textures/equip/icon/31.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "32",
+    "name": "Iceberg",
+    "effect": "Skill and ultimate hits cut Ice resistance for 8s. The penalty is stronger on control-resistant targets.",
+    "path": "textureconfig/equip/icon_l/32.ys",
+    "images": [
+      "textureconfig/equip/icon_l/32.ys",
+      "textures/equip/portrait/32.ys",
+      "textureconfig/equip/icon_s/32.ys",
+      "textures/equip/icon/32.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Ice DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "Skill DMG +2.5%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Ice DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "33",
+    "name": "Jonah's Echo",
+    "effect": "Healing +10%. Healed allies also gain damage for 6s, scaling with the healer's bonus.",
+    "path": "textureconfig/equip/icon_l/33.ys",
+    "images": [
+      "textureconfig/equip/icon_l/33.ys",
+      "textureconfig/equip/icon_s/33.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Healing effects +5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG taken from AGI Mechas -2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken from Visbanes -2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Healing effects +5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "34",
+    "name": "Acheron's Obol",
+    "effect": "Divine Grace gains build ATK. Spending or restoring it builds crit damage. Both bonuses stack three times for 5s.",
+    "path": "textureconfig/equip/icon_l/34.ys",
+    "images": [
+      "textureconfig/equip/icon_l/34.ys",
+      "textureconfig/equip/icon_s/34.ys",
+      "textures/equip/icon/34.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "35",
+    "name": "Feather of the Pacifier",
+    "effect": "Spending Rage grants 3% ATK and accelerates Rage generation by 8%, up to five stacks.",
+    "path": "textureconfig/equip/icon_l/35.ys",
+    "images": [
+      "textureconfig/equip/icon_l/35.ys",
+      "textures/equip/portrait/35.ys",
+      "textureconfig/equip/icon_s/35.ys",
+      "textures/equip/icon/35.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "36",
+    "name": "Ambush of the Owl",
+    "effect": "Melee damage +10%. Normal hits boost skills, while skills and ultimates boost normal attacks.",
+    "path": "textureconfig/equip/icon_l/36.ys",
+    "images": [
+      "textureconfig/equip/icon_l/36.ys",
+      "textures/equip/portrait/36.ys",
+      "textureconfig/equip/icon_s/36.ys",
+      "textures/equip/icon/36.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "Max HP +8%",
+        "Crit Rate +4%"
+      ],
+      [
+        "DEF +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "37",
+    "name": "Decree of the Waves",
+    "effect": "Skill hits can generate a Trace. Normal hits boost ATK, and a skill hit soon after spending Traces raises crit damage.",
+    "path": "textureconfig/equip/icon_l/37.ys",
+    "images": [
+      "textureconfig/equip/icon_l/37.ys",
+      "textures/equip/portrait/37.ys",
+      "textureconfig/equip/icon_s/37.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "38",
+    "name": "Song of the Victor",
+    "effect": "Energy recovers 20% faster. Ready skills and ultimates boost recovery further, especially at 60 Energy or less.",
+    "path": "textureconfig/equip/icon_l/38.ys",
+    "images": [
+      "textureconfig/equip/icon_l/38.ys",
+      "textures/equip/portrait/38.ys",
+      "textureconfig/equip/icon_s/38.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "39",
+    "name": "Scale of Maat",
+    "effect": "Ultimate damage +30%. Skill hits build up to three ATK stacks and grant extra damage at the cap.",
+    "path": "textureconfig/equip/icon_l/39.ys",
+    "images": [
+      "textureconfig/equip/icon_l/39.ys",
+      "textures/equip/icon/39.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill charge speed +5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "DEF +4%",
+        "Ultimate Skill charge speed +5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill charge speed +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "40",
+    "name": "Eternal Chariot",
+    "effect": "Thunder damage +5%. Emptying a Thunder user's resource bar boosts skills for 2s based on the last amount spent.",
+    "path": "textureconfig/equip/icon_l/40.ys",
+    "images": [
+      "textureconfig/equip/icon_l/40.ys",
+      "textures/equip/icon/40.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Thunder DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "Skill DMG +2.5%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Thunder DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "41",
+    "name": "Peacekeeper's Blessing",
+    "effect": "Skill damage +10% and ultimate charge speed +20%. Enhancing an ally's ultimate damage triggers Blessing.",
+    "path": "textureconfig/equip/icon_l/41.ys",
+    "images": [
+      "textureconfig/equip/icon_l/41.ys",
+      "textures/equip/portrait/41.ys",
+      "textureconfig/equip/icon_s/41.ys",
+      "textures/equip/icon/41.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "42",
+    "name": "Immortal Blackbird",
+    "effect": "Max HP +20% and crit rate +5% while shielded. Granting shields buffs the recipient's ATK and normal attacks.",
+    "path": "textureconfig/equip/icon_l/42.ys",
+    "images": [
+      "textureconfig/equip/icon_l/42.ys",
+      "textures/equip/portrait/42.ys",
+      "textureconfig/equip/icon_s/42.ys",
+      "textures/equip/icon/42.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken from humanoid enemies -2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG taken from AGI Mechas -2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG taken from Visbanes -2.5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "43",
+    "name": "Primordial Sun",
+    "effect": "Fire damage +10% and direct Fire crit damage +30%.",
+    "path": "textures/equip/portrait/43.ys",
+    "images": [
+      "textures/equip/portrait/43.ys",
+      "textureconfig/equip/icon_s/43.ys",
+      "textures/equip/icon/43.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Fire DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Fire DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "44",
+    "name": "Dragon of the Desolate Sea",
+    "effect": "Wind damage +10%. Thunder hits can grant 15% crit rate. Direct Wind and Thunder hits gain damage.",
+    "path": "textureconfig/equip/icon_l/44.ys",
+    "images": [
+      "textureconfig/equip/icon_l/44.ys",
+      "textures/equip/portrait/44.ys",
+      "textureconfig/equip/icon_s/44.ys",
+      "textures/equip/icon/44.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Wind DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Wind DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "45",
+    "name": "Ruler of the Heavens",
+    "effect": "Ranged damage +10%. Normal hits boost skills, while skills and ultimates boost normal attacks.",
+    "path": "textureconfig/equip/icon_l/45.ys",
+    "images": [
+      "textureconfig/equip/icon_l/45.ys",
+      "textureconfig/equip/icon_s/45.ys",
+      "textures/equip/icon/45.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "Max HP +8%",
+        "Crit Rate +4%"
+      ],
+      [
+        "DEF +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "46",
+    "name": "Pixiu's Fortunes",
+    "effect": "Wind hits cut Wind resistance by 10% for 8s. Wind damage buffs grant extra direct crit rate.",
+    "path": "textures/equip/portrait/46.ys",
+    "images": [
+      "textures/equip/portrait/46.ys",
+      "textureconfig/equip/icon_s/46.ys",
+      "textures/equip/icon/46.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Wind DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Wind DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "47",
+    "name": "Barren Flower",
+    "effect": "Wind damage +10% and direct Wind skill damage +20%.",
+    "path": "textureconfig/equip/icon_l/47.ys",
+    "images": [
+      "textureconfig/equip/icon_l/47.ys",
+      "textures/equip/portrait/47.ys",
+      "textureconfig/equip/icon_s/47.ys",
+      "textures/equip/icon/47.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Wind DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Wind DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "48",
+    "name": "The Story Ends Here",
+    "effect": "Ice hits lower Ice resistance by 10% for 8s. Ice skills can give the team 8% crit rate for 12s.",
+    "path": "textureconfig/equip/icon_l/48.ys",
+    "images": [
+      "textureconfig/equip/icon_l/48.ys",
+      "textures/equip/portrait/48.ys",
+      "textureconfig/equip/icon_s/48.ys",
+      "textures/equip/icon/48.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Ice DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Ice DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "49",
+    "name": "The Boundary of No Return",
+    "effect": "Ice damage +10% and direct Ice crit damage +15%. Self-healing or a dodge effect boosts direct Ice skill damage.",
+    "path": "textureconfig/equip/icon_l/49.ys",
+    "images": [
+      "textureconfig/equip/icon_l/49.ys",
+      "textures/equip/icon/49.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Ice DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Ice DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "50",
+    "name": "Undying Embers",
+    "effect": "Fire damage +7%, with extra direct Fire damage below half HP. Building ten Embers grants ATK and crit rate for 10s.",
+    "path": "textures/equip/portrait/50.ys",
+    "images": [
+      "textures/equip/portrait/50.ys",
+      "textureconfig/equip/icon_s/50.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Fire DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "Skill DMG +2.5%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Fire DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "51",
+    "name": "Vastness of Heaven",
+    "effect": "Light damage +10%. Light skill hits stack 2.5% skill damage for 9s, up to nine times.",
+    "path": "textures/equip/portrait/51.ys",
+    "images": [
+      "textures/equip/portrait/51.ys",
+      "textures/equip/icon/51.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Light DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Light DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "52",
+    "name": "Undercurrent of the Depths",
+    "effect": "Water damage +10% and direct Water crit damage +30%.",
+    "path": "textureconfig/equip/icon_l/52.ys",
+    "images": [
+      "textureconfig/equip/icon_l/52.ys",
+      "textures/equip/portrait/52.ys",
+      "textureconfig/equip/icon_s/52.ys",
+      "textures/equip/icon/52.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Water DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Water DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "53",
+    "name": "Feathers in the Storm",
+    "effect": "Thunder damage +10%. Thunder skill hits stack 7.5% skill damage for 7s, up to three times.",
+    "path": "textureconfig/equip/icon_l/53.ys",
+    "images": [
+      "textureconfig/equip/icon_l/53.ys",
+      "textures/equip/portrait/53.ys",
+      "textures/equip/icon/53.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Thunder DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Thunder DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "54",
+    "name": "Battle Cry of the Wild Sands",
+    "effect": "Physical hits lower Physical resistance by 10% for 8s. Physical skills can give the team 8% crit rate for 12s.",
+    "path": "textureconfig/equip/icon_l/54.ys",
+    "images": [
+      "textureconfig/equip/icon_l/54.ys",
+      "textures/equip/portrait/54.ys",
+      "textures/equip/icon/54.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Physical DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Physical DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "55",
+    "name": "Crescent Moon's Guidance",
+    "effect": "Physical damage +9%. Resource gains build up to 30 New Moon stacks, each boosting direct Physical skill damage.",
+    "path": "textureconfig/equip/icon_s/55.ys",
+    "images": [
+      "textureconfig/equip/icon_s/55.ys",
+      "textures/equip/icon/55.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Physical DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Physical DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "56",
+    "name": "Cycle of Time",
+    "effect": "ATK +7% and Mod Index multiplier +20%, with Unyielding. At 200% multiplier or higher, hits buff skills and crit damage.",
+    "path": "textureconfig/equip/icon_l/56.ys",
+    "images": [
+      "textureconfig/equip/icon_l/56.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "Max HP +8%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Crit Rate +4%"
+      ],
+      [
+        "Max HP +8%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "57",
+    "name": "Doorway to Dreams",
+    "effect": "Shadow hits boost the team's Shadow damage by 10% for 8s. Resistance reductions can boost direct Shadow crit rate.",
+    "path": "textureconfig/equip/icon_l/57.ys",
+    "images": [
+      "textureconfig/equip/icon_l/57.ys",
+      "textureconfig/equip/icon_s/57.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Shadow DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Shadow DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "58",
+    "name": "Mooncrown",
+    "effect": "Shadow damage +10% and direct Shadow skill damage +20%.",
+    "path": "textureconfig/equip/icon_l/58.ys",
+    "images": [
+      "textureconfig/equip/icon_l/58.ys",
+      "textureconfig/equip/icon_s/58.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Shadow DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Shadow DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "59",
+    "name": "Grove Whispers",
+    "effect": "Physical damage +10% and direct Physical crit damage +30%.",
+    "path": "textureconfig/equip/icon_l/59.ys",
+    "images": [
+      "textureconfig/equip/icon_l/59.ys",
+      "textureconfig/equip/icon_s/59.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Physical DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Physical DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "60",
+    "name": "Whole Truth",
+    "effect": "Normal hits boost skill damage. Solo ultimates boost crit damage, while skillchains boost ultimate damage.",
+    "path": "textureconfig/equip/icon_l/60.ys",
+    "images": [
+      "textureconfig/equip/icon_l/60.ys",
+      "textureconfig/equip/icon_s/60.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "61",
+    "name": "Final Calamity",
+    "effect": "Thunder hits cut Thunder resistance by 10% for 8s. Thunder damage buffs grant extra direct crit rate.",
+    "path": "textureconfig/equip/icon_s/61.ys",
+    "images": [
+      "textureconfig/equip/icon_s/61.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Thunder DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Thunder DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "62",
+    "name": "Frozen Embrace",
+    "effect": "Wind damage +10% and direct Wind crit damage +15%. Breaking a skillchain buffs skills.",
+    "path": "textureconfig/equip/icon_s/62.ys",
+    "images": [
+      "textureconfig/equip/icon_s/62.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Wind DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Wind DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "63",
+    "name": "The Lingering Shadow",
+    "effect": "Rage users gain 10% skill damage and 15% faster Rage recovery. Spending at least 30 Rage boosts crit damage for 10s.",
+    "path": "textureconfig/equip/icon_l/63.ys",
+    "images": [
+      "textureconfig/equip/icon_l/63.ys",
+      "textureconfig/equip/icon_s/63.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "64",
+    "name": "Lingering Sound",
+    "effect": "Water hits buff team Water damage by 10% for 8s. Water skills can grant 8% team crit rate for 12s.",
+    "path": "textureconfig/equip/icon_l/64.ys",
+    "images": [
+      "textureconfig/equip/icon_l/64.ys",
+      "textureconfig/equip/icon_s/64.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Water DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Water DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "65",
+    "name": "Guardian's Whispers",
+    "effect": "Trace users gain 10% skill damage. Trace gains build ATK and spending or restoring Traces builds crit damage.",
+    "path": "textureconfig/equip/icon_l/65.ys",
+    "images": [
+      "textureconfig/equip/icon_l/65.ys",
+      "textureconfig/equip/icon_s/65.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "66",
+    "name": "Myriad Tomes of Enlightenment",
+    "effect": "Crit rate +5% and ultimate charge speed +20%. Blocking grants 10% ATK and 35% crit damage for 12.5s.",
+    "path": "textureconfig/equip/icon_l/66.ys",
+    "images": [
+      "textureconfig/equip/icon_l/66.ys",
+      "textureconfig/equip/icon_s/66.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "Max HP +8%",
+        "Crit Rate +4%"
+      ],
+      [
+        "DEF +4%",
+        "Crit DMG +8%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "67",
+    "name": "Royal Favor",
+    "effect": "Energy users gain 10% skill damage, 20 extra capacity and 20 starting Energy. Recovering from zero can grant 45 more.",
+    "path": "textureconfig/equip/icon_l/67.ys",
+    "images": [
+      "textureconfig/equip/icon_l/67.ys",
+      "textureconfig/equip/icon_s/67.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "68",
+    "name": "Silent Tome",
+    "effect": "All attribute damage +15%. Hope Skuld also grants the team leader 15% independent damage.",
+    "path": "textureconfig/equip/icon_l/68.ys",
+    "images": [
+      "textureconfig/equip/icon_l/68.ys",
+      "textureconfig/equip/icon_s/68.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "69",
+    "name": "Resurrection Rite",
+    "effect": "Light hits buff team Light damage by 10% for 8s. Reducing Light resistance can raise direct Light crit rate.",
+    "path": "textureconfig/equip/icon_l/69.ys",
+    "images": [
+      "textureconfig/equip/icon_l/69.ys",
+      "textureconfig/equip/icon_s/69.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Light DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Light DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "70",
+    "name": "Warriors' Blessing",
+    "effect": "Attribute damage +10%. God Eaters also gain ATK, faster ultimate charging and more ultimate damage.",
+    "path": "textureconfig/equip/icon_l/70.ys",
+    "images": [
+      "textureconfig/equip/icon_l/70.ys",
+      "textureconfig/equip/icon_s/70.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "71",
+    "name": "Bloody Bullet Marks",
+    "effect": "Skill damage +10%. God Eaters also gain crit rate, normal attack damage and overall damage.",
+    "path": "textureconfig/equip/icon_l/71.ys",
+    "images": [
+      "textureconfig/equip/icon_l/71.ys",
+      "textureconfig/equip/icon_s/71.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "72",
+    "name": "Fading Truth",
+    "effect": "Shadow damage +10% and direct Shadow normal attack damage +25%. Skillchains buff Shadow allies' ATK.",
+    "path": "textureconfig/equip/icon_l/72.ys",
+    "images": [
+      "textureconfig/equip/icon_l/72.ys",
+      "textureconfig/equip/icon_s/72.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Shadow DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Shadow DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "73",
+    "name": "Consuming Flames",
+    "effect": "Fire hits buff team Fire damage by 10% for 8s. Fire skills can grant 8% team crit rate for 12s.",
+    "path": "textureconfig/equip/icon_l/73.ys",
+    "images": [
+      "textureconfig/equip/icon_l/73.ys",
+      "textureconfig/equip/icon_s/73.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Fire DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Fire DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "74",
+    "name": "City of the Dead",
+    "effect": "Ice damage +10%. Ice skill hits build up to seven stacks of 2.5% normal and skill damage.",
+    "path": "textureconfig/equip/icon_l/74.ys",
+    "images": [
+      "textureconfig/equip/icon_l/74.ys",
+      "textureconfig/equip/icon_s/74.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Ice DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Ice DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "75",
+    "name": "Cinder Wings of the Undying King",
+    "effect": "All attribute damage +10%. Users without combat resources also gain damage and can boost crit damage with ultimates.",
+    "path": "textureconfig/equip/icon_l/75.ys",
+    "images": [
+      "textureconfig/equip/icon_l/75.ys",
+      "textureconfig/equip/icon_s/75.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "76",
+    "name": "Ferryman of the Dead",
+    "effect": "Water damage +10%. Water users stack ATK by spending resources, gaining 24% direct crit damage at 20 stacks.",
+    "path": "textureconfig/equip/icon_s/76.ys",
+    "images": [
+      "textureconfig/equip/icon_s/76.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Water DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "Skill DMG +2.5%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Water DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "77",
+    "name": "Innocent Sinner",
+    "effect": "Divine Grace users gain 10% skill damage. Gains above 10 Divine Grace build crit damage stacks.",
+    "path": "textureconfig/equip/icon_s/77.ys",
+    "images": [
+      "textureconfig/equip/icon_s/77.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "DEF +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Ultimate Skill DMG +10%"
+      ],
+      [
+        "Crit DMG +8%",
+        "Ultimate Skill DMG +10%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "78",
+    "name": "Dawn on the Astral Path",
+    "effect": "Harmony users gain 10% skill damage. Reaching 100 Harmony boosts crit damage and 120 grants independent damage.",
+    "path": "textureconfig/equip/icon_s/78.ys",
+    "images": [
+      "textureconfig/equip/icon_s/78.ys"
+    ],
+    "slots": [
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "Max HP +8%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "79",
+    "name": "Empyrean Blaze",
+    "effect": "Fire damage +10% and Fire users' skill damage +15%. Spending over 100 resources also raises crit damage.",
+    "path": "textureconfig/equip/icon_l/79.ys",
+    "images": [
+      "textureconfig/equip/icon_l/79.ys",
+      "textureconfig/equip/icon_s/79.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Fire DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "Max HP +8%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "80",
+    "name": "Boundless Horizon",
+    "effect": "Dual Guardians of Fate Wu Chang gains 15% independent damage, 12% Shadow damage and 9% normal attack damage.",
+    "path": "textureconfig/equip/icon_l/80.ys",
+    "images": [
+      "textureconfig/equip/icon_l/80.ys",
+      "textureconfig/equip/icon_s/80.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "ATK +4%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "81",
+    "name": "Hundredfold Forge",
+    "effect": "Harmony users' ultimates and skillchains grant team crit rate and buff Tian Yuan allies for 25s.",
+    "path": "textureconfig/equip/icon_l/81.ys",
+    "images": [
+      "textureconfig/equip/icon_l/81.ys",
+      "textureconfig/equip/icon_s/81.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "Max HP +8%",
+        "Normal Attack DMG +10%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Crit Rate +4%"
+      ],
+      [
+        "Max HP +8%",
+        "Crit DMG +8%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/"
+  },
+  {
+    "id": "82",
+    "name": "Will of The Magician",
+    "path": "textureconfig/equip/icon_l/82.ys",
+    "images": [
+      "textureconfig/equip/icon_l/82.ys",
+      "textureconfig/equip/icon_s/82.ys"
+    ],
+    "slots": [
+      [
+        "ATK +4%",
+        "Light DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to Elites and Bosses +2.5%"
+      ],
+      [
+        "ATK +4%",
+        "Skill DMG +2.5%"
+      ],
+      [
+        "DEF +4%",
+        "DMG taken -2.5%"
+      ],
+      [
+        "Crit Rate +4%",
+        "Light DMG +2.5%"
+      ],
+      [
+        "Max HP +8%",
+        "DMG to normal enemies +5%"
+      ]
+    ],
+    "source": "https://mimir.cat/sigils/",
+    "effect": "Light damage +10% and Light users' skill damage +15%. At zero resources, direct Light crit damage rises by 20%."
+  }
+]

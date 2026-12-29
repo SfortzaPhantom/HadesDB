@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10111d">
+  <title>Hades · Aether Gazer</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#catalog/hero" aria-label="Hades home"><img src="/logo.svg" alt=""><b>HADES</b></a>
+  <nav>
+    <button data-nav="hero" title="Characters"><i data-i="Users"></i><span>Characters</span></button>
+    <button data-nav="weapon" title="Weapons"><i data-i="Swords"></i><span>Weapons</span></button>
+    <button data-nav="monster" title="Enemies"><i data-i="Skull"></i><span>Enemies</span></button>
+    <button id="storyNav" title="Story chapters"><i data-i="Library"></i><span>Story</span></button>
+    <button id="eventsNav" title="Events"><i data-i="CalendarDays"></i><span>Events</span></button>
+    <button id="archiveNav" title="Gallery &amp; archive"><i data-i="Images"></i><span>Gallery</span></button>
+    <button id="referenceNav" title="Functors and sigils"><i data-i="BookOpen"></i><span>Functors</span></button>
+    <button class="selected" id="viewer" title="3D Viewer"><i data-i="Box"></i><span>3D Viewer</span></button>
+  </nav>
+  <div class="spacer"></div>
+  <button id="global" class="icon" title="Search everything · Ctrl K" aria-label="Search everything"><i data-i="Search"></i></button>
+  <button id="browse" class="icon" title="Cache files" aria-label="Cache files"><i data-i="FolderOpen"></i></button>
+  <div id="version"></div>
+  <button id="settings" class="icon" title="Settings · Global cache folder" aria-label="Settings" hidden><i data-i="Settings"></i></button>
+  <button id="help" class="icon" title="Controls & help"><i data-i="CircleHelp"></i></button>
+  <div class="divider"></div>
+  <button id="photo" class="soft" title="Save as PNG"><i data-i="Camera"></i><span>Snapshot</span></button>
+  <button id="export" class="soft" title="Quick download · GLB"><i data-i="Box"></i><span>GLB</span></button>
+  <button id="renderExport" class="accent" title="Export · PNG, JPEG, MP4, GLB, Animation or ZIP"><i data-i="Download"></i><span>Export</span></button>
+</header>
+<div id="catalog" hidden></div>
+<main id="viewerPage">
+  <aside id="library">
+    <div class="libHead">
+      <div class="row"><h2>Catalog</h2><span id="count" class="badge"></span><div class="spacer"></div>
+        <button class="icon" id="favorites" title="Favorites only"><i data-i="Star"></i></button>
+        <button class="icon closePanel" title="Close"><i data-i="X"></i></button>
+      </div>
+      <label class="picker category"><i data-i="Users"></i><select id="category" aria-label="Category"></select><i data-i="ChevronDown"></i></label>
+      <label class="search"><i data-i="Search"></i><input id="query" type="search" placeholder="Search by name or ID" autocomplete="off" aria-label="Search by name or ID"><kbd>/</kbd></label>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <div id="shade"></div>
+  <section id="workspace">
+    <div id="stage">
+      <canvas id="canvas" aria-label="Interactive 3D model"></canvas>
+      <div id="stillProfile" hidden></div>
+      <div class="mobilebar">
+        <button class="soft" id="showLibrary"><i data-i="Library"></i>Catalog</button>
+        <button class="soft" id="showSettings"><i data-i="SlidersHorizontal"></i>Settings</button>
+      </div>
+      <div id="title"></div>
+      <div id="tools">
+        <button id="fit" title="Fit model · F"><i data-i="Scan"></i></button>
+        <button id="turn" title="Auto-rotate"><i data-i="Rotate3d"></i></button>
+        <button id="bones" title="Skeleton · B"><i data-i="Bone"></i></button>
+        <button id="wire" title="Wireframe · W"><i data-i="Cuboid"></i></button>
+        <button id="grid" class="on" title="Platform"><i data-i="Grid2x2"></i></button>
+        <hr>
+        <button id="focus" title="Hide panels · H"><i data-i="Maximize"></i></button>
+      </div>
+      <div id="views"></div>
+      <div id="notice" role="status" hidden></div>
+      <div id="loader" hidden><div class="spinner"></div><span>Building model…</span></div>
+    </div>
+    <div id="player">
+      <div class="transport">
+        <button id="play" class="accent icon" title="Play / pause · Space"><i data-i="Play"></i></button>
+        <button id="prev" class="icon" title="Previous clip"><i data-i="SkipBack"></i></button>
+        <button id="next" class="icon" title="Next clip"><i data-i="SkipForward"></i></button>
+        <label class="picker clip"><i data-i="Clapperboard"></i><select id="clip" aria-label="Animation"></select><i data-i="ChevronDown"></i></label>
+        <button id="lock" class="icon on" title="In place · Lock horizontal movement"><i data-i="MapPin"></i></button>
+        <button id="loop" class="icon on" title="Loop"><i data-i="Repeat"></i></button>
+        <select id="rate" title="Speed" aria-label="Speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+      </div>
+      <div class="time"><span id="now">0.00</span><input id="seek" type="range" min="0" max="1" step=".001" value="0" aria-label="Clip time"><span id="end">0.00</span></div>
+    </div>
+  </section>
+  <aside id="inspector">
+    <div class="row inspectorHead"><h2>Inspector</h2><div class="spacer"></div>
+      <button id="restore" class="icon" title="Reset settings"><i data-i="RotateCcw"></i></button>
+      <button class="icon closePanel" title="Close"><i data-i="X"></i></button>
+    </div>
+    <div id="tabs"><button class="selected" data-tab="parts">Model</button><button data-tab="morphs">Expression</button><button data-tab="env">Scene</button></div>
+    <div id="sections">
+      <section id="parts"></section><section id="morphs" hidden></section>
+      <section id="env" hidden>
+        <h3>Lighting</h3>
+        <div id="shading" class="seg"><button class="on" data-light="lit">Studio</button><button data-light="unlit">Unlit</button></div>
+        <label class="range">Brightness <output>100%</output><input type="range" id="exposure" min="25" max="200" value="100"></label>
+        <label class="range">Light angle <output>−32°</output><input type="range" id="angle" min="-180" max="180" value="-32"></label>
+        <hr>
+        <h3>Backdrop</h3>
+        <div id="swatches"></div>
+        <label class="check"><input type="checkbox" id="transparent">Transparent background</label>
+        <hr>
+        <h3>Camera</h3>
+        <label class="range">Field of view <output>29°</output><input type="range" id="fov" min="12" max="75" value="29"></label>
+        <button class="soft wide" id="resetCam"><i data-i="Scan"></i>Fit model</button>
+      </section>
+    </div>
+    <div id="stats"></div>
+  </aside>
+  <aside id="dossier" hidden></aside>
+</main>
+<dialog id="modal"><div class="row dlgHead"><h2 id="modalTitle"></h2><div class="spacer"></div><button class="icon" id="close" title="Close"><i data-i="X"></i></button></div><div id="body"></div></dialog>
+</body></html>
