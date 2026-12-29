@@ -74,7 +74,7 @@ All paths below are relative to `HADES_CDN`. Use `assetURL`, `fetchData` and `re
 
 | Path | Expected response |
 | --- | --- |
-| `api/catalog.json`, `api/profiles.json`, `api/previews.json` | Catalog with `entries` and build metadata, profile map keyed by code, array of portrait keys. All three are needed at startup. |
+| `api/catalog.json`, `api/profiles.json`, `api/previews.json` | Catalog with `entries` and build metadata, profile map keyed by code, array of portrait keys. All three are needed at startup. The local browser fills missing thumbnails through same-origin `POST /api/portraits/<key>`. The hosted client renders missing visible models in memory. |
 | `api/archive.json`, `api/movies.json` | Archive with `media`, `tips`, `scripts`, `chapters`, `stages`, `functors` and `sigils`. The movie index is a JSON array, including `[]` when none decoded. |
 | `api/hero/<code>.json`, `portraits/<key>.webp` | Related files and icons, optional rendered preview. |
 | `api/script/<id>.json`, `api/script-search.json` | Ordered lines and a scene-to-line search index. Store line IDs as strings when joining. |

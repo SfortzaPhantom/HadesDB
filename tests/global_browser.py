@@ -27,6 +27,11 @@ def verify(url, shots=None):
             p.locator(selector).first.evaluate('x=>x.decode()')
             return p.locator(selector).evaluate('x=>[x.naturalWidth,x.naturalHeight]')
 
+        visit('catalog/weapon', '#cards article')
+        weapon=p.locator('#cards article').filter(has=p.locator('code',has_text='1084')).first
+        weapon.locator('img[src]').wait_for()
+        weapon.locator('img').evaluate('img=>img.decode()')
+        shot('weapons')
         visit('archive/gallery', '.gTile')
         assert p.locator('.gTile').count() == 8
         p.locator('.gTile img').evaluate_all('xs=>Promise.all(xs.map(i=>i.decode()))')
