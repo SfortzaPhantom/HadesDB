@@ -2,6 +2,12 @@
 
 Hades is an unofficial browser for Aether Gazer Global on PC. Explore characters and outfits, inspect 3D models and animation clips, read chapters and events, or browse the in-game gallery. The interface and primary story text are in English. No game installation, exported content, local settings or private CDN credentials ship with the application.
 
+## Run from a checkout
+
+- For the local reader on Windows, run `Start Hades.cmd` and select your Global cache in Settings.
+- For a data-only origin, run `Start CDN.cmd` with the Global cache path. To serve the site from the same origin, follow the [server setup](docs/SERVER.md#manual-setup-and-indexes) or use the server package below.
+- For a Git-connected Netlify site, set `HADES_CDN` to the public HTTPS directory containing `api/`. The build publishes `dist/netlify`. See the [deployment guide](docs/DEPLOYMENT.md).
+
 ## Choose a package
 
 | Archive | Contents | First step |

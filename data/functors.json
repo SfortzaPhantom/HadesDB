@@ -1,0 +1,2262 @@
+[
+  {
+    "id": "2310001",
+    "name": "Herald - Hippo",
+    "zone": "Olympus",
+    "rarity": "3",
+    "hero": "",
+    "type": "General",
+    "atk": 30,
+    "keyAtk": 10,
+    "effect": "Critical hits deal 8% more damage.",
+    "effectId": "401",
+    "source": "https://mimir.cat/functors/hippo/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2310001.ys",
+      "textureconfig/weaponservant/illuservant/2310001.ys",
+      "textureconfig/weaponservant/icon438x238/2310001.ys",
+      "textureconfig/weaponservant/icon/2310001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2310001.ys"
+  },
+  {
+    "id": "2320001",
+    "name": "Pharaoh - Akhenaten",
+    "zone": "Nile",
+    "rarity": "3",
+    "hero": "",
+    "type": "General",
+    "atk": 30,
+    "keyAtk": 10,
+    "effect": "Ultimate damage +24%.",
+    "effectId": "402",
+    "source": "https://mimir.cat/functors/akhenaten/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2320001.ys",
+      "textureconfig/weaponservant/illuservant/2320001.ys",
+      "textureconfig/weaponservant/icon/2320001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2320001.ys"
+  },
+  {
+    "id": "2330001",
+    "name": "Shikigami - Kerakeraonna",
+    "zone": "Shinou",
+    "rarity": "3",
+    "hero": "",
+    "type": "General",
+    "atk": 30,
+    "keyAtk": 10,
+    "effect": "Crit rate +4%.",
+    "effectId": "403",
+    "source": "https://mimir.cat/functors/kerakeraonna/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2330001.ys",
+      "textureconfig/weaponservant/illuservant/2330001.ys",
+      "textureconfig/weaponservant/icon438x238/2330001.ys",
+      "textureconfig/weaponservant/icon/2330001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2330001.ys"
+  },
+  {
+    "id": "2340001",
+    "name": "Elf - Maeglin",
+    "zone": "Yggdrasil",
+    "rarity": "3",
+    "hero": "",
+    "type": "General",
+    "atk": 30,
+    "keyAtk": 10,
+    "effect": "ATK +4%.",
+    "effectId": "404",
+    "source": "https://mimir.cat/functors/maeglin/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2340001.ys",
+      "textureconfig/weaponservant/illuservant/2340001.ys",
+      "textureconfig/weaponservant/icon438x238/2340001.ys",
+      "textureconfig/weaponservant/icon/2340001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2340001.ys"
+  },
+  {
+    "id": "2350001",
+    "name": "Synchronic - Pingala",
+    "zone": "Asterism",
+    "rarity": "3",
+    "hero": "",
+    "type": "General",
+    "atk": 30,
+    "keyAtk": 10,
+    "effect": "DEF +4%.",
+    "effectId": "405",
+    "source": "https://mimir.cat/functors/pingala/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2350001.ys",
+      "textureconfig/weaponservant/illuservant/2350001.ys",
+      "textureconfig/weaponservant/icon438x238/2350001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2350001.ys"
+  },
+  {
+    "id": "2390001",
+    "name": "Otherworlder - Bo",
+    "zone": "Tian Yuan",
+    "rarity": "3",
+    "hero": "",
+    "type": "General",
+    "atk": 30,
+    "keyAtk": 10,
+    "effect": "Skill damage +6%.",
+    "effectId": "422",
+    "source": "https://mimir.cat/functors/bo/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2390001.ys",
+      "textureconfig/weaponservant/icon438x238/2390001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2390001.ys"
+  },
+  {
+    "id": "2410001",
+    "name": "Herald - Laelaps",
+    "zone": "Olympus",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "Trigger a dodge effect to boost skill damage by 30% for 7s.",
+    "effectId": "406",
+    "source": "https://mimir.cat/functors/laelaps/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2410001.ys",
+      "textureconfig/weaponservant/illuservant/2410001.ys",
+      "textureconfig/weaponservant/icon438x238/2410001.ys",
+      "textureconfig/weaponservant/icon/2410001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2410001.ys"
+  },
+  {
+    "id": "2410002",
+    "name": "Herald - Melampus",
+    "zone": "Olympus",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "Skills and ultimates gain 9% crit rate on direct hits.",
+    "effectId": "407",
+    "source": "https://mimir.cat/functors/melampus/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2410002.ys",
+      "textureconfig/weaponservant/icon438x238/2410002.ys",
+      "textureconfig/weaponservant/icon/2410002.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2410002.ys"
+  },
+  {
+    "id": "2420001",
+    "name": "Pharaoh - Thutmose",
+    "zone": "Nile",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "Taking a hit grants +6% ATK and +5% DEF for 9s.",
+    "effectId": "408",
+    "source": "https://mimir.cat/functors/thutmose/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2420001.ys",
+      "textureconfig/weaponservant/illuservant/2420001.ys",
+      "textureconfig/weaponservant/icon438x238/2420001.ys",
+      "textureconfig/weaponservant/icon/2420001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2420001.ys"
+  },
+  {
+    "id": "2420002",
+    "name": "Pharaoh - Intef I",
+    "zone": "Nile",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "A dodge effect speeds up resource recovery by 18% for 6s.",
+    "effectId": "409",
+    "source": "https://mimir.cat/functors/intef-i/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2420002.ys",
+      "textureconfig/weaponservant/illuservant/2420002.ys",
+      "textureconfig/weaponservant/icon438x238/2420002.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2420002.ys"
+  },
+  {
+    "id": "2430001",
+    "name": "Shikigami - Raijū",
+    "zone": "Shinou",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "Each critical hit adds 3% ATK for 9s, up to three stacks.",
+    "effectId": "410",
+    "source": "https://mimir.cat/functors/raij%C5%AB/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2430001.ys",
+      "textureconfig/weaponservant/illuservant/2430001.ys",
+      "textureconfig/weaponservant/icon438x238/2430001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2430001.ys"
+  },
+  {
+    "id": "2430002",
+    "name": "Shikigami - Yamabiko",
+    "zone": "Shinou",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "Triggering a dodge effect grants 9% crit rate for 6s.",
+    "effectId": "411",
+    "source": "https://mimir.cat/functors/yamabiko/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2430002.ys",
+      "textureconfig/weaponservant/illuservant/2430002.ys",
+      "textureconfig/weaponservant/icon438x238/2430002.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2430002.ys"
+  },
+  {
+    "id": "2440001",
+    "name": "Elf - Merfil",
+    "zone": "Yggdrasil",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "Normal hits boost skill damage by 4.8% per stack for 5s. Reaching five stacks locks new stacks for 9s.",
+    "effectId": "412",
+    "source": "https://mimir.cat/functors/merfil/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2440001.ys",
+      "textureconfig/weaponservant/illuservant/2440001.ys",
+      "textureconfig/weaponservant/icon438x238/2440001.ys",
+      "textureconfig/weaponservant/icon/2440001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2440001.ys"
+  },
+  {
+    "id": "2440002",
+    "name": "Elf - Thiam",
+    "zone": "Yggdrasil",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "Trigger a dodge for +18% ATK over 10s.",
+    "effectId": "413",
+    "source": "https://mimir.cat/functors/thiam/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2440002.ys",
+      "textureconfig/weaponservant/illuservant/2440002.ys",
+      "textureconfig/weaponservant/icon438x238/2440002.ys",
+      "textureconfig/weaponservant/icon/2440002.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2440002.ys"
+  },
+  {
+    "id": "2450001",
+    "name": "Synchronic - Chakaneeju",
+    "zone": "Asterism",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "Targets with more HP grant a larger Mod Index multiplier bonus, up to 18%.",
+    "effectId": "414",
+    "source": "https://mimir.cat/functors/chakaneeju/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2450001.ys",
+      "textureconfig/weaponservant/icon438x238/2450001.ys",
+      "textureconfig/weaponservant/icon/2450001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2450001.ys"
+  },
+  {
+    "id": "2450002",
+    "name": "Synchronic - Kajanagu",
+    "zone": "Asterism",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "Dodging grants a 10s shield worth 4.2% HP.",
+    "effectId": "415",
+    "source": "https://mimir.cat/functors/kajanagu/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2450002.ys",
+      "textureconfig/weaponservant/icon438x238/2450002.ys",
+      "textureconfig/weaponservant/icon/2450002.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2450002.ys"
+  },
+  {
+    "id": "2490001",
+    "name": "Otherworlder - Lushu",
+    "zone": "Tian Yuan",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "A dodge effect accelerates ultimate charging by 48% for 7s.",
+    "effectId": "423",
+    "source": "https://mimir.cat/functors/lushu/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2490001.ys",
+      "textureconfig/weaponservant/illuservant/2490001.ys",
+      "textureconfig/weaponservant/icon438x238/2490001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2490001.ys"
+  },
+  {
+    "id": "2490002",
+    "name": "Otherworlder - Shuhu",
+    "zone": "Tian Yuan",
+    "rarity": "4",
+    "hero": "",
+    "type": "General",
+    "atk": 60,
+    "keyAtk": 15,
+    "effect": "Hits strip 9.6% DEF for 7s. Each target has a 12s cooldown.",
+    "effectId": "424",
+    "source": "https://mimir.cat/functors/shuhu/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2490002.ys",
+      "textureconfig/weaponservant/illuservant/2490002.ys",
+      "textureconfig/weaponservant/icon438x238/2490002.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2490002.ys"
+  },
+  {
+    "id": "2510000",
+    "name": "Herald - The Unawakened",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "",
+    "type": "Unawakened",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Awaken to select a five-star Functor from this Gen-zone.",
+    "effectId": "",
+    "source": "https://mimir.cat/functors/herald-the-unawakened/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510000.ys",
+      "textureconfig/weaponservant/illuservant/2510000.ys",
+      "textureconfig/weaponservant/icon438x238/2510000.ys",
+      "textureconfig/weaponservant/icon/2510000.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510000.ys"
+  },
+  {
+    "id": "2510001",
+    "name": "Herald - Ganymede",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1038",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Burning Dance replaces Skill 2 and deals 28% more direct damage to scorched enemies.",
+    "effectId": "103801",
+    "source": "https://mimir.cat/functors/ganymede/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510001.ys",
+      "textureconfig/weaponservant/illuservant/2510001.ys",
+      "textureconfig/weaponservant/icon438x238/2510001.ys",
+      "textureconfig/weaponservant/icon/2510001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510001.ys"
+  },
+  {
+    "id": "2510002",
+    "name": "Herald - Dinah",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1039",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Blue Whalesong replaces Skill 1. Its healing supplies resources and speeds up recovery for 10s.",
+    "effectId": "103901",
+    "source": "https://mimir.cat/functors/dinah/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510002.ys",
+      "textureconfig/weaponservant/icon438x238/2510002.ys",
+      "textureconfig/weaponservant/icon/2510002.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510002.ys"
+  },
+  {
+    "id": "2510003",
+    "name": "Herald - Ptolemy",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1059",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "The passive triggers six hits sooner. Critical hits grant 1 Energy and can reset Interweaving Light.",
+    "effectId": "105901",
+    "source": "https://mimir.cat/functors/ptolemy/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510003.ys",
+      "textureconfig/weaponservant/illuservant/2510003.ys",
+      "textureconfig/weaponservant/icon438x238/2510003.ys",
+      "textureconfig/weaponservant/icon/2510003.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510003.ys"
+  },
+  {
+    "id": "2510004",
+    "name": "Herald - Perseus",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1041",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Sonic Boom gains 12% direct damage. Five Harmonious normal hits in Hummingblade start 7s of Perfect Harmony.",
+    "effectId": "104101",
+    "source": "https://mimir.cat/functors/perseus/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510004.ys",
+      "textureconfig/weaponservant/illuservant/2510004.ys",
+      "textureconfig/weaponservant/icon438x238/2510004.ys",
+      "textureconfig/weaponservant/icon/2510004.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510004.ys"
+  },
+  {
+    "id": "2510005",
+    "name": "Herald - Cerberus",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1042",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Dance Duo gains 8,000 fixed damage and a joint attack with extra Shadow damage.",
+    "effectId": "104201",
+    "source": "https://mimir.cat/functors/cerberus/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510005.ys",
+      "textureconfig/weaponservant/portrait/2510005$naive.ys",
+      "textureconfig/weaponservant/illuservant/2510005.ys",
+      "textureconfig/weaponservant/illuservant/2510005$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2510005.ys",
+      "textureconfig/weaponservant/icon438x238/2510005$naive.ys",
+      "textureconfig/weaponservant/icon/2510005.ys",
+      "textureconfig/weaponservant/icon/2510005$naive.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510005.ys"
+  },
+  {
+    "id": "2510006",
+    "name": "Herald - Moroklos",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1067",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 10% crit rate and summons a ghost to attack when the combo ends or reaches its cap.",
+    "effectId": "106701",
+    "source": "https://mimir.cat/functors/moroklos/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510006.ys",
+      "textureconfig/weaponservant/illuservant/2510006.ys",
+      "textureconfig/weaponservant/icon438x238/2510006.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510006.ys"
+  },
+  {
+    "id": "2510007",
+    "name": "Herald - Chrysomallos",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1097",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Garden of Dreams replaces Skill 2, protects allies and inflicts recurring Shadow damage.",
+    "effectId": "109701",
+    "source": "https://mimir.cat/functors/chrysomallos/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510007.ys",
+      "textureconfig/weaponservant/portrait/2510007$naive.ys",
+      "textureconfig/weaponservant/illuservant/2510007.ys",
+      "textureconfig/weaponservant/illuservant/2510007$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2510007.ys",
+      "textureconfig/weaponservant/icon/2510007.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510007.ys"
+  },
+  {
+    "id": "2510008",
+    "name": "Herald - Pegasus",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1096",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Spend Rage after the normal combo for a Ride with the Wind follow-up that lowers Wind resistance.",
+    "effectId": "109601",
+    "source": "https://mimir.cat/functors/pegasus/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510008.ys",
+      "textureconfig/weaponservant/portrait/2510008$naive.ys",
+      "textureconfig/weaponservant/illuservant/2510008.ys",
+      "textureconfig/weaponservant/illuservant/2510008$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2510008.ys",
+      "textureconfig/weaponservant/icon438x238/2510008$naive.ys",
+      "textureconfig/weaponservant/icon/2510008.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510008.ys"
+  },
+  {
+    "id": "2510009",
+    "name": "Herald - Miriam",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1138",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Feathers Fantastical guarantees a dodge effect and lets you spend 30 Energy for an extra trigger.",
+    "effectId": "113801",
+    "source": "https://mimir.cat/functors/miriam/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510009.ys",
+      "textureconfig/weaponservant/portrait/2510009$naive.ys",
+      "textureconfig/weaponservant/illuservant/2510009.ys",
+      "textureconfig/weaponservant/icon438x238/2510009.ys",
+      "textureconfig/weaponservant/icon438x238/2510009$naive.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510009.ys"
+  },
+  {
+    "id": "2510010",
+    "name": "Herald - Amphitrite",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1139",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Every 24 hits grant 1 Energy. Edgy strengthens Zero Mansard and the Ice resistance debuff from Matter Frozen.",
+    "effectId": "113901",
+    "source": "https://mimir.cat/functors/amphitrite/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510010.ys",
+      "textureconfig/weaponservant/illuservant/2510010.ys",
+      "textureconfig/weaponservant/icon438x238/2510010.ys",
+      "textureconfig/weaponservant/icon/2510010.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510010.ys"
+  },
+  {
+    "id": "2510012",
+    "name": "Herald - Arion",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1197",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 36% crit rate. At 100% crit rate in Ethereal Dream, teammates gain 36% crit damage.",
+    "effectId": "119701",
+    "source": "https://mimir.cat/functors/arion/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510012.ys",
+      "textureconfig/weaponservant/illuservant/2510012.ys",
+      "textureconfig/weaponservant/icon438x238/2510012.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510012.ys"
+  },
+  {
+    "id": "2510013",
+    "name": "Herald - Endymion",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1022",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Every 20 Moonphase grants 2% independent damage for 8s, up to five stacks. Full Moon raises each bonus to 4%.",
+    "effectId": "102201",
+    "source": "https://mimir.cat/functors/endymion/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510013.ys",
+      "textureconfig/weaponservant/illuservant/2510013.ys",
+      "textureconfig/weaponservant/icon438x238/2510013.ys",
+      "textureconfig/weaponservant/icon/2510013.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510013.ys"
+  },
+  {
+    "id": "2510014",
+    "name": "Herald - Callistos",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "1021",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 12% independent damage. Dawnlight halves incoming damage and special normal hits heal the user.",
+    "effectId": "102101",
+    "source": "https://mimir.cat/functors/callistos/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510014.ys",
+      "textureconfig/weaponservant/illuservant/2510014.ys",
+      "textureconfig/weaponservant/icon438x238/2510014.ys",
+      "textureconfig/weaponservant/icon/2510014.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510014.ys"
+  },
+  {
+    "id": "2510999",
+    "name": "Herald - Hydra",
+    "zone": "Olympus",
+    "rarity": "5",
+    "hero": "",
+    "type": "General",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 2s to the user's Zero Time and raises skill damage by 30% during Zero Time.",
+    "effectId": "416",
+    "source": "https://mimir.cat/functors/hydra/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2510999.ys",
+      "textureconfig/weaponservant/illuservant/2510999.ys",
+      "textureconfig/weaponservant/icon438x238/2510999.ys",
+      "textureconfig/weaponservant/icon/2510999.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2510999.ys"
+  },
+  {
+    "id": "2520000",
+    "name": "Pharaoh - The Unawakened",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "",
+    "type": "Unawakened",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Awaken to select a five-star Functor from this Gen-zone.",
+    "effectId": "",
+    "source": "https://mimir.cat/functors/pharaoh-the-unawakened/",
+    "images": [
+      "textureconfig/weaponservant/icon438x238/2520000.ys",
+      "textureconfig/weaponservant/icon/2520000.ys"
+    ],
+    "path": "textureconfig/weaponservant/icon438x238/2520000.ys"
+  },
+  {
+    "id": "2520001",
+    "name": "Pharaoh - Khufu",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1019",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Breakthrough replaces Skill 3. Hitting one target adds 16% crit rate and crit damage to that hit.",
+    "effectId": "101901",
+    "source": "https://mimir.cat/functors/khufu/",
+    "images": [
+      "textureconfig/weaponservant/icon438x238/2520001.ys",
+      "textureconfig/weaponservant/icon/2520001.ys"
+    ],
+    "path": "textureconfig/weaponservant/icon438x238/2520001.ys"
+  },
+  {
+    "id": "2520002",
+    "name": "Pharaoh - Khaba",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1011",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Unlocks tier-three effects for acquired Aether Codes and raises Forbidden Blade base damage by 36%.",
+    "effectId": "101101",
+    "source": "https://mimir.cat/functors/khaba/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2520002.ys",
+      "textureconfig/weaponservant/icon438x238/2520002.ys",
+      "textureconfig/weaponservant/icon/2520002.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2520002.ys"
+  },
+  {
+    "id": "2520003",
+    "name": "Pharaoh - Hekenemmae",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1024",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Jackal Spirit has a 50% chance to replace an automatic attack with a three-hit Shadow combo that stuns.",
+    "effectId": "102401",
+    "source": "https://mimir.cat/functors/hekenemmae/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520003.ys",
+      "textureconfig/weaponservant/illuservant/2520003.ys",
+      "textureconfig/weaponservant/icon438x238/2520003.ys",
+      "textureconfig/weaponservant/icon/2520003.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520003.ys"
+  },
+  {
+    "id": "2520004",
+    "name": "Pharaoh - Sahure",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1035",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Roar of the Nile strikes faster and cuts Water resistance by 12% for 6s.",
+    "effectId": "103501",
+    "source": "https://mimir.cat/functors/sahure/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520004.ys",
+      "textureconfig/weaponservant/icon/2520004.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520004.ys"
+  },
+  {
+    "id": "2520005",
+    "name": "Pharaoh - Netjerykhet",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1111",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Raises the Trace cap by two. The second of two Darkwing Scythe casts costs no Traces.",
+    "effectId": "111101",
+    "source": "https://mimir.cat/functors/netjerykhet/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520005.ys",
+      "textureconfig/weaponservant/portrait/2520005$naive.ys",
+      "textureconfig/weaponservant/illuservant/2520005.ys",
+      "textureconfig/weaponservant/illuservant/2520005$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2520005.ys",
+      "textureconfig/weaponservant/icon438x238/2520005$naive.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520005.ys"
+  },
+  {
+    "id": "2520006",
+    "name": "Pharaoh - Menkaure",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1119",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Counterattacks and follow-ups gain 16% direct damage. Switching stance during either adds another attack.",
+    "effectId": "111901",
+    "source": "https://mimir.cat/functors/menkaure/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520006.ys",
+      "textureconfig/weaponservant/portrait/2520006$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2520006.ys",
+      "textureconfig/weaponservant/icon438x238/2520006$naive.ys",
+      "textureconfig/weaponservant/icon/2520006.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520006.ys"
+  },
+  {
+    "id": "2520007",
+    "name": "Pharaoh - Ibi",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1017",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 20% armor pierce and 20% crit damage. Attacking from behind gives direct hits 100% extra crit rate.",
+    "effectId": "101701",
+    "source": "https://mimir.cat/functors/ibi/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520007.ys",
+      "textureconfig/weaponservant/illuservant/2520007.ys",
+      "textureconfig/weaponservant/icon438x238/2520007.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520007.ys"
+  },
+  {
+    "id": "2520008",
+    "name": "Pharaoh - Semerkhet",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1015",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Entering Modified Mode refills Divine Grace and resets Tear & Devour, which now lowers Physical resistance.",
+    "effectId": "101501",
+    "source": "https://mimir.cat/functors/semerkhet/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520008.ys",
+      "textureconfig/weaponservant/illuservant/2520008.ys",
+      "textureconfig/weaponservant/icon438x238/2520008.ys",
+      "textureconfig/weaponservant/icon/2520008.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520008.ys"
+  },
+  {
+    "id": "2520009",
+    "name": "Pharaoh - Neferkaptah",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1095",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 10% independent damage, 8% base damage to Skills 1–3 and 1 Energy every 0.5s.",
+    "effectId": "109501",
+    "source": "https://mimir.cat/functors/neferkaptah/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520009.ys",
+      "textureconfig/weaponservant/icon438x238/2520009.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520009.ys"
+  },
+  {
+    "id": "2520010",
+    "name": "Pharaoh - Jette",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1034",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 10% independent damage and grants a Shadow Mark on each Phantom Flurry cast.",
+    "effectId": "103401",
+    "source": "https://mimir.cat/functors/jette/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520010.ys",
+      "textureconfig/weaponservant/icon438x238/2520010.ys",
+      "textureconfig/weaponservant/icon/2520010.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520010.ys"
+  },
+  {
+    "id": "2520011",
+    "name": "Pharaoh - Menes",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1211",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Max HP rises by 20%. Ultimates and skillchains grant Light allies 10% crit rate for 25s.",
+    "effectId": "121101",
+    "source": "https://mimir.cat/functors/menes/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520011.ys",
+      "textureconfig/weaponservant/portrait/2520011$naive.ys",
+      "textureconfig/weaponservant/illuservant/2520011.ys",
+      "textureconfig/weaponservant/illuservant/2520011$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2520011.ys",
+      "textureconfig/weaponservant/icon438x238/2520011$naive.ys",
+      "textureconfig/weaponservant/icon/2520011.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520011.ys"
+  },
+  {
+    "id": "2520012",
+    "name": "Pharaoh - Unas",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1047",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 8% independent damage and 16% base damage to Skill 3. Stealth Execution triggers a bonus Shadow attack.",
+    "effectId": "104701",
+    "source": "https://mimir.cat/functors/unas/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520012.ys",
+      "textureconfig/weaponservant/illuservant/2520012.ys",
+      "textureconfig/weaponservant/icon438x238/2520012.ys",
+      "textureconfig/weaponservant/icon/2520012.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520012.ys"
+  },
+  {
+    "id": "2520013",
+    "name": "Pharaoh - Hor-Aha",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "1044",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Nile allies gain 5% final damage. The user and linked ultimate partners start with 40% extra ultimate charge.",
+    "effectId": "104401",
+    "source": "https://mimir.cat/functors/hor-aha/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520013.ys",
+      "textureconfig/weaponservant/illuservant/2520013.ys",
+      "textureconfig/weaponservant/icon438x238/2520013.ys",
+      "textureconfig/weaponservant/icon/2520013.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520013.ys"
+  },
+  {
+    "id": "2520999",
+    "name": "Pharaoh - Userkaf",
+    "zone": "Nile",
+    "rarity": "5",
+    "hero": "",
+    "type": "General",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Spending combat resources boosts skill damage for 2s, up to 24% based on the share spent.",
+    "effectId": "417",
+    "source": "https://mimir.cat/functors/userkaf/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2520999.ys",
+      "textureconfig/weaponservant/illuservant/2520999.ys",
+      "textureconfig/weaponservant/icon438x238/2520999.ys",
+      "textureconfig/weaponservant/icon/2520999.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2520999.ys"
+  },
+  {
+    "id": "2530000",
+    "name": "Shikigami - The Unawakened",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "",
+    "type": "Unawakened",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Awaken to select a five-star Functor from this Gen-zone.",
+    "effectId": "",
+    "source": "https://mimir.cat/functors/shikigami-the-unawakened/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530000.ys",
+      "textureconfig/weaponservant/illuservant/2530000.ys",
+      "textureconfig/weaponservant/icon438x238/2530000.ys",
+      "textureconfig/weaponservant/icon/2530000.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530000.ys"
+  },
+  {
+    "id": "2530001",
+    "name": "Shikigami - Itsumade",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1099",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Final Moon replaces Skill 3 and resets at full Divine Grace. Secondary light blades gain 12% direct damage.",
+    "effectId": "109901",
+    "source": "https://mimir.cat/functors/itsumade/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530001.ys",
+      "textureconfig/weaponservant/illuservant/2530001.ys",
+      "textureconfig/weaponservant/icon438x238/2530001.ys",
+      "textureconfig/weaponservant/icon/2530001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530001.ys"
+  },
+  {
+    "id": "2530002",
+    "name": "Shikigami - Kurodooji",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1048",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Repeat Bombardment replaces Skill 1 and adds hits. Repeat strikes on one target deal 64% less damage.",
+    "effectId": "104802",
+    "source": "https://mimir.cat/functors/kurodooji/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530002.ys",
+      "textureconfig/weaponservant/portrait/2530002$naive.ys",
+      "textureconfig/weaponservant/illuservant/2530002.ys",
+      "textureconfig/weaponservant/illuservant/2530002$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2530002.ys",
+      "textureconfig/weaponservant/icon438x238/2530002$naive.ys",
+      "textureconfig/weaponservant/icon/2530002.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530002.ys"
+  },
+  {
+    "id": "2530003",
+    "name": "Shikigami - Enmusubi",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1066",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "BunBun Strike replaces Skill 3 and pulls enemies in with a larger radius and 16% more direct base damage.",
+    "effectId": "106601",
+    "source": "https://mimir.cat/functors/enmusubi/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2530003.ys",
+      "textureconfig/weaponservant/icon438x238/2530003.ys",
+      "textureconfig/weaponservant/icon/2530003.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2530003.ys"
+  },
+  {
+    "id": "2530004",
+    "name": "Shikigami - Tamamo-no-Mae",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1093",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Heaven's Hold and Earth's Hold trigger extra Physical attacks. Ninjutsu gains 24% direct damage.",
+    "effectId": "109301",
+    "source": "https://mimir.cat/functors/tamamo-no-mae/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530004.ys",
+      "textureconfig/weaponservant/illuservant/2530004.ys",
+      "textureconfig/weaponservant/icon/2530004.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530004.ys"
+  },
+  {
+    "id": "2530005",
+    "name": "Shikigami - Shirodooji",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1148",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds two Trace slots. Each Trace spent gives 4% damage for 5s, up to ten stacks.",
+    "effectId": "114801",
+    "source": "https://mimir.cat/functors/shirodooji/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2530005.ys",
+      "textureconfig/weaponservant/icon/2530005.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2530005.ys"
+  },
+  {
+    "id": "2530006",
+    "name": "Shikigami - Momiji",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1050",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Ashen Star replaces Skill 2. A hit grants an extra Trace and lowers DEF by 16% for 6s.",
+    "effectId": "105001",
+    "source": "https://mimir.cat/functors/momiji/",
+    "images": [
+      "textureconfig/weaponservant/icon438x238/2530006.ys",
+      "textureconfig/weaponservant/icon/2530006.ys"
+    ],
+    "path": "textureconfig/weaponservant/icon438x238/2530006.ys"
+  },
+  {
+    "id": "2530007",
+    "name": "Shikigami - Kyōkotsu",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1199",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Clearing Seal of Thunder or defeating a marked target adds 6% ATK for 9s, up to three stacks.",
+    "effectId": "119901",
+    "source": "https://mimir.cat/functors/ky%C5%8Dkotsu/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2530007.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2530007.ys"
+  },
+  {
+    "id": "2530008",
+    "name": "Shikigami - Sōgenbi",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1058",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Taking a hit grants 12% ATK for 7s, up to three stacks. Fiery Dance Alt adds fire waves.",
+    "effectId": "105801",
+    "source": "https://mimir.cat/functors/s%C5%8Dgenbi/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530008.ys",
+      "textureconfig/weaponservant/illuservant/2530008.ys",
+      "textureconfig/weaponservant/icon438x238/2530008.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530008.ys"
+  },
+  {
+    "id": "2530009",
+    "name": "Shikigami - Amanojyaku",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1055",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Skill 3 gains 16% base damage. Frostbreaker and So-ei Strike follow-ups build a stacking damage bonus.",
+    "effectId": "105501",
+    "source": "https://mimir.cat/functors/amanojyaku/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530009.ys",
+      "textureconfig/weaponservant/illuservant/2530009.ys",
+      "textureconfig/weaponservant/icon438x238/2530009.ys",
+      "textureconfig/weaponservant/icon/2530009.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530009.ys"
+  },
+  {
+    "id": "2530010",
+    "name": "Shikigami - Kageroushiranui",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1158",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "The charge bar fills 30% faster. Leaving Smelt grants 40% crit damage for 4s.",
+    "effectId": "115801",
+    "source": "https://mimir.cat/functors/kageroushiranui/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530010.ys",
+      "textureconfig/weaponservant/illuservant/2530010.ys",
+      "textureconfig/weaponservant/icon438x238/2530010.ys",
+      "textureconfig/weaponservant/icon/2530010.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530010.ys"
+  },
+  {
+    "id": "2530011",
+    "name": "Shikigami - Higanookamudumi",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1049",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Skills 1 and 2 gain 28% base damage. Gaining Mirrorwalk heals 4% HP.",
+    "effectId": "104901",
+    "source": "https://mimir.cat/functors/higanookamudumi/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530011.ys",
+      "textureconfig/weaponservant/illuservant/2530011.ys",
+      "textureconfig/weaponservant/icon438x238/2530011.ys",
+      "textureconfig/weaponservant/icon/2530011.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530011.ys"
+  },
+  {
+    "id": "2530012",
+    "name": "Shikigami - Seiranubume",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1150",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Skills 1–3 gain 18% base damage. Entering Sakuya grants 40 Ominous Blossom points.",
+    "effectId": "115001",
+    "source": "https://mimir.cat/functors/seiranubume/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530012.ys",
+      "textureconfig/weaponservant/illuservant/2530012.ys",
+      "textureconfig/weaponservant/icon438x238/2530012.ys",
+      "textureconfig/weaponservant/icon/2530012.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530012.ys"
+  },
+  {
+    "id": "2530013",
+    "name": "Shikigami - Spring Thunder Nekomata",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1248",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Starts with five Kamuy Marks. Electric Slash, the normal finisher and charged attacks grant armor and reduce damage taken.",
+    "effectId": "124801",
+    "source": "https://mimir.cat/functors/spring-thunder-nekomata/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530013.ys",
+      "textureconfig/weaponservant/illuservant/2530013.ys",
+      "textureconfig/weaponservant/icon438x238/2530013.ys",
+      "textureconfig/weaponservant/icon/2530013.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530013.ys"
+  },
+  {
+    "id": "2530014",
+    "name": "Shikigami - Frost Night Amenosagume",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "1166",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Cosmic Wheel stores two charges. Charged skills grant Super Armor and reduce incoming damage by 80%.",
+    "effectId": "116601",
+    "source": "https://mimir.cat/functors/frost-night-amenosagume/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530014.ys",
+      "textureconfig/weaponservant/illuservant/2530014.ys",
+      "textureconfig/weaponservant/icon438x238/2530014.ys",
+      "textureconfig/weaponservant/icon/2530014.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530014.ys"
+  },
+  {
+    "id": "2530999",
+    "name": "Shikigami - Aosaginohi",
+    "zone": "Shinou",
+    "rarity": "5",
+    "hero": "",
+    "type": "General",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Casting a skill or ultimate grants 10% crit rate and 30% crit damage at cast time.",
+    "effectId": "418",
+    "source": "https://mimir.cat/functors/aosaginohi/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2530999.ys",
+      "textureconfig/weaponservant/illuservant/2530999.ys",
+      "textureconfig/weaponservant/icon438x238/2530999.ys",
+      "textureconfig/weaponservant/icon/2530999.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2530999.ys"
+  },
+  {
+    "id": "2540000",
+    "name": "Elf - The Unawakened",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "",
+    "type": "Unawakened",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Awaken to select a five-star Functor from this Gen-zone.",
+    "effectId": "",
+    "source": "https://mimir.cat/functors/elf-the-unawakened/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540000.ys",
+      "textureconfig/weaponservant/illuservant/2540000.ys",
+      "textureconfig/weaponservant/icon438x238/2540000.ys",
+      "textureconfig/weaponservant/icon/2540000.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540000.ys"
+  },
+  {
+    "id": "2540001",
+    "name": "Elf - Dimuchirac",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1080",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Frostbite replaces the normal attack. It can freeze targets for 2s and earns 6 extra Rage on frozen targets.",
+    "effectId": "108001",
+    "source": "https://mimir.cat/functors/dimuchirac/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540001.ys",
+      "textureconfig/weaponservant/illuservant/2540001.ys",
+      "textureconfig/weaponservant/icon438x238/2540001.ys",
+      "textureconfig/weaponservant/icon/2540001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540001.ys"
+  },
+  {
+    "id": "2540002",
+    "name": "Elf - Vieruodis",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1084",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Quick Stab replaces Skill 1. Quick Stab and Enlightening grant 10 Divine Grace and a stacking 12% damage boost for 5s.",
+    "effectId": "108401",
+    "source": "https://mimir.cat/functors/vieruodis/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540002.ys",
+      "textureconfig/weaponservant/illuservant/2540002.ys",
+      "textureconfig/weaponservant/icon438x238/2540002.ys",
+      "textureconfig/weaponservant/icon/2540002.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540002.ys"
+  },
+  {
+    "id": "2540003",
+    "name": "Elf - Muriel",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1094",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Each Cannon Tower shot costs 5 less Divine Grace and gains 32% base damage.",
+    "effectId": "109401",
+    "source": "https://mimir.cat/functors/muriel/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540003.ys",
+      "textureconfig/weaponservant/portrait/2540003$naive.ys",
+      "textureconfig/weaponservant/illuservant/2540003$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2540003$naive.ys",
+      "textureconfig/weaponservant/icon/2540003.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540003.ys"
+  },
+  {
+    "id": "2540004",
+    "name": "Elf - Elwing",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1037",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Phantom Blast replaces Skill 3. The maximum passive damage bonus rises by 12%.",
+    "effectId": "103701",
+    "source": "https://mimir.cat/functors/elwing/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540004.ys",
+      "textureconfig/weaponservant/icon438x238/2540004.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540004.ys"
+  },
+  {
+    "id": "2540005",
+    "name": "Elf - Estelle",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1184",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Protection of Faith shields grant 20% Thunder damage for up to 12s and burst when refreshed or removed.",
+    "effectId": "118401",
+    "source": "https://mimir.cat/functors/estelle/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540005.ys",
+      "textureconfig/weaponservant/illuservant/2540005.ys",
+      "textureconfig/weaponservant/icon438x238/2540005.ys",
+      "textureconfig/weaponservant/icon/2540005.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540005.ys"
+  },
+  {
+    "id": "2540006",
+    "name": "Elf - Celebrian",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1028",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "During Thunder Frenzy, each skill hit triggers a bolt dealing 500% ATK as Thunder damage.",
+    "effectId": "102801",
+    "source": "https://mimir.cat/functors/celebrian/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540006.ys",
+      "textureconfig/weaponservant/illuservant/2540006.ys",
+      "textureconfig/weaponservant/icon438x238/2540006.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540006.ys"
+  },
+  {
+    "id": "2540008",
+    "name": "Elf - Arweil",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1032",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Royal Blitz replaces the normal attack. Sword of Queen changes the attack pattern and grants 32% damage.",
+    "effectId": "103201",
+    "source": "https://mimir.cat/functors/arweil/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540008.ys",
+      "textureconfig/weaponservant/illuservant/2540008.ys",
+      "textureconfig/weaponservant/icon438x238/2540008.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540008.ys"
+  },
+  {
+    "id": "2540009",
+    "name": "Elf - Eyawin",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1033",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Gensrealm Ultimate replaces Skill 3, expanding the realm and building skill damage stacks for allies inside.",
+    "effectId": "103301",
+    "source": "https://mimir.cat/functors/eyawin/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540009.ys",
+      "textureconfig/weaponservant/icon438x238/2540009.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540009.ys"
+  },
+  {
+    "id": "2540010",
+    "name": "Elf - Grey",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1081",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Frostbreak and Crystal Smash cut Ice resistance by 12% for 15s. Ice resistance loss boosts direct damage.",
+    "effectId": "108101",
+    "source": "https://mimir.cat/functors/grey/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540010.ys",
+      "textureconfig/weaponservant/portrait/2540010$naive.ys",
+      "textureconfig/weaponservant/illuservant/2540010$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2540010.ys",
+      "textureconfig/weaponservant/icon/2540010.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540010.ys"
+  },
+  {
+    "id": "2540011",
+    "name": "Elf - Arngrim",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1132",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "With Ignition, the heavy attack after catching the returning longsword grants 100 Scorch Brand.",
+    "effectId": "113201",
+    "source": "https://mimir.cat/functors/arngrim/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540011.ys",
+      "textureconfig/weaponservant/illuservant/2540011.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540011.ys"
+  },
+  {
+    "id": "2540012",
+    "name": "Elf - Geironul",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1284",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 12% independent damage and 4.8% base damage to Skills 1–3. Slash of Glare lowers Light resistance.",
+    "effectId": "128401",
+    "source": "https://mimir.cat/functors/geironul/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540012.ys",
+      "textureconfig/weaponservant/icon438x238/2540012.ys",
+      "textureconfig/weaponservant/icon/2540012.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540012.ys"
+  },
+  {
+    "id": "2540013",
+    "name": "Elf - Orlunn",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1133",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Severed Water grants Water allies 10% direct crit rate. Warp Focus lowers Water resistance by 20% for 15s.",
+    "effectId": "113301",
+    "source": "https://mimir.cat/functors/orlunn/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540013.ys",
+      "textureconfig/weaponservant/illuservant/2540013.ys",
+      "textureconfig/weaponservant/icon438x238/2540013.ys",
+      "textureconfig/weaponservant/icon/2540013.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540013.ys"
+  },
+  {
+    "id": "2540014",
+    "name": "Elf - Regileif",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1085",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 8% independent damage. With Dream, Transform can inflict random crowd control on the current target.",
+    "effectId": "108501",
+    "source": "https://mimir.cat/functors/regileif/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540014.ys",
+      "textureconfig/weaponservant/icon438x238/2540014.ys",
+      "textureconfig/weaponservant/icon/2540014.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540014.ys"
+  },
+  {
+    "id": "2540015",
+    "name": "Elf - Mist",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1194",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 10% independent damage and 75 Divine Grace capacity. Leaving Chrysalis restores 25 Divine Grace.",
+    "effectId": "119401",
+    "source": "https://mimir.cat/functors/mist/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540015.ys",
+      "textureconfig/weaponservant/illuservant/2540015.ys",
+      "textureconfig/weaponservant/icon438x238/2540015.ys",
+      "textureconfig/weaponservant/icon/2540015.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540015.ys"
+  },
+  {
+    "id": "2540016",
+    "name": "Elf - Gondul",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "1137",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 16% independent damage. Outside Prism Barrier, later normal strikes and selected skills grant 25 Divine Grace.",
+    "effectId": "113701",
+    "source": "https://mimir.cat/functors/gondul/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540016.ys",
+      "textureconfig/weaponservant/illuservant/2540016.ys",
+      "textureconfig/weaponservant/icon438x238/2540016.ys",
+      "textureconfig/weaponservant/icon/2540016.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540016.ys"
+  },
+  {
+    "id": "2540999",
+    "name": "Elf - Galadriel",
+    "zone": "Yggdrasil",
+    "rarity": "5",
+    "hero": "",
+    "type": "General",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "A dodge makes the attacker take 9% extra damage for 6s. Extremity Dodge shortens the dodge cooldown by 1s.",
+    "effectId": "419",
+    "source": "https://mimir.cat/functors/galadriel/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2540999.ys",
+      "textureconfig/weaponservant/illuservant/2540999.ys",
+      "textureconfig/weaponservant/icon438x238/2540999.ys",
+      "textureconfig/weaponservant/icon/2540999.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2540999.ys"
+  },
+  {
+    "id": "2550000",
+    "name": "Synchronic - The Unawakened",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "",
+    "type": "Unawakened",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Awaken to select a five-star Functor from this Gen-zone.",
+    "effectId": "",
+    "source": "https://mimir.cat/functors/synchronic-the-unawakened/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550000.ys",
+      "textureconfig/weaponservant/icon438x238/2550000.ys",
+      "textureconfig/weaponservant/icon/2550000.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550000.ys"
+  },
+  {
+    "id": "2550001",
+    "name": "Synchronic - Beelzebul",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1027",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Stormy Counter replaces the dodge and opens a follow-up anchor attack that freezes targets for 2s.",
+    "effectId": "102701",
+    "source": "https://mimir.cat/functors/beelzebul/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550001.ys",
+      "textureconfig/weaponservant/illuservant/2550001.ys",
+      "textureconfig/weaponservant/icon438x238/2550001.ys",
+      "textureconfig/weaponservant/icon/2550001.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550001.ys"
+  },
+  {
+    "id": "2550002",
+    "name": "Synchronic - Sāgara",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1013",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Entering or extending Flamefetter empowers the next Fire Warp. Hold normal attack while in Flamefetter to use it.",
+    "effectId": "101301",
+    "source": "https://mimir.cat/functors/s%C4%81gara/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550002.ys",
+      "textureconfig/weaponservant/illuservant/2550002.ys",
+      "textureconfig/weaponservant/icon438x238/2550002.ys",
+      "textureconfig/weaponservant/icon/2550002.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550002.ys"
+  },
+  {
+    "id": "2550004",
+    "name": "Synchronic - Gwyllgi",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1026",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 12% skill damage. Fully charged Bullet Hail and Ground Blast inflict Blaze and hit burning targets harder.",
+    "effectId": "102601",
+    "source": "https://mimir.cat/functors/gwyllgi/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550004.ys",
+      "textureconfig/weaponservant/icon438x238/2550004.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550004.ys"
+  },
+  {
+    "id": "2550005",
+    "name": "Synchronic - Takshaka",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1056",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Enhanced skills grant 4% ATK for 5s, up to four stacks. Dodges can supply more enhancements.",
+    "effectId": "105601",
+    "source": "https://mimir.cat/functors/takshaka/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550005.ys",
+      "textureconfig/weaponservant/portrait/2550005$naive.ys",
+      "textureconfig/weaponservant/illuservant/2550005.ys",
+      "textureconfig/weaponservant/illuservant/2550005$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2550005.ys",
+      "textureconfig/weaponservant/icon438x238/2550005$naive.ys",
+      "textureconfig/weaponservant/icon/2550005.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550005.ys"
+  },
+  {
+    "id": "2550006",
+    "name": "Synchronic - Mushhushshu",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1068",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Each Windchime Mark adds 6% damage for 5s, up to three stacks. Basic Stir in the Wind grants a mark.",
+    "effectId": "106801",
+    "source": "https://mimir.cat/functors/mushhushshu/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550006.ys",
+      "textureconfig/weaponservant/illuservant/2550006.ys",
+      "textureconfig/weaponservant/icon/2550006.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550006.ys"
+  },
+  {
+    "id": "2550007",
+    "name": "Synchronic - Kusarikku",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1016",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "In Chainsaw Mode, Assault Tactic grants Super Armor and its hits boost Physical damage by 12% for 12s.",
+    "effectId": "101601",
+    "source": "https://mimir.cat/functors/kusarikku/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550007.ys",
+      "textureconfig/weaponservant/illuservant/2550007.ys",
+      "textureconfig/weaponservant/icon438x238/2550007.ys",
+      "textureconfig/weaponservant/icon/2550007.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550007.ys"
+  },
+  {
+    "id": "2550008",
+    "name": "Synchronic - Separ",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1127",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Gaining a Mark or casting Azure Aid cuts 3s from Undercurrent's cooldown. Azure Aid also reduces enemy Melee resistance.",
+    "effectId": "112701",
+    "source": "https://mimir.cat/functors/separ/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550008.ys",
+      "textureconfig/weaponservant/portrait/2550008$naive.ys",
+      "textureconfig/weaponservant/illuservant/2550008.ys",
+      "textureconfig/weaponservant/illuservant/2550008$naive.ys",
+      "textureconfig/weaponservant/icon438x238/2550008.ys",
+      "textureconfig/weaponservant/icon438x238/2550008$naive.ys",
+      "textureconfig/weaponservant/icon/2550008.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550008.ys"
+  },
+  {
+    "id": "2550009",
+    "name": "Synchronic - Ushumgallu",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1052",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Teammate skills and ultimates summon drones and grant stacking team ATK, up to +1,080 for 18s.",
+    "effectId": "105201",
+    "source": "https://mimir.cat/functors/ushumgallu/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550009.ys",
+      "textureconfig/weaponservant/illuservant/2550009.ys",
+      "textureconfig/weaponservant/icon438x238/2550009.ys",
+      "textureconfig/weaponservant/icon/2550009.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550009.ys"
+  },
+  {
+    "id": "2550010",
+    "name": "Synchronic - Sadhana",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1020",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Asterism allies gain 5% final damage. Suddhavasa's Annihilation deals bonus damage based on enemy max HP once per target.",
+    "effectId": "102001",
+    "source": "https://mimir.cat/functors/sadhana/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550010.ys",
+      "textureconfig/weaponservant/illuservant/2550010.ys",
+      "textureconfig/weaponservant/icon438x238/2550010.ys",
+      "textureconfig/weaponservant/icon/2550010.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550010.ys"
+  },
+  {
+    "id": "2550011",
+    "name": "Synchronic - Manasvin",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1156",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Allies start with shields equal to their own max HP. Thunderous Splendor grants 16% team ATK for 7s.",
+    "effectId": "115601",
+    "source": "https://mimir.cat/functors/manasvin/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2550011.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2550011.ys"
+  },
+  {
+    "id": "2550012",
+    "name": "Synchronic - Anavatapta",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1089",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 8% independent damage. Switching to Azure bullets heals 8% HP and adds 12 Azure stacks.",
+    "effectId": "108901",
+    "source": "https://mimir.cat/functors/anavatapta/",
+    "images": [
+      "textureconfig/weaponservant/icon438x238/2550012.ys",
+      "textureconfig/weaponservant/icon/2550012.ys"
+    ],
+    "path": "textureconfig/weaponservant/icon438x238/2550012.ys"
+  },
+  {
+    "id": "2550013",
+    "name": "Synchronic - Kaznel",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1083",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 16% base damage to Skill 3. With Afterglow, ultimates and skillchains boost Fire allies for 25s.",
+    "effectId": "108301",
+    "source": "https://mimir.cat/functors/kaznel/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2550013.ys",
+      "textureconfig/weaponservant/icon438x238/2550013.ys",
+      "textureconfig/weaponservant/icon/2550013.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2550013.ys"
+  },
+  {
+    "id": "2550014",
+    "name": "Synchronic - Namtara",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1043",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Scar Marks and Soul Chains grant 1% independent damage per stack. Gaining stacks boosts team skill damage for 7s.",
+    "effectId": "104301",
+    "source": "https://mimir.cat/functors/namtara/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2550014.ys",
+      "textureconfig/weaponservant/icon438x238/2550014.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2550014.ys"
+  },
+  {
+    "id": "2550996",
+    "name": "Synchronic - Flan",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1046",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "At 50 Liberation Index, Penetration Bullets add 12% crit rate on hit. Spinning Throw can trigger extra bullets.",
+    "effectId": "104601",
+    "source": "https://mimir.cat/functors/flan/",
+    "images": [
+      "textureconfig/weaponservant/icon438x238/2550996.ys"
+    ],
+    "path": "textureconfig/weaponservant/icon438x238/2550996.ys"
+  },
+  {
+    "id": "2550997",
+    "name": "Synchronic - Hibari Takeda",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "1045",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Death Strike grants 4% Fire and independent damage for 10s, up to four stacks.",
+    "effectId": "104501",
+    "source": "https://mimir.cat/functors/hibari-takeda/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2550997.ys",
+      "textureconfig/weaponservant/icon438x238/2550997.ys",
+      "textureconfig/weaponservant/icon/2550997.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2550997.ys"
+  },
+  {
+    "id": "2550998",
+    "name": "Synchronic - Lorie",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "",
+    "type": "General",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Grants a 20% HP shield on entry and the first time HP drops below half. A broken shield releases a Water shockwave.",
+    "effectId": "421",
+    "source": "https://mimir.cat/functors/lorie/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2550998.ys",
+      "textureconfig/weaponservant/icon438x238/2550998.ys",
+      "textureconfig/weaponservant/icon/2550998.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2550998.ys"
+  },
+  {
+    "id": "2550999",
+    "name": "Synchronic - Vāsuki",
+    "zone": "Asterism",
+    "rarity": "5",
+    "hero": "",
+    "type": "General",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Direct attacks deal 15% extra damage against targets affected by qualifying abnormal states.",
+    "effectId": "420",
+    "source": "https://mimir.cat/functors/v%C4%81suki/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2550999.ys",
+      "textureconfig/weaponservant/illuservant/2550999.ys",
+      "textureconfig/weaponservant/icon438x238/2550999.ys",
+      "textureconfig/weaponservant/icon/2550999.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2550999.ys"
+  },
+  {
+    "id": "2590000",
+    "name": "Otherworlder - The Unawakened",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "",
+    "type": "Unawakened",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Awaken to select a five-star Functor from this Gen-zone.",
+    "effectId": "",
+    "source": "https://mimir.cat/functors/otherworlder-the-unawakened/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2590000.ys",
+      "textureconfig/weaponservant/icon438x238/2590000.ys",
+      "textureconfig/weaponservant/icon/2590000.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2590000.ys"
+  },
+  {
+    "id": "2590001",
+    "name": "Otherworlder - Bifang",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1070",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Jumping and landing grant three Blazefire Marks each. Evil Incineration no longer consumes them.",
+    "effectId": "107001",
+    "source": "https://mimir.cat/functors/bifang/",
+    "images": [
+      "textureconfig/weaponservant/illuservant/2590001.ys",
+      "textureconfig/weaponservant/icon438x238/2590001.ys"
+    ],
+    "path": "textureconfig/weaponservant/illuservant/2590001.ys"
+  },
+  {
+    "id": "2590003",
+    "name": "Otherworlder - Huang",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1075",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Casting a skill in Aflame grants the team 10% crit rate and 10% attribute damage for 10s.",
+    "effectId": "107501",
+    "source": "https://mimir.cat/functors/huang/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590003.ys",
+      "textureconfig/weaponservant/illuservant/2590003.ys",
+      "textureconfig/weaponservant/icon438x238/2590003.ys",
+      "textureconfig/weaponservant/icon/2590003.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590003.ys"
+  },
+  {
+    "id": "2590004",
+    "name": "Otherworlder - Kui",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1071",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 8% Wind damage. A Thunder hit within 0.3s of a team Wind hit can lower both resistances.",
+    "effectId": "107101",
+    "source": "https://mimir.cat/functors/kui/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590004.ys",
+      "textureconfig/weaponservant/illuservant/2590004.ys",
+      "textureconfig/weaponservant/icon438x238/2590004.ys",
+      "textureconfig/weaponservant/icon/2590004.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590004.ys"
+  },
+  {
+    "id": "2590005",
+    "name": "Otherworlder - Hujiao",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1072",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Lucky Coin lasts 2s longer. Joint attacks stack Wind resistance penalties and expiry restores ultimate charge.",
+    "effectId": "107201",
+    "source": "https://mimir.cat/functors/hujiao/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590005.ys",
+      "textureconfig/weaponservant/illuservant/2590005.ys",
+      "textureconfig/weaponservant/icon438x238/2590005.ys",
+      "textureconfig/weaponservant/icon/2590005.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590005.ys"
+  },
+  {
+    "id": "2590006",
+    "name": "Otherworlder - Shenli",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1076",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Tian Yuan allies gain 5% final damage and 2% direct melee and ranged damage.",
+    "effectId": "107601",
+    "source": "https://mimir.cat/functors/shenli/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590006.ys",
+      "textureconfig/weaponservant/illuservant/2590006.ys",
+      "textureconfig/weaponservant/icon438x238/2590006.ys",
+      "textureconfig/weaponservant/icon/2590006.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590006.ys"
+  },
+  {
+    "id": "2590007",
+    "name": "Otherworlder - Luan",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1074",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Skills 1–3 gain 12% base damage. Three derivative skills can coexist and casting them costs no Divine Grace.",
+    "effectId": "107401",
+    "source": "https://mimir.cat/functors/luan/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590007.ys",
+      "textureconfig/weaponservant/illuservant/2590007.ys",
+      "textureconfig/weaponservant/icon438x238/2590007.ys",
+      "textureconfig/weaponservant/icon/2590007.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590007.ys"
+  },
+  {
+    "id": "2590008",
+    "name": "Otherworlder - Tulou",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1060",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 18% base damage to Skill 3. In Spearsky range, Crashing Mountain replaces Crashing Spear.",
+    "effectId": "106001",
+    "source": "https://mimir.cat/functors/tulou/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590008.ys",
+      "textureconfig/weaponservant/illuservant/2590008.ys",
+      "textureconfig/weaponservant/icon438x238/2590008.ys",
+      "textureconfig/weaponservant/icon/2590008.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590008.ys"
+  },
+  {
+    "id": "2590009",
+    "name": "Otherworlder - Xuangui",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1061",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 8% independent damage and 28% base damage to Skill 3. The first ultimate or skillchain unlocks Hyperorder.",
+    "effectId": "106101",
+    "source": "https://mimir.cat/functors/xuangui/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590009.ys",
+      "textureconfig/weaponservant/illuservant/2590009.ys",
+      "textureconfig/weaponservant/icon438x238/2590009.ys",
+      "textureconfig/weaponservant/icon/2590009.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590009.ys"
+  },
+  {
+    "id": "2590010",
+    "name": "Otherworlder - Minniu",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1012",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Starts with 70 Rage. Skills 1–3 gain 16% base damage and avoiding damage for 3s grants 15% independent damage.",
+    "effectId": "101201",
+    "source": "https://mimir.cat/functors/minniu/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590010.ys",
+      "textureconfig/weaponservant/illuservant/2590010.ys",
+      "textureconfig/weaponservant/icon438x238/2590010.ys",
+      "textureconfig/weaponservant/icon/2590010.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590010.ys"
+  },
+  {
+    "id": "2590011",
+    "name": "Otherworlder - Fuzhu",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1073",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Each point of max Energy above 90 grants 1% team damage on entry, up to 30%. Astral Windblades lower Wind resistance.",
+    "effectId": "107301",
+    "source": "https://mimir.cat/functors/fuzhu/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590011.ys",
+      "textureconfig/weaponservant/illuservant/2590011.ys",
+      "textureconfig/weaponservant/icon438x238/2590011.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590011.ys"
+  },
+  {
+    "id": "2590012",
+    "name": "Otherworlder - Sanzhui",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1053",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Once per battle, Celestial Envoy grants eight Radiant Halo Marks over 5s. Defeating elites or bosses unlocks extra marks.",
+    "effectId": "105301",
+    "source": "https://mimir.cat/functors/sanzhui/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590012.ys",
+      "textureconfig/weaponservant/illuservant/2590012.ys",
+      "textureconfig/weaponservant/icon438x238/2590012.ys",
+      "textureconfig/weaponservant/icon/2590012.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590012.ys"
+  },
+  {
+    "id": "2590013",
+    "name": "Otherworlder - Auspicious Bifang",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1170",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 10% independent damage. Spending Golden Plume boosts ATK by 4.8% for 7s, up to three stacks.",
+    "effectId": "117001",
+    "source": "https://mimir.cat/functors/auspicious-bifang/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590013.ys",
+      "textureconfig/weaponservant/illuservant/2590013.ys",
+      "textureconfig/weaponservant/icon438x238/2590013.ys",
+      "textureconfig/weaponservant/icon/2590013.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590013.ys"
+  },
+  {
+    "id": "2590014",
+    "name": "Otherworlder - Man-man",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1054",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 10% independent damage and four types of Soul Beckon Marks on entry. Guiding Lantern boosts Shadow allies.",
+    "effectId": "105401",
+    "source": "https://mimir.cat/functors/man-man/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590014.ys",
+      "textureconfig/weaponservant/illuservant/2590014.ys",
+      "textureconfig/weaponservant/icon438x238/2590014.ys",
+      "textureconfig/weaponservant/icon/2590014.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590014.ys"
+  },
+  {
+    "id": "2590015",
+    "name": "Otherworlder - Mengji",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "1077",
+    "type": "Signature",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Adds 8% independent damage and 40 Craftsmanship on entry. Astral Radiance can boost Tian Yuan allies' crit damage.",
+    "effectId": "107701",
+    "source": "https://mimir.cat/functors/mengji/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590015.ys",
+      "textureconfig/weaponservant/illuservant/2590015.ys",
+      "textureconfig/weaponservant/icon438x238/2590015.ys",
+      "textureconfig/weaponservant/icon/2590015.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590015.ys"
+  },
+  {
+    "id": "2590999",
+    "name": "Otherworlder - Zheng",
+    "zone": "Tian Yuan",
+    "rarity": "5",
+    "hero": "",
+    "type": "General",
+    "atk": 100,
+    "keyAtk": 20,
+    "effect": "Modifying levels B, A and S add 6% damage to normal attacks, skills and ultimates respectively. Omega doubles the bonuses.",
+    "effectId": "425",
+    "source": "https://mimir.cat/functors/zheng/",
+    "images": [
+      "textureconfig/weaponservant/portrait/2590999.ys",
+      "textureconfig/weaponservant/illuservant/2590999.ys",
+      "textureconfig/weaponservant/icon438x238/2590999.ys",
+      "textureconfig/weaponservant/icon/2590999.ys"
+    ],
+    "path": "textureconfig/weaponservant/portrait/2590999.ys"
+  }
+]

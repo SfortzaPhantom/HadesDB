@@ -1,0 +1,15 @@
+#moviePanel,#audioPanel{margin:18px 0}
+#moviePanel video{border-radius:8px;margin-bottom:12px}
+#moviePanel p:empty,#audioPanel p:empty{display:none}
+#assetDetails .mediaActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#assetDetails .mediaActions:empty{display:none}
+#assetDetails audio{height:40px;flex:1;min-width:min(100%,240px);max-width:100%}
+#assetDetails .soundHeading{color:var(--silver);margin-bottom:12px}
+#assetDetails .trackFilters{display:flex;gap:10px;flex-wrap:wrap}
+#assetDetails .trackFilters label{flex:1;min-width:min(210px,100%)}
+#assetDetails .trackFilters select{flex:2;min-width:min(310px,100%);max-width:100%}
+#assetDetails .soundDetail small{display:block;margin:10px 0;overflow-wrap:anywhere}
+#assetDetails #audioPanel{padding:18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,#2c3155,#1e2037)}
+#assetDetails #audioPanel p{margin-bottom:0}
+.entry.audio .noArt{background:radial-gradient(ellipse at bottom,#434969,#20233e);color:var(--silver)}
+@media(max-width:520px){#assetDetails #audioPanel{padding:12px}#assetDetails .mediaActions{gap:6px}#assetDetails .mediaActions button{padding:0 10px}}
