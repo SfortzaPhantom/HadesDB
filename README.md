@@ -8,11 +8,15 @@ Choose the Windows reader for personal use, the server for a self-hosted site, o
 
 | Edition | Download | SHA-256 | Setup |
 | --- | --- | --- | --- |
-| **Local** · Portable Windows reader | [Hades-Local.zip](https://github.com/SfortzaPhantom/HadesDB/releases/download/local-v1.0.0/Hades-Local.zip) | [Checksum](https://github.com/SfortzaPhantom/HadesDB/releases/download/local-v1.0.0/SHA256SUMS.txt) | [Local guide](docs/LOCAL.md) |
-| **Server** · Data origin and compiled browser | [Hades-Server.zip](https://github.com/SfortzaPhantom/HadesDB/releases/download/server-v1.0.0/Hades-Server.zip) | [Checksum](https://github.com/SfortzaPhantom/HadesDB/releases/download/server-v1.0.0/SHA256SUMS.txt) | [Server guide](docs/SERVER.md) |
-| **Netlify** · Browser for a separate CDN | [Hades-Netlify.zip](https://github.com/SfortzaPhantom/HadesDB/releases/download/netlify-v1.0.0/Hades-Netlify.zip) | [Checksum](https://github.com/SfortzaPhantom/HadesDB/releases/download/netlify-v1.0.0/SHA256SUMS.txt) | [Deployment guide](docs/DEPLOYMENT.md) |
+| **Local** · Portable Windows reader | [Hades-Local.zip](https://github.com/SfortzaPhantom/HadesDB/releases/download/local-v1.1.0/Hades-Local.zip) | [Checksum](https://github.com/SfortzaPhantom/HadesDB/releases/download/local-v1.1.0/SHA256SUMS.txt) | [Local guide](docs/LOCAL.md) |
+| **Server** · Data origin and compiled browser | [Hades-Server.zip](https://github.com/SfortzaPhantom/HadesDB/releases/download/server-v1.1.0/Hades-Server.zip) | [Checksum](https://github.com/SfortzaPhantom/HadesDB/releases/download/server-v1.1.0/SHA256SUMS.txt) | [Server guide](docs/SERVER.md) |
+| **Netlify** · Browser for a separate CDN | [Hades-Netlify.zip](https://github.com/SfortzaPhantom/HadesDB/releases/download/netlify-v1.1.0/Hades-Netlify.zip) | [Checksum](https://github.com/SfortzaPhantom/HadesDB/releases/download/netlify-v1.1.0/SHA256SUMS.txt) | [Deployment guide](docs/DEPLOYMENT.md) |
 
-These links point to v1.0.0, tested with Global PC 2.23.303 (build 303). See [GitHub Releases](https://github.com/SfortzaPhantom/HadesDB/releases) for release notes and other versions.
+These downloads are for **Hades v1.1.0**, tested with Global PC 2.23.303 (build 303). See [GitHub Releases](https://github.com/SfortzaPhantom/HadesDB/releases) for release notes and earlier versions.
+
+### Automatic previews
+
+Local starts rendering missing model thumbnails when you open a connected cache. Keep the tab visible while it builds the WebP files in `.cache/portraits/`. Cards on screen take priority. Server and Netlify use published previews when available and render missing visible models in the browser. See [local setup](docs/LOCAL.md#browse-content) and [hosted previews](docs/DEPLOYMENT.md#catalog-previews).
 
 ## Quick start
 

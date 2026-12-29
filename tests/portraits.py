@@ -23,7 +23,8 @@ def browser(p):
 
 def generate(limit=0, kind='hero', force=False):
     OUT.mkdir(exist_ok=True, parents=True)
-    subprocess.run([ROOT/'node_modules/.bin/esbuild.cmd', 'web/portraits.js', '--bundle', '--outfile=.cache/portraits.js'],
+    subprocess.run([ROOT/'node_modules/.bin/esbuild.cmd', 'web/portraits.js', '--bundle',
+                    '--global-name=portraits', '--outfile=.cache/portraits.js'],
                    check=True, cwd=ROOT)
     items = json.load(urllib.request.urlopen(URL+'api/catalog'))['entries']
     with sync_playwright() as p:
@@ -33,6 +34,7 @@ def generate(limit=0, kind='hero', force=False):
         page.goto(URL+'preview')
         page.on('console', lambda msg: print(msg.text[:600]) if msg.type == 'error' else None)
         page.add_script_tag(path=str(ROOT/'.cache/portraits.js'))
+        page.evaluate('()=>{ window.portrait = portraits.createPortraitRenderer() }')
         total = 0
         for item in items:
             if item['kind'] not in kind.split(',') or (limit and total >= limit):
@@ -42,7 +44,14 @@ def generate(limit=0, kind='hero', force=False):
             if target.exists() and not force:
                 continue
             try:
-                data = page.evaluate('key=>window.portrait(key)',key)
+                data = page.evaluate('''async ([key,kind])=> {
+                    const blob=await window.portrait(key,kind)
+                    return new Promise(resolve=>{
+                        const reader=new FileReader()
+                        reader.onload=()=>resolve(reader.result)
+                        reader.readAsDataURL(blob)
+                    })
+                }''',[key,item['kind']])
                 target.write_bytes(base64.b64decode(data.split(',')[1]))
                 total += 1
                 print(total,item['code'],target.stat().st_size,flush=True)

@@ -1,6 +1,7 @@
 import {$,$$,icon,esc,labels,option,outfits,outfitName,identity,partName,num,imageView,zip,norm,collate} from './ui.js'
 
 import {assetURL,hosted} from './source.js'
+import {Portraits} from './portraits.js'
 
 const translate=s=>s
 const person=g=>(g.original||g.name).split(' · ')[0]
@@ -19,7 +20,7 @@ export class Database {
     this.catalog=catalog
     this.groups=catalog.entries
     this.profiles=profiles
-    this.previews=new Set(previews)
+    this.portraits=new Portraits(this.groups,previews)
     this.open=open
     this.favs=new Set(JSON.parse(localStorage.agStars||'[]'))
     this.filters=new Map()
@@ -54,9 +55,11 @@ export class Database {
   }
   portrait(g) {
     const key=g.variants[0].key
-    const url=g.hasRig!==false&&this.previews.has(key)?'/portraits/'+key+'.webp':
-      g.avatar?'/api/picture/'+g.avatar+'?preview=1':''
-    return url?`<img loading="lazy" src="${esc(assetURL(url))}" alt="">`:icon(g.kind==='fx'?'Orbit':'Box',30)
+    const placeholder=icon(g.kind==='fx'?'Orbit':'Box',30)
+    if(g.avatar&&(g.hasRig===false||!this.portraits.ready.has(key)))
+      return `<img loading="lazy" src="${esc(assetURL('/api/picture/'+g.avatar+'?preview=1'))}" alt="">`
+    if(g.hasRig===false)return placeholder
+    return `<span class="modelPreview" data-preview="${esc(key)}" data-index="${g.idx}">${placeholder}<img loading="lazy" alt=""></span>`
   }
   star(g) {
     return `<button class="icon star ${this.favs.has(identity(g))?'starred':''}" data-star="${esc(identity(g))}" title="Favorites">${icon('Star',16)}</button>`
@@ -69,6 +72,7 @@ export class Database {
     $('#list').innerHTML=result.map(g=>`<div class="item ${g===active?'active':''}"><button data-group="${g.idx}" title="${esc(g.name)}">
       <span class="thumb">${this.portrait(g)}</span><span class="itemText"><b>${esc(modelTitle(g))}</b><small>${esc(caption(g))}</small></span><code>${esc(g.code)}</code></button>${this.star(g)}</div>`).join('')||
       '<p class="empty">No matches</p>'
+    this.portraits.observe($('#list'))
   }
   catalogPage(kind) {
     this.kind=kind
@@ -167,6 +171,7 @@ export class Database {
       const title=group?`<h2 class="groupHeading">${esc(label)} <small>${rows.length}</small></h2>`:''
       return title+rows.map(card).join('')
     }).join('')||'<p class="empty">No matches</p>'
+    this.portraits.observe($('#cards'))
   }
   exportMaps(button,maps,name){
     return zip(button,[...maps].map(([ref,label])=>({id:'texture/'+ref,label})),name+'-materials')
@@ -258,6 +263,7 @@ export class Database {
       else if(i===0)box.querySelector('.bioGrid').after(archiveLinks)
       else box.append(archiveLinks)
       db.archive.profile(g.code,archiveLinks,i)
+      db.portraits.observe(box)
       box.scrollTop=0
     }
     $$('.d-tabs button').forEach((b,i)=>b.onclick=()=>section(i))

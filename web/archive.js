@@ -303,6 +303,7 @@ export class Archive {
       box.querySelector('input').onchange=e=>turn(e.target.value)
     })
     $('#mediaGrid').innerHTML=this.visible.map((r,i)=>this.card(r,i)).join('')||'<p class="empty">No results. Try fewer filters or another keyword.</p>'
+    this.db.portraits.observe($('#mediaGrid'))
     $$('[data-inspect]').forEach(b=>b.onclick=()=>this.inspect(this.visible[b.dataset.inspect]))
     $$('[data-pick]').forEach(b=>b.onchange=()=>{
       const r=this.visible[b.dataset.pick]

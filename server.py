@@ -8,11 +8,15 @@ import re
 import sys
 import threading
 import traceback
+from io import BytesIO
+from pathlib import Path
+from tempfile import NamedTemporaryFile
 from shutil import copyfileobj
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit, parse_qs
 from urllib.request import urlopen
+from PIL import Image
 
 from catalog import catalog, files, profiles
 from inventory import CACHE, ROOT
@@ -30,6 +34,27 @@ from video_export import Encoders
 
 def encode(data):
     return json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()
+
+
+def save_portrait(key, body):
+    """Only store a single decoded thumbnail, never arbitrary uploaded bytes."""
+    with Image.open(BytesIO(body), formats=['WEBP']) as image:
+        if image.size != (384, 384) or getattr(image, 'is_animated', False):
+            raise ValueError('Expected a 384 × 384 WebP thumbnail.')
+        picture = image.convert('RGBA')
+    if not picture.getbbox():
+        raise ValueError('Empty thumbnail.')
+    folder = CACHE / 'portraits'
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / (key + '.webp')
+    with NamedTemporaryFile(dir=folder, suffix='.part', delete=False) as tmp:
+        temporary = Path(tmp.name)
+    try:
+        with temporary.open('wb') as tmp:
+            picture.save(tmp, format='WEBP', quality=92)
+        temporary.replace(target)
+    finally:
+        temporary.unlink(missing_ok=True)
 
 
 class LocalServer(ThreadingHTTPServer):
@@ -53,6 +78,7 @@ class LocalServer(ThreadingHTTPServer):
             local_settings.remember(inv.base)
         Library.texture.cache_clear()
         self.library = library
+        self.portrait_keys = {g['variants'][0]['key'] for g in data['entries'] if g.get('hasRig') is not False}
         self.catalog, self.files, self.profiles = index, bundles, metadata
         self.folder = str(inv.base)
         self.first = False
@@ -117,9 +143,10 @@ class Handler(BaseHTTPRequestHandler):
         url = urlsplit(self.path)
         video = re.fullmatch(r'/api/render/(start|frame|finish|cancel)',url.path)
         movie = re.fullmatch(r'/api/movie/([a-f0-9]{32})', url.path)
+        portrait = re.fullmatch(r'/api/portraits/([a-f0-9]{32})', url.path)
         upload = re.fullmatch(r'/api/import/([a-f0-9]{32})/(movie|\d{1,6})/([a-z0-9]{2,5})', url.path)
         hosts = (f'127.0.0.1:{port}', f'localhost:{port}')
-        if ((not video and not movie and not upload and self.path not in ('/api/refresh', '/api/zip', '/api/settings')) or self.headers.get('Host') not in hosts
+        if ((not video and not movie and not upload and not portrait and self.path not in ('/api/refresh', '/api/zip', '/api/settings')) or self.headers.get('Host') not in hosts
                 or self.headers.get('X-AG-Local') != '1' or self.headers.get('Origin') not in
                 {f'http://{h}' for h in hosts}):
             self.close_connection = True
@@ -134,12 +161,19 @@ class Handler(BaseHTTPRequestHandler):
                                                       upload[3], self.rfile, length)
                     self.server.media = None
                 return self.send(encode(result), 'application/json')
-            if not 0 <= length <= (32 << 20 if video and video[1]=='frame' else 32*1024) or self.headers.get('Transfer-Encoding'):
+            limit = 32 << 20 if video and video[1]=='frame' else 512 << 10 if portrait else 32 << 10
+            if not 0 <= length <= limit or self.headers.get('Transfer-Encoding'):
                 self.close_connection = True
                 return self.send(b'Invalid length','text/plain',413)
             body = self.rfile.read(length)
             if self.path == '/api/settings':
                 return self.send(encode(self.server.configure(json.loads(body))), 'application/json')
+            if portrait:
+                with self.server.lock:
+                    if not self.server.library or portrait[1] not in self.server.portrait_keys:
+                        raise ValueError('Unknown model thumbnail.')
+                    save_portrait(portrait[1], body)
+                return self.send(b'{}', 'application/json')
             if movie:
                 inv = self.server.library.inv
                 name = archive.safe_name(inv.names[movie[1]].rsplit('/', 1)[-1][:-4])
@@ -257,7 +291,6 @@ class Handler(BaseHTTPRequestHandler):
                 body = self.server.media
             return self.send(body, 'application/json')
         if path.startswith('/api/download/'):
-            from io import BytesIO
             with self.server.lock:
                 name,body = archive.resolve_download(self.server.library,path[len('/api/download/'):])
             with (BytesIO(body) if isinstance(body,bytes) else body.open('rb')) as stream:

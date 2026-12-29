@@ -6,6 +6,12 @@ The [GitHub package](GIT.md) also contains the Python server and CDN utilities. 
 
 The server package includes `Start CDN.cmd` for a data-only origin. [Server instructions](SERVER.md) · [Contributor workflow](WORKFLOW.md)
 
+## Catalog previews
+
+The browser reads `api/previews.json` and loads the listed WebP files from `portraits/`. When a visible card has no preview or character artwork, the browser can render the model using the existing model and texture endpoints. This requires WebGL and the matching model dependencies. The result stays in the current page.
+
+To publish ready-made previews, open the local reader with the same Global build and keep its tab visible while it fills `.cache/portraits/`. Run the index export again to copy the available WebPs and refresh `api/previews.json` together.
+
 ## 1. Prepare the content endpoint
 
 Obtain the public HTTPS address of a published Hades dataset from the content operator. For example, with `https://cdn.example.org/hades/global-303`, the catalog must be readable at `https://cdn.example.org/hades/global-303/api/catalog.json`. Use the **parent of `api/`** for `HADES_CDN`. Replace all example domains in this guide.

@@ -11,6 +11,7 @@ import unittest
 from unittest.mock import patch
 
 import av
+from PIL import Image
 
 import cdn_export
 import cdn_origin
@@ -102,6 +103,27 @@ class DeliveryTests(unittest.TestCase):
                 self.assertIn('Content-Range', headers['Access-Control-Expose-Headers'])
         headers, _ = self.request(httpd, path, headers={'Range': f'bytes={len(expected)}-'}, status=416)
         self.assertEqual(headers['Content-Range'], f'bytes */{len(expected)}')
+
+    def test_local_portrait_cache_accepts_only_active_models(self):
+        local = server.LocalServer(('127.0.0.1', 0), server.Handler)
+        local.lock = threading.Lock()
+        key = 'c' * 32
+        local.library = SimpleNamespace(inv=SimpleNamespace(entries={key: {}, self.audio: {}}))
+        local.portrait_keys = {key}
+        image = BytesIO()
+        Image.new('RGBA', (384, 384), 'red').save(image, 'WEBP')
+        with serving(local):
+            path = '/api/portraits/' + key
+            self.data(local, '/api/portraits/' + self.audio, method='POST', body=image.getvalue(), status=422)
+            self.data(local, path, method='POST', body=b'invalid', status=422)
+            self.assertEqual(self.data(local, '/api/previews'), [])
+            self.data(local, path, method='POST', body=image.getvalue())
+            self.assertEqual(self.data(local, '/api/previews'), [key])
+            url = '/portraits/' + key + '.webp'
+            cached = self.request(local, url, mime='image/webp')[1]
+            self.assertEqual(Image.open(BytesIO(cached)).size, (384, 384))
+            self.data(local, path, method='POST', body=b'invalid', status=422)
+            self.assertEqual(self.request(local, url)[1], cached)
 
     def test_setup_import_and_cdn(self):
         local = server.LocalServer(('127.0.0.1', 0), server.Handler)

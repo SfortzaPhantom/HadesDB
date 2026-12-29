@@ -9,6 +9,7 @@
 
 ## Browse content
 
+- **Catalog previews** start building in the background when the reader opens a connected cache. Keep the tab visible while it renders. Cards on screen take priority. Hades saves the 384 × 384 WebP files under `.cache/portraits/` by model key and reuses them after restart. A missing rig can still show the game's character art.
 - [Story](http://127.0.0.1:48931/#archive/chapters) saves progress for this build in the browser. Use the arrow keys for dialogue, R for the log and language selector, U to hide the interface and I for auto advance. S plays available voice cues and M controls available music.
 - [Events](http://127.0.0.1:48931/#archive/events) lists story events, stages, activities, missions, rewards and art. **Event JSON** saves a single entry.
 - [Gallery](http://127.0.0.1:48931/#archive/gallery) includes Worldview, Music Dossier, Opponent Intel and Illustrations. Open an image to load the full artwork and click it to zoom. Missing illustrations and backgrounds can download from the official Global resource host into `.cache/art/global/<build>/`. For installed artwork only, run `Hades.exe --offline`.
