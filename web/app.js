@@ -351,12 +351,27 @@ $('#global').onclick=()=>{
   if(location.hash.startsWith('#archive/all')&&$('#mediaQuery'))$('#mediaQuery').focus()
   else location.hash='#archive/all'
 }
-$('#help').onclick=()=>modal('Controls & sources',`<div class="help"><p>Drag to orbit. Scroll to zoom, right-drag to pan. Use one or two fingers on a touch screen.</p>
+$('#help').onclick=()=>modal('Controls & sources',`<div class="help">
+  <p>Hades by <a href="https://github.com/SfortzaPhantom" target="_blank" rel="noopener noreferrer">sfortzaphantom on GitHub</a></p>
+  <h3>3D Viewer</h3>
+  <p>Drag to orbit. Scroll to zoom, right-drag to pan. Use one or two fingers on a touch screen.</p>
   <p><kbd>Space</kbd> Play / pause &nbsp; <kbd>F</kbd> Fit &nbsp; <kbd>H</kbd> Panels &nbsp; <kbd>/</kbd> Search</p>
   <p><kbd>W</kbd> Wireframe &nbsp; <kbd>B</kbd> Skeleton &nbsp; <kbd>←</kbd> <kbd>→</kbd> Seek</p>
-  <h3>Data sources</h3><p>${esc(db.catalog.source)} · ${esc(db.catalog.version)} · build ${db.catalog.build} · ${num(db.catalog.unity)} UnityFS. ${hosted?'Files load from the published collection.':'Change your installation in Settings. Use Refresh index after downloading game files.'}</p>
-  <p>${esc(db.catalog.nameSource)}. Reference profiles fill gaps in the game data.</p>
-  <p>Lighting approximates the game. Physics and live effects are unavailable. GLB includes the visible parts and current clip.</p></div>`)
+  <p>Lighting approximates the game. Physics and live effects are unavailable. GLB includes the visible parts and current clip.</p>
+  <h3>Data sources</h3>
+  ${db?`<p>${esc(db.catalog.source)} · ${esc(db.catalog.version)} · build ${db.catalog.build} · ${num(db.catalog.unity)} UnityFS. ${hosted?'Files load from the published collection.':'Change your installation in Settings. Use Refresh index after downloading game files.'}</p>
+  <p>${esc(db.catalog.nameSource)}. Reference profiles fill gaps in the game data.</p>`:''}
+  <p><a href="https://mimir.cat/" target="_blank" rel="noopener noreferrer">Mimir.cat</a> and
+    <a href="https://aethergazer.nagami.moe/modifier" target="_blank" rel="noopener noreferrer">Skuld DB</a>
+    provided character profiles, enemy names, functor and sigil references.</p>
+  <p>Character names and IDs were cross-checked against
+    <a href="https://wiki.biligame.com/dhmmr/index.php?title=筛选页面:修正者筛选&amp;oldid=22493" target="_blank" rel="noopener noreferrer">BWiki</a>,
+    <a href="https://aethergazer.top/设定/角色id表" target="_blank" rel="noopener noreferrer">aethergazer.top</a> and
+    <a href="https://www.pocketgamer.com/aether-gazer/tier-list/" target="_blank" rel="noopener noreferrer">Pocket Gamer</a>.</p>
+  <h3>Design inspiration</h3>
+  <p><a href="https://encore.moe/character?lang=en" target="_blank" rel="noopener noreferrer">Encore</a> inspired the character catalog and 3D viewer.
+    <a href="https://wgaa-archive.com/en" target="_blank" rel="noopener noreferrer">WGAA Archive</a> inspired the media browser.</p>
+  </div>`)
 $('#renderExport').onclick=()=>exportModel(stage,current,variant,db.archive)
 for(const [id,ext] of [['photo','png'],['export','glb']]){
   const button=$('#'+id)

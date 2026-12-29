@@ -167,6 +167,8 @@ dialog::backdrop{background:#050a11ba;backdrop-filter:blur(4px)}
 #body p{color:#c0cad6}
 .help{padding-bottom:10px}
 .help h3{margin-top:22px}
+.help a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.help a:hover{color:var(--text)}
 .textures{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
 .textures button{min-width:0;display:block;text-align:left}
 .textures img,.imageView{border-radius:8px;background:repeating-conic-gradient(#2c3643 0 25%,#23263b 25% 50%) 0 0/24px 24px}
