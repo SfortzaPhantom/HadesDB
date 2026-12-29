@@ -15,7 +15,7 @@ npm.cmd ci
 npm.cmd run netlify
 py -3.12 tools/github_release.py
 git init -b main
-git add -- .gitignore README.md AGENTS.md docs/GIT.md docs/DEPLOYMENT.md docs/SERVER.md docs/LOCAL.md docs/WORKFLOW.md package.json package-lock.json netlify.toml release.mjs public/index.html public/logo.svg public/config.js web "Start Hades.cmd" "Start Server.cmd" "Start CDN.cmd" requirements.txt "*.py" data tests tools
+git add -- .gitignore README.md AGENTS.md docs/GIT.md docs/DEPLOYMENT.md docs/SERVER.md docs/LOCAL.md docs/WORKFLOW.md package.json package-lock.json netlify.toml Local Server Netlify public/index.html public/logo.svg public/config.js web "Start Hades.cmd" "Start Server.cmd" "Start CDN.cmd" requirements.txt "*.py" data tests tools
 git diff --cached --stat
 git status --short
 ```

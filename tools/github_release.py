@@ -6,7 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'dist' / 'Hades-GitHub.zip'
 BROWSER = (
     '.gitignore', 'AGENTS.md', 'README.md', 'docs/GIT.md', 'docs/DEPLOYMENT.md',
-    'docs/WORKFLOW.md', 'netlify.toml', 'package.json', 'package-lock.json', 'release.mjs',
+    'docs/WORKFLOW.md', 'netlify.toml', 'package.json', 'package-lock.json',
+    'Netlify/README.md', 'Netlify/release.mjs',
     'public/index.html', 'public/logo.svg', 'public/config.js', 'web/portraits.js',
     'web/app.js', 'web/archive.js', 'web/browserMovie.js', 'web/bvh.js',
     'web/chapters.js', 'web/database.js', 'web/export.js', 'web/files.js',
@@ -17,6 +18,8 @@ BROWSER = (
     'web/playback.js', 'web/playback.css',
 )
 SERVER = (
+    'Local/README.md', 'Local/Start Hades.cmd', 'Server/README.md',
+    'Server/Start Server.cmd', 'Server/Start CDN.cmd',
     'Start Hades.cmd', 'requirements.txt', 'docs/SERVER.md', 'docs/LOCAL.md',
     'server.py', 'inventory.py', 'archive.py', 'availability.py', 'catalog.py',
     'game_names.py', 'related.py', 'story_index.py', 'models.py', 'materials.py',
