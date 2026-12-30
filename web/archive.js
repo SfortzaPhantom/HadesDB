@@ -48,7 +48,79 @@ const topic=r=>[r.chapter||r.series,r.chapter?r.series:''].filter(Boolean).join(
 const highlight=s=>esc(clean(s)).replace(/^([^：:\n]{1,28})[:：]\s*/, '<strong>$1</strong> ')
 const limit=30
 
-// Inline players prepare media only when used, so browsing a page does not encode every movie.
+// Prepare visible players automatically, with a small limit on concurrent conversions.
+function observeInlineMedia(grid){
+  const players=[...grid.querySelectorAll('.inlineMedia audio,.inlineMedia video')]
+  if(!players.length)return ()=>{}
+  const controller=new AbortController(),pending=new Set(),started=new Set()
+  const active={audio:0,video:0}
+  let live=true
+  function pump(){
+    if(!live)return
+    for(const player of pending){
+      const kind=player.localName
+      if(active[kind]<(kind==='video'?1:2))start(player)
+    }
+  }
+  async function start(player){
+    if(!live||started.has(player))return
+    const kind=player.localName, status=player.closest('.inlineMedia').querySelector('small')
+    pending.delete(player);started.add(player);active[kind]++
+    let finished=false
+    const finish=()=>{
+      if(finished)return
+      finished=true
+      player.removeEventListener('loadedmetadata',finish)
+      player.removeEventListener('error',finish)
+      active[kind]--
+      pump()
+    }
+    try{
+      let url=player.dataset.source
+      if(kind==='audio'){
+        const info=await fetchData('/api/bank/'+player.dataset.bank,controller.signal)
+        const track=info.tracks?.find(t=>!t.error&&t.published!==false)
+        if(!track)throw Error(info.audioError||'No playable audio track.')
+        url=assetURL('/api/audio/'+player.dataset.bank+'/'+track.id)
+      }
+      if(!live)return
+      player.addEventListener('loadedmetadata',finish,{once:true})
+      player.addEventListener('error',finish,{once:true})
+      player.preload='metadata'
+      player.src=url
+      player.load()
+    }catch(error){
+      if(live)status.textContent=error.message
+      finish()
+    }
+  }
+  const observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries){
+      if(isIntersecting&&!started.has(target))pending.add(target)
+      else pending.delete(target)
+    }
+    pump()
+  }):null
+  const prioritize=event=>{
+    const player=event.target.closest('audio,video')
+    if(player&&players.includes(player))start(player)
+  }
+  grid.addEventListener('pointerdown',prioritize,true)
+  grid.addEventListener('focusin',prioritize,true)
+  for(const player of players){
+    if(observer)observer.observe(player)
+    else pending.add(player)
+  }
+  if(!observer)pump()
+  return ()=>{
+    if(!live)return
+    live=false;controller.abort();observer?.disconnect()
+    grid.removeEventListener('pointerdown',prioritize,true)
+    grid.removeEventListener('focusin',prioritize,true)
+    for(const player of started){player.removeAttribute('src');player.load()}
+  }
+}
+
 document.addEventListener('play',event=>{
   if(!(event.target instanceof HTMLMediaElement))return
   for(const player of document.querySelectorAll('audio,video'))if(player!==event.target)player.pause()
@@ -62,6 +134,10 @@ document.addEventListener('loadstart',event=>{
   if(box)box.querySelector('small').textContent='Preparing preview…'
 },true)
 document.addEventListener('canplay',event=>{
+  const box=event.target.closest?.('.inlineMedia')
+  if(box)box.querySelector('small').textContent=''
+},true)
+document.addEventListener('loadedmetadata',event=>{
   const box=event.target.closest?.('.inlineMedia')
   if(box)box.querySelector('small').textContent=''
 },true)
@@ -193,6 +269,7 @@ export class Archive {
     history.replaceState(null,'','#archive/'+this.kind+(str?'?'+str:''))
   }
   async show(path){
+    this.stopInline?.()
     const [key,search]=path.split('?')
     const kind=Object.hasOwn(titles,key)?key:'gallery'
     const route=location.hash
@@ -298,6 +375,7 @@ export class Archive {
     },300)
   }
   render(){
+    this.stopInline?.()
     const p=this.params, kind=this.kind
     const words=norm(p.get('q')).trim().split(/\s+/).filter(Boolean)
     const facets=['series','kind','hero','chapter','zone','rarity','lang','collection'].filter(k=>p.get(k))
@@ -323,6 +401,7 @@ export class Archive {
       box.querySelector('input').onchange=e=>turn(e.target.value)
     })
     $('#mediaGrid').innerHTML=this.visible.map((r,i)=>this.card(r,i)).join('')||'<p class="empty">No results. Try fewer filters or another keyword.</p>'
+    this.stopInline=observeInlineMedia($('#mediaGrid'))
     this.db.portraits.observe($('#mediaGrid'))
     $$('[data-inspect]').forEach(b=>b.onclick=()=>this.inspect(this.visible[b.dataset.inspect]))
     $$('[data-pick]').forEach(b=>b.onchange=()=>{
@@ -378,8 +457,8 @@ export class Archive {
     const title=r.kind==='video'&&r.chapter&&!r.storyId?r.chapter+' · '+r.id.replace('story_',''):r.title
     const inline=r.key&&(['audio','video'].includes(r.kind))&&(!hosted||r.kind!=='video'||this.movies.has(r.key))
     const player=inline?`<div class="inlineMedia">${r.kind==='video'
-      ?`<video controls playsinline preload="none" aria-label="${esc(title)}" ${cover?`poster="${esc(preview(cover))}"`:''} src="${esc(assetURL('/api/movie/'+r.key))}"></video>`
-      :`<audio controls preload="none" aria-label="${esc(title)}" src="${esc(assetURL('/api/audio/'+r.key+'/0'))}"></audio>`}<small role="status"></small></div>`:''
+      ?`<video controls playsinline preload="none" aria-label="${esc(title)}" ${cover?`poster="${esc(preview(cover))}"`:''} data-source="${esc(assetURL('/api/movie/'+r.key))}"></video>`
+      :`<audio controls preload="none" aria-label="${esc(title)}" data-bank="${esc(r.key)}"></audio>`}<small role="status"></small></div>`:''
     return `<article class="entry ${r.kind} ${text?'lineCard':''}">
       <button class="openEntry" data-inspect="${i}" title="${esc(r.path||title)}">
         ${text?`<span class="lineTitle"><b>${esc(title)}</b><small>${esc(r.series)} · ${r.english||r.lang==='en'?'EN':'CN'} · ${r.kind==='scripts'?r.count+' lines':r.kind==='stories'?r.lines.length+' lines':r.id}</small></span><span class="snippet">${highlight(this.lineMatches?.get(r.id)?.snippet||r.snippet)}</span>`:

@@ -58,6 +58,7 @@ function raw(ref){
 async function route(){
   if(!location.hash)history.replaceState(null,'','#catalog/hero')
   const [mode,kind,code,key]=location.hash.slice(1).split('/')
+  if(mode!=='archive')db.archive.stopInline?.()
   closePanels()
   if($('#modal').open)$('#modal').close()
   if(mode==='archive'||mode==='catalog'&&Object.hasOwn(labels,kind)){

@@ -46,6 +46,7 @@ def main():
                 url = f'http://127.0.0.1:{app.server_port}/'
                 page.goto(url + '#archive/video')
                 page.wait_for_selector('.entry.video .inlineMedia video')
+                page.wait_for_function('document.querySelector(".entry.video video").readyState >= 1')
                 page.locator('.entry.video video').first.evaluate('el => { el.muted=true; el.play() }')
                 page.wait_for_function('document.querySelector(".entry.video video").readyState >= 2')
                 with page.expect_download() as save:
@@ -54,6 +55,7 @@ def main():
                     assert len(list(clip.decode(video=0))) == 24
                 page.goto(url + '#archive/audio')
                 page.wait_for_selector('.entry.audio .inlineMedia audio')
+                page.wait_for_function('document.querySelector(".entry.audio audio").readyState >= 1')
                 page.locator('.entry.audio audio').first.evaluate('el => { el.muted=true; el.play() }')
                 page.wait_for_function('document.querySelector(".entry.audio audio").readyState >= 2')
                 with page.expect_download() as save:
