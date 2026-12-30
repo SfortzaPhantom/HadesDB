@@ -9,7 +9,17 @@
 #assetDetails .trackFilters label{flex:1;min-width:min(210px,100%)}
 #assetDetails .trackFilters select{flex:2;min-width:min(310px,100%);max-width:100%}
 #assetDetails .soundDetail small{display:block;margin:10px 0;overflow-wrap:anywhere}
-#assetDetails #audioPanel{padding:18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(120deg,#2c3155,#1e2037)}
+#assetDetails #audioPanel{padding:18px;border:1px solid var(--line);border-radius:12px;background:#dce6ee}
 #assetDetails #audioPanel p{margin-bottom:0}
-.entry.audio .noArt{background:radial-gradient(ellipse at bottom,#434969,#20233e);color:var(--silver)}
+.entry:has(.inlineMedia) .openEntry{height:auto}
+.entry.video:has(.inlineMedia) .openEntry .artBox{display:none}
+.entry:has(.inlineMedia) .caption{padding-right:76px}
+.entry:has(.inlineMedia)>a.icon{top:6px;right:39px;bottom:auto;color:var(--text);background:var(--soft);border-radius:50%;width:29px;height:29px}
+.inlineMedia{padding:0 10px 10px}
+.inlineMedia audio,.inlineMedia video{display:block;width:100%;max-width:100%}
+.inlineMedia audio{height:36px}
+.inlineMedia video{aspect-ratio:2.08;background:#26374a;object-fit:contain;border-radius:5px}
+.inlineMedia small:empty{display:none}
+.inlineMedia small{display:block;margin-top:4px}
+.entry.audio .noArt{background:radial-gradient(ellipse at bottom,#8594a5,#394e68);color:white}
 @media(max-width:520px){#assetDetails #audioPanel{padding:12px}#assetDetails .mediaActions{gap:6px}#assetDetails .mediaActions button{padding:0 10px}}

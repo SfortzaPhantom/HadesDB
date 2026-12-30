@@ -52,6 +52,12 @@ def check(p):
     page.wait_for_selector('#toStudio')
     loaded()
     assert page.locator('#title h1').inner_text()=='Verthandi'
+    page.click('#filterLibrary')
+    page.fill('#query','1084')
+    assert page.locator('#list .item').count()==1
+    page.fill('#query','')
+    page.keyboard.press('Escape')
+    assert not page.locator('#query').is_visible()
     assert page.locator('.bioGrid').inner_text().find('Runic Blade')>=0
     assert page.locator('#d-content .chips button').count()==3
     page.click('.d-tabs button:nth-child(2)')
@@ -129,6 +135,7 @@ def check(p):
     loaded()
     page.click('#showSettings')
     page.click('#inspector .closePanel')
+    page.click('#menu')
     page.click('nav [data-nav="hero"]')
     page.wait_for_selector('#dbQuery')
     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')

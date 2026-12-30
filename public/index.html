@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#10111d">
+  <meta name="theme-color" content="#dce5ee">
   <title>Hades · Aether Gazer</title>
   <link rel="icon" href="/logo.svg">
   <link rel="stylesheet" href="/app.css">
@@ -13,7 +13,8 @@
 <body>
 <header>
   <a class="brand" href="#catalog/hero" aria-label="Hades home"><img src="/logo.svg" alt=""><b>HADES</b></a>
-  <nav>
+  <button id="menu" class="icon" aria-label="Navigation" aria-expanded="false" aria-controls="navigation"><i data-i="Menu"></i></button>
+  <nav id="navigation">
     <button data-nav="hero" title="Characters"><i data-i="Users"></i><span>Characters</span></button>
     <button data-nav="weapon" title="Weapons"><i data-i="Swords"></i><span>Weapons</span></button>
     <button data-nav="monster" title="Enemies"><i data-i="Skull"></i><span>Enemies</span></button>
@@ -26,10 +27,12 @@
   <div class="spacer"></div>
   <button id="global" class="icon" title="Search everything · Ctrl K" aria-label="Search everything"><i data-i="Search"></i></button>
   <button id="browse" class="icon" title="Cache files" aria-label="Cache files"><i data-i="FolderOpen"></i></button>
+  <button id="openConverter" class="icon" title="Converter · GLB, video, audio and images" aria-label="Converter"><i data-i="Repeat"></i><span>Converter</span></button>
   <div id="version"></div>
+  <button id="themeToggle" class="icon" title="Switch to dark theme" aria-label="Dark theme" aria-pressed="false"></button>
   <button id="settings" class="icon" title="Settings · Global cache folder" aria-label="Settings" hidden><i data-i="Settings"></i></button>
   <button id="help" class="icon" title="Controls & help"><i data-i="CircleHelp"></i></button>
-  <div class="divider"></div>
+  <div class="divider" hidden></div>
   <button id="photo" class="soft" title="Save as PNG"><i data-i="Camera"></i><span>Snapshot</span></button>
   <button id="export" class="soft" title="Quick download · GLB"><i data-i="Box"></i><span>GLB</span></button>
   <button id="renderExport" class="accent" title="Export · PNG, JPEG, MP4, GLB, Animation or ZIP"><i data-i="Download"></i><span>Export</span></button>
@@ -37,9 +40,10 @@
 <div id="catalog" hidden></div>
 <main id="viewerPage">
   <aside id="library">
-    <div class="libHead">
+    <button id="filterLibrary" class="icon" aria-label="Search catalog" aria-expanded="false" aria-controls="libraryFilters" title="Search catalog · /"><i data-i="Search"></i></button>
+    <div class="libHead" id="libraryFilters">
       <div class="row"><h2>Catalog</h2><span id="count" class="badge"></span><div class="spacer"></div>
-        <button class="icon" id="favorites" title="Favorites only"><i data-i="Star"></i></button>
+        <button class="icon" id="favorites" title="Favorites only"><i data-i="Heart"></i></button>
         <button class="icon closePanel" title="Close"><i data-i="X"></i></button>
       </div>
       <label class="picker category"><i data-i="Users"></i><select id="category" aria-label="Category"></select><i data-i="ChevronDown"></i></label>
@@ -84,11 +88,11 @@
     </div>
   </section>
   <aside id="inspector">
-    <div class="row inspectorHead"><h2>Inspector</h2><div class="spacer"></div>
+    <div class="row inspectorHead"><h2>3D Viewer</h2><div class="spacer"></div>
       <button id="restore" class="icon" title="Reset settings"><i data-i="RotateCcw"></i></button>
       <button class="icon closePanel" title="Close"><i data-i="X"></i></button>
     </div>
-    <div id="tabs"><button class="selected" data-tab="parts">Model</button><button data-tab="morphs">Expression</button><button data-tab="env">Scene</button></div>
+    <div id="tabs"><button class="selected" data-tab="parts"><i data-i="Layers"></i>Model</button><button data-tab="morphs"><i data-i="UserRound"></i>Expression</button><button data-tab="env"><i data-i="SlidersHorizontal"></i>Scene</button></div>
     <div id="sections">
       <section id="parts"></section><section id="morphs" hidden></section>
       <section id="env" hidden>

@@ -15,6 +15,7 @@ const tint={Fire:'#ef976f',Thunder:'#bb95fb',Ice:'#7dbff9',Light:'#f7d475',Shado
 const types={101:'Normal attack',201:'Skill 1',202:'Skill 2',203:'Skill 3',209:'Ultimate',305:'Dodge'}
 const modelTitle=g=>g.name.split(' · ')[0]
 const caption=g=>g.name.split(' · ')[1]||labels[g.kind]
+const symbols={hero:'Users',weapon:'Swords',monster:'Skull',npc:'UserRound',chibi:'PersonStanding',extra:'Layers',prop:'Box',fx:'Orbit'}
 export class Database {
   constructor(catalog,profiles,previews,open) {
     this.catalog=catalog
@@ -53,24 +54,24 @@ export class Database {
       if(item)this.open(this.groups[Number(item.dataset.group)],item.dataset.variant)
     })
   }
-  portrait(g) {
+  portrait(g,avatar=false) {
     const key=g.variants[0].key
     const placeholder=icon(g.kind==='fx'?'Orbit':'Box',30)
-    if(g.avatar&&(g.hasRig===false||!this.portraits.ready.has(key)))
+    if(g.avatar&&(avatar||g.hasRig===false||!this.portraits.ready.has(key)))
       return `<img loading="lazy" src="${esc(assetURL('/api/picture/'+g.avatar+'?preview=1'))}" alt="">`
     if(g.hasRig===false)return placeholder
     return `<span class="modelPreview" data-preview="${esc(key)}" data-index="${g.idx}">${placeholder}<img loading="lazy" alt=""></span>`
   }
   star(g) {
-    return `<button class="icon star ${this.favs.has(identity(g))?'starred':''}" data-star="${esc(identity(g))}" title="Favorites">${icon('Star',16)}</button>`
+    return `<button class="icon star ${this.favs.has(identity(g))?'starred':''}" data-star="${esc(identity(g))}" title="Favorite · ${esc(g.name)}">${icon('Heart',17)}</button>`
   }
   sidebar(active=this.current) {
     this.current=active
     const kind=$('#category').value, term=norm($('#query').value).trim()
     const result=this.groups.filter(g=>g.kind===kind&&g.match.includes(term)&&(!$('#favorites').classList.contains('on')||this.favs.has(identity(g))))
     $('#count').textContent=result.length
-    $('#list').innerHTML=result.map(g=>`<div class="item ${g===active?'active':''}"><button data-group="${g.idx}" title="${esc(g.name)}">
-      <span class="thumb">${this.portrait(g)}</span><span class="itemText"><b>${esc(modelTitle(g))}</b><small>${esc(caption(g))}</small></span><code>${esc(g.code)}</code></button>${this.star(g)}</div>`).join('')||
+    $('#list').innerHTML=result.map(g=>`<div class="item ${g===active?'active':''}"><button data-group="${g.idx}" title="${esc(g.name)} · ${esc(g.code)}" aria-label="${esc(g.name)}" ${g===active?'aria-current="true"':''}>
+      <span class="thumb">${this.portrait(g,true)}</span><span class="itemText"><b>${esc(modelTitle(g))}</b><small>${esc(caption(g))}</small></span><code>${esc(g.code)}</code></button>${this.star(g)}</div>`).join('')||
       '<p class="empty">No matches</p>'
     this.portraits.observe($('#list'))
   }
@@ -93,11 +94,11 @@ export class Database {
       <div class="sourceTools">
         ${!hosted?`<button id="refresh" class="soft" title="Read new files in the local cache">${icon('RotateCcw',16)}Refresh index</button>`:''}
         </div></div></div>
-      <div class="db-nav">${Object.entries(labels).map(([k,v])=>`<a href="#catalog/${k}" class="${k===kind?'on':''}">${v}</a>`).join('')}</div>
+      <div class="db-nav">${Object.entries(labels).map(([k,v])=>`<a href="#catalog/${k}" class="${k===kind?'on':''}">${icon(symbols[k],21)}${v}</a>`).join('')}</div>
       <div class="filters"><label class="search">${icon('Search')}<input id="dbQuery" type="search" placeholder="Name, skill or ID"><kbd>/</kbd></label>${filters}
       ${Object.keys(groupOptions).length?`<select id="groupBy" aria-label="Group by">${option('','Ungrouped')}${Object.entries(groupOptions).map(([v,n])=>option(v,'Group by '+n,v===(kind==='hero'?'zone':'owner'))).join('')}</select>`:''}
       <select id="dbSort" aria-label="Sort"><option value="">Default order</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="id">ID ↑</option><option value="desc">ID ↓</option><option value="variants">Most variants</option>${kind==='hero'?'<option value="skins">Most outfits</option>':''}</select>
-      <button id="dbStars" class="soft" title="Favorites">${icon('Star')}</button><button id="dbReset" title="Clear filters" class="icon">${icon('RotateCcw')}</button></div>
+      <button id="dbStars" class="soft" title="Favorites">${icon('Heart')}</button><button id="dbReset" title="Clear filters" class="icon">${icon('RotateCcw')}</button></div>
       <div id="cards"></div></div>`
     const saved=this.filters.get(kind)
     if(saved){
@@ -181,11 +182,11 @@ export class Database {
     const {clips,materials}=model?.data||{clips:[],materials:[]}
     const profile=g.profile,dir=$('#dossier')
     const others=this.groups.filter(o=>o.kind==='hero'&&o!==g&&person(o)===person(g))
-    const tabs=['Overview','Skills','Gallery','Related']
+    const tabs=[['Overview','UserRound'],['Skills','Swords'],['Gallery','Images'],['Related','Layers']]
     dir.innerHTML=`<a href="#catalog/hero" class="return">${icon('ArrowLeft',16)}All characters</a>
       <div class="bioHead"><div class="row"><small>MODIFIER &nbsp; / &nbsp; ${esc(g.code)}</small><div class="spacer"></div>${this.star(g)}</div>
       <h1>${esc(modelTitle(g))}</h1><p>${esc(caption(g))}</p>${g.original&&g.original!==g.name?`<small>${esc(g.original)}</small>`:''}</div>
-      <div class="d-tabs">${tabs.map((s,i)=>`<button data-section="${i}">${s}</button>`).join('')}</div>
+      <div class="d-tabs">${tabs.map(([s,symbol],i)=>`<button data-section="${i}">${icon(symbol)}${s}</button>`).join('')}</div>
       <div id="d-content"></div><button id="toStudio" class="accent wide">${icon('Box')}Open in 3D viewer${icon('ArrowUpRight',15)}</button>`
     const shortcut=o=>`<button class="jump" data-group="${o.idx}"><span class="thumb">${this.portrait(o)}</span><span>${esc(o.name)}<small>${labels[o.kind]} · ${esc(o.code)}</small></span>${icon('ChevronRight',16)}</button>`
     const available=links.related||[]
@@ -201,8 +202,8 @@ export class Database {
       const box=$('#d-content')
       const source=profile.source?`<a href="${esc(profile.source)}" target="_blank" rel="noopener noreferrer" class="source">Source EN ${icon('ExternalLink',13)}</a>`:''
       if(i===0){
-        box.innerHTML=`<div class="bioGrid">${rows.map(([k,t])=>`<div><small>${k}</small><b>${esc(translate(t))}</b></div>`).join('')}</div>${source}
-          <h3>Outfits</h3><div class="chips">${outfits(g).map(k=>`<button class="soft ${k===v.outfit?'on':''}" data-group="${g.idx}" data-variant="${g.variants.find(x=>x.outfit===k).key}">${icon('Shirt',15)}${esc(outfitName(k,g))}</button>`).join('')}</div>
+        box.innerHTML=`<h3>Outfits</h3><div class="chips outfits">${outfits(g).map(k=>`<button class="soft ${k===v.outfit?'on':''}" data-group="${g.idx}" data-variant="${g.variants.find(x=>x.outfit===k).key}">${icon('Shirt',15)}${esc(outfitName(k,g))}</button>`).join('')}</div>
+          <div class="bioGrid">${rows.map(([k,t])=>`<div><small>${k}</small><b>${esc(translate(t))}</b></div>`).join('')}</div>${source}
           <h3>Game files</h3><div class="summaryRow"><span>Prefabs<b>${g.variants.length}</b></span><span>Clips<b>${clips.length}</b></span><span>Icons<b>${links.icons.length}</b></span></div>
           ${chibis.length?'<h3>Chibi</h3>'+chibis.map(shortcut).join(''):''}
           ${others.length?'<h3>Other forms</h3>'+others.map(shortcut).join(''):''}

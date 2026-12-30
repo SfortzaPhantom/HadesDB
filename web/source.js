@@ -1,4 +1,4 @@
-import {zipSync} from 'three/addons/libs/fflate.module.js'
+import {strToU8,zipSync} from 'three/addons/libs/fflate.module.js'
 
 export const hosted = typeof window.HADES_CDN === 'string'
 const base = hosted ? window.HADES_CDN.replace(/\/+$/, '') : ''
@@ -43,12 +43,14 @@ function filePath(token){
 }
 
 export function linkURL(token){
-  return hosted||token.startsWith('audio/')?filePath(token):'/api/download/'+token
+  if(!hosted&&token.startsWith('bank/'))return '/api/bank-export/'+token.slice(5)
+  if(!hosted&&/^(audio|movie|timeline)\//.test(token))return '/api/'+token
+  return hosted?filePath(token):'/api/download/'+token
 }
 
 export async function readDownload(token,signal){
   const response=await fetch(linkURL(token),{signal})
-  if(!response.ok)throw Error('Could not download '+token.split('/')[0]+' · '+response.status)
+  if(!response.ok)throw Error((await response.json().catch(()=>({}))).error||'Could not download '+token.split('/')[0]+' · '+response.status)
   const blob=await response.blob()
   if(!hosted||!token.split('/')[0].endsWith('jpeg'))return blob
   const picture=await createImageBitmap(blob)
@@ -72,33 +74,57 @@ export function saveBlob(blob,name){
 }
 
 // The download attribute alone is ignored for cross-origin CDN links.
-if(hosted)document.addEventListener('click',async e=>{
+document.addEventListener('click',async e=>{
   const link=e.target.closest('a[data-download]')
   if(!link)return
+  if(!hosted&&!/^(movie|audio|timeline|bank)\//.test(link.dataset.download))return
   e.preventDefault()
   if(link.ariaBusy==='true')return
   link.ariaBusy='true'
   try{
-    saveBlob(await readDownload(link.dataset.download),link.download)
+    const blob=hosted&&link.dataset.download.startsWith('bank/')
+      ?await staticZip([{id:link.dataset.download,label:link.download.replace(/\.zip$/i,'')}])
+      :await readDownload(link.dataset.download)
+    saveBlob(blob,link.download)
   }catch(error){window.alert(error.message)}
   finally{link.ariaBusy='false'}
 })
 
 export async function staticZip(entries){
   if(entries.length>64)throw Error('Select up to 64 assets.')
-  const files=Object.create(null),names=new Set()
+  const files=Object.create(null),names=new Set(),report=[]
   let size=0
-  for(const entry of entries){
-    const data=await readDownload(entry.id)
+  async function add(entry,token,suffix){
+    const data=await readDownload(token)
     size+=data.size
     if(size>384*1024*1024)throw Error('This ZIP exceeds 384 MB. Select fewer items.')
     const [kind,key]=entry.id.split('/')
     const stem=(entry.label||key).replace(/[^\p{L}\d._ -]+/gu,'_').slice(0,112)
-    const suffix=kind.endsWith('jpeg')?'jpg':kind==='sticker'?'webp':kind==='original'?entry.extension||'ys':'png'
+    suffix||=kind.endsWith('jpeg')?'jpg':kind==='sticker'?'webp':kind==='original'?entry.extension||'ys':'png'
     let name=stem+'.'+suffix
     for(let i=2;names.has(name.toLowerCase());i++)name=stem+'_'+i+'.'+suffix
     names.add(name.toLowerCase())
     files[name]=new Uint8Array(await data.arrayBuffer())
+    return name
   }
+  for(const entry of entries){
+    const [kind,key]=entry.id.split('/')
+    if(!['movie','bank','timeline'].includes(kind)){await add(entry,entry.id);continue}
+    try{
+      if(kind==='bank'){
+        const info=await fetchData('/api/bank/'+key)
+        if(!info.tracks?.length)throw Error(info.audioError||'No audio tracks.')
+        for(const track of info.tracks){
+          const item={id:entry.id+'/'+track.id}
+          try{
+            if(track.error||track.published===false)throw Error(track.error||'Track unavailable.')
+            item.file=await add({...entry,label:(entry.label||key)+'-'+track.id+'-'+track.name},'audio/'+key+'/'+track.id,'wav')
+          }catch(error){item.error=error.message}
+          report.push(item)
+        }
+      }else report.push({id:entry.id,file:await add(entry,entry.id,kind==='movie'?'mp4':'json')})
+    }catch(error){report.push({id:entry.id,error:error.message})}
+  }
+  if(report.length)files['media-report.json']=strToU8(JSON.stringify(report,null,2))
   return new Blob([zipSync(files,{level:0})],{type:'application/zip'})
 }

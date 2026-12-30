@@ -53,7 +53,7 @@ def check(page):
     assert page.locator('.linkedArt a').count()
     page.click('.next')
     assert 'story_1010910' in page.inner_text('.videoCover')
-    assert download('#assetDetails a.accent').startswith(b'CRID')
+    assert download('#assetDetails a[href^="/api/download/original/"]').startswith(b'CRID')
     page.click('#close')
     for section in ['scripts', 'video', 'timeline', 'stories', 'bg', 'cg', 'stage']:
         page.select_option('#bookFilter', section)

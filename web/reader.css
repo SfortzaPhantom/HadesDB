@@ -1,4 +1,5 @@
 #modal:has(#readingScene){
+  --text:#f1f3ff;--dim:#b5c3da;--accent:#a6d7fc;--line:#ffffff33;
   --readerPad:clamp(16px,3.8vw,72px);--readerTop:clamp(16px,3.6dvh,42px);
   width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;
   border:0;border-radius:0;background:#0a0c14;color:white
@@ -138,7 +139,7 @@
 #readingBanner{
   margin:12px 0 16px;position:relative;isolation:isolate;width:100%;min-height:145px;
   justify-content:flex-start;overflow:hidden;text-align:left;gap:26px;
-  border:1px solid #57617d;border-radius:8px;background:#1a2131;padding:24px clamp(18px,4vw,48px)
+  color:white;border:1px solid #ffffff96;border-radius:3px;background:#33475d;padding:24px clamp(18px,4vw,48px)
 }
 #readingBanner:hover{border-color:var(--accent)}
 #readingBanner img,#readingBanner:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
@@ -147,16 +148,16 @@
 #readingBanner small{color:#c3d8ff;font:500 12px var(--mono);letter-spacing:1.55px}
 #readingBanner b{font-size:clamp(18px,2.1vw,30px);line-height:1.2}
 #readingBanner svg{width:44px;height:44px;padding:11px;border:1px solid white;border-radius:50%;background:#10203988}
-#bookResults .storyQuote{font-size:16px;font-weight:650;color:#d4deff;border-left:3px solid #869ed8;padding:0 12px}
-#bookResults .storyNote{padding:10px 12px;background:#191c30;border:1px solid var(--line);border-radius:7px;margin:6px 0}
+#bookResults .storyQuote{font-size:16px;font-weight:650;color:var(--ink);border-left:3px solid #57789a;padding:0 12px}
+#bookResults .storyNote{padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:3px;margin:6px 0}
 #bookResults .storyNote summary{font-weight:680;overflow-wrap:anywhere}
 #bookResults .storyNote small{margin-left:10px}
 #bookResults .stageNotes{margin-top:16px}
 #bookResults .stageNotes>div{border-top:1px solid var(--line);padding:10px 0;margin-top:8px}
 #bookResults .stageNotes code{color:var(--dim);margin-right:12px}
-#bookResults .sceneSummary{margin:-1px 0 0;padding:0 12px 12px clamp(10px,8vw,95px);background:#101222}
+#bookResults .sceneSummary{margin:-1px 0 0;padding:0 12px 12px clamp(10px,8vw,95px);background:var(--soft)}
 #bookResults .sceneSummary summary{width:fit-content;color:var(--accent);font-weight:650;font-size:12px}
-#bookResults .sceneSummary p,#bookResults .storyNote p{font-size:15px;line-height:1.7;color:#d2d7ee;white-space:pre-line;overflow-wrap:anywhere;max-width:78ch}
+#bookResults .sceneSummary p,#bookResults .storyNote p{font-size:15px;line-height:1.7;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;max-width:78ch}
 #bookResults .characterBook .bookCover img{height:360%;width:auto;object-fit:contain;top:-18%}
 #bookResults .characterBook .bookCover{background:radial-gradient(ellipse at center,#58648f,#1e243b)}
 @media(max-width:590px){

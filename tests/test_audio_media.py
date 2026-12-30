@@ -1,6 +1,7 @@
 """Self-contained CRI directory, recording import, and English voice pack checks."""
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import struct
 from tempfile import TemporaryDirectory
@@ -120,17 +121,40 @@ class AudioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audio.convert_audio(self.inv, key)
 
-    def test_protected_hca_reports_duration_and_rejects_audio(self):
+    def test_uploaded_acb_resolves_only_identical_installed_bank(self):
+        bank = _awb([_wav()])
+        content = _acb(bank, True)
+        key = self.install('Voice/en/line_0001.acb', content)
+        awb = self.install('Voice/en/line_0001.awb', bank)
+        upload = self.root / 'upload'
+        upload.write_bytes(content)
+        self.assertEqual(audio.installed_companion(upload, 'line_0001.acb', self.inv), self.inv.asset_path(awb))
+        self.assertIsNone(audio.installed_companion(upload, '../line_0001.acb', self.inv))
+        upload.write_bytes(content[:-1] + bytes([content[-1] ^ 1]))
+        self.assertIsNone(audio.installed_companion(upload, 'line_0001.acb', self.inv))
+        self.assertEqual(self.inv.asset_path(key).read_bytes(), content)
+
+    def test_corrupt_encrypted_hca_reports_duration_and_rejects_audio(self):
         data = (b'HCA\0' + struct.pack('>HH', 768, 48) + b'fmt\0' +
                 struct.pack('>IIHH', (2 << 24) | 48000, 48, 128, 1024) +
                 b'comp' + struct.pack('>H', 8) + bytes(8) + b'ciph\x00\x38' + bytes(4 + 8 * 48))
         key = self.install('voices.awb', _awb([data]))
         wave_info = audio.info(self.inv, key)['tracks'][0]
         self.assertEqual((wave_info['sampleRate'], wave_info['duration']), (48000, 1.0))
-        with self.assertRaisesRegex(ValueError, 'Protected'):
+        self.assertEqual(wave_info['cipher'], 56)
+        with self.assertRaisesRegex(ValueError, 'decode'):
             audio.convert_audio(self.inv, key)
-        with self.assertRaisesRegex(ValueError, 'Protected'):
+        with self.assertRaisesRegex(ValueError, 'decode'):
             audio.import_media(self.inv, key, 0, 'hca', BytesIO(data), len(data))
+
+    def test_hca_key_options_and_validation(self):
+        with patch.dict('os.environ', {'HADES_HCA_KEY': '0x123456789abcdef0'}):
+            self.assertEqual(audio.hca_key(), 0x123456789abcdef0)
+            self.assertEqual(audio.hca_options(321), dict(hca_lowkey=str(0x9abcdef0),
+                             hca_highkey=str(0x12345678), hca_subkey='321'))
+        for value in ('0', '-1', 'invalid', str(1 << 64)):
+            with patch.dict('os.environ', {'HADES_HCA_KEY': value}), self.assertRaises(ValueError):
+                audio.hca_key()
 
     def test_import_atomicity_and_build_isolation(self):
         original = _awb([_wav()])
@@ -199,3 +223,17 @@ class AudioTests(unittest.TestCase):
         self.assertEqual(inv.source_root(main), base)
         self.assertEqual(inv.relative_source(main), Path(main + '.ys'))
         self.assertEqual(inv.asset_path(main).read_bytes(), b'data')
+
+
+@unittest.skipUnless(os.environ.get('HADES_TEST_GLOBAL_CACHE'), 'Global game cache not specified')
+class InstalledAudioTests(unittest.TestCase):
+    def test_aether_gazer_encrypted_voice(self):
+        inv = Inventory(os.environ['HADES_TEST_GLOBAL_CACHE'], region='global')
+        key = inv.paths['Voice/en/story_v_chess_62204.acb']
+        info = audio.info(inv, key)
+        self.assertEqual(info['tracks'][0]['cipher'], 56)
+        self.assertTrue(info['awbKey'])
+        with wave.open(BytesIO(audio.convert_audio(inv, key))) as decoded:
+            duration = decoded.getnframes() / decoded.getframerate()
+            self.assertAlmostEqual(duration, info['tracks'][0]['duration'], places=3)
+            self.assertTrue(any(decoded.readframes(decoded.getnframes())))

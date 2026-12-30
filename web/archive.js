@@ -1,6 +1,7 @@
 import {$,$$,icon,esc,labels,option,modal,download,zip,collate,num,norm} from './ui.js'
 import {fetchData} from './model.js'
 import {slideshow} from './export.js'
+import {converter} from './converter.js'
 import './archive.css'
 import {showGallery} from './gallery.js'
 import {showEvents} from './events.js'
@@ -28,14 +29,15 @@ const isImage=k=>!!titles[k]&&!isReference(k)&&!isText(k)&&!['timeline','video',
 const preview=key=>esc(assetURL(`/api/picture/${key}?preview=1`))
 function dl(id,title='',filename=''){
   const [kind,key]=id.split('/')
-  const ext={image:'png',jpeg:'jpg',sticker:'webp',original:'ys'}[kind]
+  const ext={image:'png',jpeg:'jpg',sticker:'webp',original:'ys',movie:'mp4',audio:'wav',timeline:'json'}[kind]
   return `<a class="${title?'accent':'icon'}" download="${esc(filename||key+'.'+ext)}" data-download="${esc(id)}" title="Download ${esc(title||'file')}" href="${esc(linkURL(id))}">${icon('Download',16)}${esc(title)}</a>`
 }
 const bytes=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.ceil(n/1024)+' KB'
 const time=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
 const cap=r=>r.animated?'WebP':r.kind==='video'?'USM':r.kind==='audio'?(r.path.toLowerCase().endsWith('.awb')?'AWB':'ACB'):r.kind==='timeline'?'YS':'PNG'
-const token=r=>r.animated?'sticker/'+r.key:(isImage(r.kind)?'image/':'original/')+r.key
+const token=r=>r.animated?'sticker/'+r.key:({video:'movie',audio:'bank',timeline:'timeline'}[r.kind]||(isImage(r.kind)?'image':'original'))+'/'+r.key
 const filename=r=>r.path?.split('/').pop().replace(/\.[^.]+$/,'.'+cap(r).toLowerCase())
+const exportName=r=>r.kind==='video'?r.id+'.mp4':r.kind==='audio'?r.id+'.zip':r.kind==='timeline'?r.id+'.json':filename(r)
 const idFor=r=>r.key||r.kind+'-'+r.id
 const activeLink=(kind,params={})=>'#archive/'+kind+(Object.keys(params).length?'?'+new URLSearchParams(params):'')
 const readLink=(kind,params,title,css='soft')=>`<a class="${css}" href="${esc(activeLink(kind,params))}">${esc(title)} ${icon('ArrowUpRight',14)}</a>`
@@ -45,6 +47,24 @@ const unique=list=>[...new Set(list.filter(Boolean))].sort(collate)
 const topic=r=>[r.chapter||r.series,r.chapter?r.series:''].filter(Boolean).join(' · ')
 const highlight=s=>esc(clean(s)).replace(/^([^：:\n]{1,28})[:：]\s*/, '<strong>$1</strong> ')
 const limit=30
+
+// Inline players prepare media only when used, so browsing a page does not encode every movie.
+document.addEventListener('play',event=>{
+  if(!(event.target instanceof HTMLMediaElement))return
+  for(const player of document.querySelectorAll('audio,video'))if(player!==event.target)player.pause()
+},true)
+document.addEventListener('error',event=>{
+  const box=event.target.closest?.('.inlineMedia')
+  if(box)box.querySelector('small').textContent='Preview unavailable. Open the entry for details.'
+},true)
+document.addEventListener('loadstart',event=>{
+  const box=event.target.closest?.('.inlineMedia')
+  if(box)box.querySelector('small').textContent='Preparing preview…'
+},true)
+document.addEventListener('canplay',event=>{
+  const box=event.target.closest?.('.inlineMedia')
+  if(box)box.querySelector('small').textContent=''
+},true)
 export class Archive {
   constructor(db){
     this.db=db
@@ -222,7 +242,7 @@ export class Archive {
     root.innerHTML=`<div id="archive"><div class="rail">${nav}</div>
       <section id="shelf"><div class="crumb">HADES ${icon('ChevronRight',13)} ${esc(this.db.catalog.source.toUpperCase())} · ARCHIVE</div>
       <div class="row heading"><h1>${titles[kind]}</h1><span class="badge" id="matches"></span><div class="spacer"></div>
-        <button id="mediaStars" class="icon ${p.has('fav')?'on':''}" title="Favorites">${icon('Star')}</button>
+        <button id="mediaStars" class="icon ${p.has('fav')?'on':''}" title="Favorites">${icon('Heart')}</button>
         <button class="soft" id="mediaReset">${icon('RotateCcw',15)}Reset</button></div>
       <select aria-label="Section" id="sectionPicker">${sections.map(([group,items])=>`<optgroup label="${group}">${Object.entries(items).map(([k,t])=>option(k,k==='events'?t:t+' · '+total(k),kind===k)).join('')}</optgroup>`).join('')}</select>
       <div class="filters"><label class="search">${icon('Search')}<input id="mediaQuery" placeholder="${isText(kind)?'Search dialogue, scene or ID':kind==='all'?'Search characters, skills, dialogue and assets':'Search name, character or ID'}" type="search" value="${esc(p.get('q')||'')}"><kbd>/</kbd></label>${filters.join('')}
@@ -326,9 +346,11 @@ export class Archive {
     const n=this.chosen.size
     const batch=this.visible.filter(r=>r.key)
     const pictures=[...this.chosen.values()].filter(r=>isImage(r.kind)&&!r.animated)
+    const media=[...this.chosen.values()].filter(r=>['audio','video'].includes(r.kind)||r.kind==='timeline'&&r.clips)
     $('#selectTools').innerHTML=`${batch.length?`<button class="inline" id="selectPage">${batch.every(r=>this.chosen.has(r.uid))?'Deselect page':'Select page'}</button>`:''}
       ${pictures.length?`<select id="zipType" aria-label="Image format in ZIP">${option('image','PNG')}${option('jpeg','JPEG',this.zipFormat==='jpeg')}${option('original','Original .ys',this.zipFormat==='original')}</select>`:''}
       ${pictures.length===n&&n>1?`<button class="soft" id="slideshow">${icon('Clapperboard',15)}MP4</button>`:''}
+      ${media.length===n&&n?`<button class="soft" id="convertSelection">${icon('Repeat',15)}Convert · ${n}</button>`:''}
       ${n?`<button class="accent" id="zipMedia">${icon('Download',16)}ZIP · ${n}</button><button class="icon" id="clearMedia" title="Clear selection">${icon('X',15)}</button>`:''}`
     if($('#selectPage'))$('#selectPage').onclick=()=>{
       const clear=batch.every(r=>this.chosen.has(r.uid))
@@ -338,6 +360,7 @@ export class Archive {
     if(n){
       if($('#zipType'))$('#zipType').onchange=e=>this.zipFormat=e.target.value
       if($('#slideshow'))$('#slideshow').onclick=()=>slideshow(pictures)
+      if($('#convertSelection'))$('#convertSelection').onclick=()=>converter(this.db,media)
       $('#zipMedia').onclick=e=>zip(e.currentTarget,[...this.chosen.values()].map(r=>({
         id:isImage(r.kind)&&!r.animated?(this.zipFormat||'image')+'/'+r.key:token(r),label:r.id,extension:r.path.split('.').pop()
       })),'Hades-Archive')
@@ -353,14 +376,19 @@ export class Archive {
     const tag=r.animated?r.frames+' frames · WebP':r.duration?time(r.duration)+' · USM':r.kind==='timeline'?r.clips+' clips':r.model?'3D':r.rarity?r.type:r.kind==='sigils'?'Sigil':r.key?cap(r):''
     const text=isText(r.kind)
     const title=r.kind==='video'&&r.chapter&&!r.storyId?r.chapter+' · '+r.id.replace('story_',''):r.title
+    const inline=r.key&&(['audio','video'].includes(r.kind))&&(!hosted||r.kind!=='video'||this.movies.has(r.key))
+    const player=inline?`<div class="inlineMedia">${r.kind==='video'
+      ?`<video controls playsinline preload="none" aria-label="${esc(title)}" ${cover?`poster="${esc(preview(cover))}"`:''} src="${esc(assetURL('/api/movie/'+r.key))}"></video>`
+      :`<audio controls preload="none" aria-label="${esc(title)}" src="${esc(assetURL('/api/audio/'+r.key+'/0'))}"></audio>`}<small role="status"></small></div>`:''
     return `<article class="entry ${r.kind} ${text?'lineCard':''}">
       <button class="openEntry" data-inspect="${i}" title="${esc(r.path||title)}">
         ${text?`<span class="lineTitle"><b>${esc(title)}</b><small>${esc(r.series)} · ${r.english||r.lang==='en'?'EN':'CN'} · ${r.kind==='scripts'?r.count+' lines':r.kind==='stories'?r.lines.length+' lines':r.id}</small></span><span class="snippet">${highlight(this.lineMatches?.get(r.id)?.snippet||r.snippet)}</span>`:
         `<span class="artBox ${media?'':'noArt'}">${media||icon(flag,42)}${tag?`<code>${esc(tag)}</code>`:''}</span>
         <span class="caption"><b>${esc(title)}</b><small>${esc(this.kind==='all'?(titles[r.kind]||labels[r.kind]):detail)}${hero&&r.kind==='functors'?' · '+esc(hero.name.split(' · ')[0]):''}</small></span>`}
       </button>
-      <button class="star icon ${this.stars.has(r.uid)?'starred':''}" data-fav="${esc(r.uid)}" title="Favorite">${icon('Star',16)}</button>
-      ${r.key?`<input type="checkbox" aria-label="Select ${esc(r.title)}" data-pick="${i}" ${this.chosen.has(r.uid)?'checked':''}>${dl(token(r),'',filename(r))}`:''}
+      <button class="star icon ${this.stars.has(r.uid)?'starred':''}" data-fav="${esc(r.uid)}" title="Favorite">${icon('Heart',17)}</button>
+      ${player}
+      ${r.key?`<input type="checkbox" aria-label="Select ${esc(r.title)}" data-pick="${i}" ${this.chosen.has(r.uid)?'checked':''}>${dl(token(r),'',exportName(r))}`:''}
       </article>`
   }
   async inspect(r){
@@ -417,13 +445,20 @@ export class Archive {
         r.kind==='audio'?`<div id="audioPanel"></div>`:
         r.kind==='video'?`<div class="videoCover">${r.cover?`<img src="${preview(r.cover)}" alt="Related character art">`:icon('Clapperboard',46)}<div><h2>${esc(r.id)}</h2><p>${esc(meta.filter(Boolean).join(' · '))}</p><small>CRI Sofdec · ${esc(r.sourceKind)}${r.cover?' · Related character art':''}</small></div></div>
         <div id="moviePanel"></div>${r.audioTracks?'<div id="audioPanel"></div>':''} `:`<p>Unity timeline · ${meta[0]} · Scene data for the game engine</p>`}
-        <p class="path">${esc(art.path)}</p><div class="chips"><small id="assetSize">${art.onDemand?'Loading full art':'Source'} · ${bytes(art.size)}</small><div class="spacer"></div>${isImage(r.kind)?(dl('original/'+art.key,'Bundle .ys')+dl('jpeg/'+art.key,'JPEG')+(art!==r?dl('image/'+r.key,'Thumbnail',r.id+'-thumb.png'):'')).replaceAll('class="accent"','class="soft"'):''}${dl(token(art),'Download '+cap(art),filename(art))}
+        <p class="path">${esc(art.path)}</p><div class="chips"><small id="assetSize">${art.onDemand?'Loading full art':'Source'} · ${bytes(art.size)}</small><div class="spacer"></div>${isImage(r.kind)?(dl('original/'+art.key,'Bundle .ys')+dl('jpeg/'+art.key,'JPEG')+(art!==r?dl('image/'+r.key,'Thumbnail',r.id+'-thumb.png'):'')).replaceAll('class="accent"','class="soft"'):''}${r.kind==='video'?`${dl('original/'+r.key,'Original USM',filename(r)).replace('class="accent"','class="soft"')}${dl('movie/'+r.key,'Download MP4',r.id+'.mp4')}`:r.kind==='audio'?`<a id="primaryMediaDownload" class="accent" hidden>${icon('Download',16)}Download WAV</a>${dl('original/'+r.key,'Original '+cap(r),filename(r)).replace('class="accent"','class="soft"')}`:r.kind==='timeline'?`${dl('original/'+r.key,'Original .ys',filename(r)).replace('class="accent"','class="soft"')}${dl('timeline/'+r.key,'Download JSON',r.id+'.json')}`:dl(token(art),'Download '+cap(art),filename(art))}
         ${r.awbKey?dl('original/'+r.awbKey,'Download AWB',r.id+'.awb'):''}</div>`
     }
     modal(heading,`<div id="assetDetails">${detail}${content}${more.length?`<h3>Related entries</h3><div class="chips">${more.map(x=>readLink(x.kind,{open:x.uid},titles[x.kind]+' · '+x.title)).join('')}</div>`:''}</div>`)
     $('.previous').onclick=()=>this.inspect(this.result[pos-1])
     $('.next').onclick=()=>this.inspect(this.result[pos+1])
     if(['audio','video'].includes(r.kind))playback(this,r)
+    if(r.kind==='timeline'&&r.clips){
+      const button=document.createElement('button')
+      button.className='soft'
+      button.innerHTML=icon('Repeat',16)+'Convert clips'
+      $('#assetSize').after(button)
+      button.onclick=()=>converter(this.db,[r])
+    }
     const image=$('#originalArt')
     if(image){
       if(r.animated){

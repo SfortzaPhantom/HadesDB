@@ -1,0 +1,136 @@
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --base: #192330;
+  --panel: #222f3e;
+  --line: #8196ad52;
+  --soft: #35485caa;
+  --dim: #acbbcd;
+  --text: #e2eaf4;
+  --accent: #91c9f5;
+  --rose: #ff8293;
+  --silver: #c4d7e9;
+  --ink: #c4d7e9;
+}
+
+[data-theme=dark] * { scrollbar-color: #667d96aa transparent }
+[data-theme=dark] header {
+  background: linear-gradient(100deg,#263546,#1c2837);
+  box-shadow: 0 2px 8px #0003;
+}
+[data-theme=dark] .brand b,
+[data-theme=dark] nav button:hover,
+[data-theme=dark] nav button.selected,
+[data-theme=dark] #tabs button.selected,
+[data-theme=dark] .d-tabs button.selected { color: var(--text) }
+[data-theme=dark] nav button.selected:after { background: var(--accent) }
+[data-theme=dark] header .soft,
+[data-theme=dark] #openConverter,
+[data-theme=dark] .bioHead .star { background: var(--soft); color: var(--text) }
+[data-theme=dark] :is(.icon,.soft,#openConverter):hover {
+  background: #3a526a;
+  color: #f0f7ff;
+}
+[data-theme=dark] .accent,
+[data-theme=dark] #play {
+  background: #365b7b;
+  color: #fff;
+}
+[data-theme=dark] .accent:hover,
+[data-theme=dark] #play:hover { background: #477398 }
+[data-theme=dark] :is(.on,#tools .on,.seg .on,.db-nav .on) {
+  background-color: #3c5974;
+  color: #edf6ff;
+}
+[data-theme=dark] main { background: linear-gradient(180deg,#26394c,#202d3d 70%,#1b2838) }
+[data-theme=dark] :is(#dossier,#inspector) {
+  background: linear-gradient(90deg,#26374980,#263647c9);
+}
+[data-theme=dark] #player {
+  background: linear-gradient(0deg,#243447,#293b4e);
+  border-color: var(--line);
+}
+[data-theme=dark] :is(.picker,.search,select,.filters select,.filters .soft,
+  .convertSettings select,.convertSettings input) {
+  background: #29394b;
+  border-color: var(--line);
+  color: var(--text);
+}
+[data-theme=dark] input::placeholder { color: #a0b0c3 }
+[data-theme=dark] .picker select { background: transparent; border: 0 }
+[data-theme=dark] .bioHead p { color: var(--dim) }
+[data-theme=dark] :is(.chips .soft,.outfits button:hover,#layers button:hover,
+  #mats button:hover,.linkRow:hover,.jump:hover) {
+  background: var(--soft);
+  border-color: var(--line);
+  color: var(--text);
+}
+[data-theme=dark] #catalog {
+  background: radial-gradient(ellipse at 87% 2%,#35485b88,transparent 58%),
+    radial-gradient(circle at 5% 41%,transparent 0 23vw,#8aa8c410 23vw 23.2vw,transparent 23.2vw 26vw,#91aec219 26vw 26.3vw,transparent 26.3vw),
+    linear-gradient(155deg,#263648,#1a2533);
+  background-attachment: local,fixed,fixed;
+}
+[data-theme=dark] :is(.db-nav a,.enemyTypes button) { color: var(--dim) }
+[data-theme=dark] :is(.db-nav a:hover,.enemyTypes button:hover,.rail a:hover) {
+  background: var(--soft);
+  color: var(--text);
+}
+[data-theme=dark] :is(.db-nav a.on,.enemyTypes button[aria-pressed=true],
+  .rail a.active,.rail .active,.gIndex button[aria-current]) {
+  background: linear-gradient(90deg,#39516a,#2c3d50);
+  box-shadow: inset 3px 0 var(--accent);
+  color: var(--text);
+}
+[data-theme=dark] :is(.book,.entry,.eventTile,.eventStage,.eventReward,
+  .gPictures button,.gArticle) {
+  background: var(--panel);
+  border-color: var(--line);
+}
+[data-theme=dark] :is(.entry:hover,.entry:has(:checked),.book:hover,
+  .gPictures button:hover,#cards article:hover) { border-color: var(--accent) }
+[data-theme=dark] .rail { background: #1c283780 }
+[data-theme=dark] .videoCover,
+[data-theme=dark] #assetDetails #audioPanel,
+[data-theme=dark] #converter.dragging,
+[data-theme=dark] .speech.hit,
+[data-theme=dark] .gMessage,
+[data-theme=dark] .convertItem { background: #2b3c4f }
+[data-theme=dark] .gMessage.right,
+[data-theme=dark] .formats button.on { background: #36516a; color: var(--text) }
+[data-theme=dark] #convertDrop { background: #263648; border-color: #6d849d }
+[data-theme=dark] .convertItem { border-color: var(--line) }
+[data-theme=dark] #modal:not(:has(#readingScene)) .dlgHead {
+  background: linear-gradient(100deg,#293b4f,#233243);
+  color: var(--text);
+}
+[data-theme=dark] dialog { border-color: var(--line) }
+[data-theme=dark] #gameFolder { background: var(--base); border-color: var(--line) }
+[data-theme=dark] .gLanding { background: #253649 }
+[data-theme=dark] .gLanding:after {
+  background: linear-gradient(180deg,#0d182b6b,transparent 45%,#15243a9c);
+}
+[data-theme=dark] .gTop h1 { color: #f0f6ff; text-shadow: 0 2px 6px #101a2d }
+[data-theme=dark] :is(.imageView,.assetArt,.textures img) {
+  background: repeating-conic-gradient(#304052 0 25%,#3a4b5e 25% 50%) 0 0/24px 24px;
+}
+[data-theme=dark] #themeToggle[aria-pressed=true] {
+  background: #354b61;
+  color: var(--accent);
+}
+@media(max-width:1190px) {
+  [data-theme=dark] header nav { background: var(--panel) }
+  [data-theme=dark] header nav button.selected { background: #354b61 }
+}
+@media(max-width:1010px) {
+  [data-theme=dark] main[data-panel=library] #library,
+  [data-theme=dark] :is(#dossier,#inspector) { background: var(--panel) }
+}
+@media(min-width:1191px) and (max-width:1280px) {
+  header { gap: 4px; padding-inline: 10px }
+  nav { gap: 6px }
+}
+@media(max-width:380px) {
+  header #themeToggle { width: 28px; height: 28px }
+  header:has(#renderExport:not([hidden])) :is(#global,#browse,#openConverter,
+    #settings,#help,#photo,#export,#renderExport,#menu) { width: 28px; height: 30px }
+}

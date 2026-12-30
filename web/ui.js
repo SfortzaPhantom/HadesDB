@@ -1,12 +1,12 @@
 import {assetURL,linkURL,hosted,staticZip,saveBlob as download} from './source.js'
 export {download}
-import {createElement,Users,Swords,Skull,Box,FolderOpen,CircleHelp,Camera,Download,Star,X,ChevronDown,Search,
+import {createElement,Users,Swords,Skull,Box,FolderOpen,CircleHelp,Camera,Download,Star,Heart,Menu,X,ChevronDown,Search,
   Scan,Rotate3d,Bone,Cuboid,Grid2x2,Maximize,Play,SkipBack,SkipForward,Clapperboard,MapPin,Repeat,RotateCcw,
   SlidersHorizontal,Library,Pause,Eye,EyeOff,ArrowLeft,ChevronRight,Layers,ExternalLink,ArrowUpRight,
   BookOpen,Shirt,Images,Triangle,Move3d,Minimize,Folder,FileBox,SlidersVertical,UserRound,GalleryVerticalEnd,
   Mouse,PersonStanding,Orbit,Image,Focus,SquareArrowOutUpRight,AudioLines,Settings,Upload,Music,CalendarDays} from 'lucide'
 
-const icons = {Users,Swords,Skull,Box,FolderOpen,CircleHelp,Camera,Download,Star,X,ChevronDown,Search,
+const icons = {Users,Swords,Skull,Box,FolderOpen,CircleHelp,Camera,Download,Star,Heart,Menu,X,ChevronDown,Search,
   Scan,Rotate3d,Bone,Cuboid,Grid2x2,Maximize,Play,SkipBack,SkipForward,Clapperboard,MapPin,Repeat,RotateCcw,
   SlidersHorizontal,Library,Pause,Eye,EyeOff,ArrowLeft,ChevronRight,Layers,ExternalLink,ArrowUpRight,
   BookOpen,Shirt,Images,Triangle,Move3d,Minimize,Folder,FileBox,SlidersVertical,UserRound,GalleryVerticalEnd,

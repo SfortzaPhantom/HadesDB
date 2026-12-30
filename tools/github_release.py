@@ -11,6 +11,8 @@ BROWSER = (
     'public/index.html', 'public/logo.svg', 'public/config.js', 'web/portraits.js',
     'web/app.js', 'web/archive.js', 'web/browserMovie.js', 'web/bvh.js',
     'web/chapters.js', 'web/database.js', 'web/export.js', 'web/files.js',
+    'web/theme.js', 'web/theme.css',
+    'web/converter.js', 'web/converter.css', 'web/convertModel.js',
     'web/model.js', 'web/source.js', 'web/stage.js', 'web/ui.js',
     'web/archive.css', 'web/database.css', 'web/export.css', 'web/hades.css', 'web/style.css',
     'web/reader.js', 'web/reader.css', 'web/expression.js', 'web/settings.js', 'web/settings.css',
@@ -21,12 +23,12 @@ SERVER = (
     'Local/README.md', 'Local/Start Hades.cmd', 'Server/README.md',
     'Server/Start Server.cmd', 'Server/Start CDN.cmd',
     'Start Hades.cmd', 'requirements.txt', 'docs/SERVER.md', 'docs/LOCAL.md',
-    'server.py', 'inventory.py', 'archive.py', 'availability.py', 'catalog.py',
+    'server.py', 'converter.py', 'media_cache.py', 'inventory.py', 'archive.py', 'availability.py', 'catalog.py',
     'game_names.py', 'related.py', 'story_index.py', 'models.py', 'materials.py',
     'clips.py', 'stickers.py', 'movie_media.py', 'cutscene_export.py', 'video_export.py',
     'cdn_export.py', 'cdn_origin.py', 'tools/github_release.py',
     'tools/windows_release.py', 'Start Server.cmd', 'Start CDN.cmd', 'game_text.py', 'audio_media.py',
-    'chibi_names.py', 'cri_bank.py', 'events.py', 'gallery.py', 'local_settings.py', 'artwork.py',
+    'chibi_names.py', 'cri_bank.py', 'cri_keys.py', 'events.py', 'gallery.py', 'local_settings.py', 'artwork.py',
 )
 # Archive metadata for installed game scripts is rebuilt by story_index._archive.
 # Only ship the lookup tables used by the reader and their source notes.
@@ -43,7 +45,7 @@ TESTS = (
     'tests/test_clips.py', 'tests/test_export_images.py', 'tests/test_functors.py',
     'tests/test_global.py', 'tests/test_materials.py', 'tests/test_movie_media.py',
     'tests/test_related.py', 'tests/test_stickers.py', 'tests/test_story.py',
-    'tests/test_video_export.py', 'tests/test_release.py',
+    'tests/test_video_export.py', 'tests/test_release.py', 'tests/test_media_cache.py', 'tests/media_browser.py',
     'tests/test_delivery.py', 'tests/test_audio_media.py', 'tests/test_gallery.py',
     'tests/test_chibi_names.py', 'tests/test_events.py', 'tests/test_names.py',
     'tests/global_browser.py', 'tests/test_artwork.py', 'tests/import_browser.py',

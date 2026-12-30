@@ -1,5 +1,6 @@
 import {$,esc,icon,option,download} from './ui.js'
-import {assetURL,fetchData,hosted,readDownload} from './source.js'
+import {assetURL,fetchData,hosted,readDownload,linkURL} from './source.js'
+import {converter} from './converter.js'
 import './playback.css'
 
 let current
@@ -29,7 +30,7 @@ function attach(root,key,track,signal,refresh){
   button.className='soft'
   button.innerHTML=icon('Upload',15)+(video?'Attach video':'Attach audio')
   button.title='Validate a readable copy for this '+(video?'cutscene':'track')+'. The original stays unchanged.'
-  root.querySelector('.mediaActions').append(button)
+  ;(root.querySelector('.mediaActions')||root).append(button)
   button.onclick=()=>input.click()
   input.onchange=async()=>{
     const file=input.files[0]
@@ -51,57 +52,40 @@ function attach(root,key,track,signal,refresh){
 
 function movie(root,archive,row,signal){
   const published=archive.movies.has(row.key)
-  root.innerHTML=`<div class="mediaActions"><button class="accent" id="convertMovie">${icon('Play',16)}${hosted?'Download MP4':'Preview MP4'}</button></div>
-    <p role="status" id="movieStatus"></p>`
-  const button=$('#convertMovie'),status=$('#movieStatus')
+  root.innerHTML='<p role="status" id="movieStatus">Preparing MP4 preview…</p>'
+  const status=root.querySelector('[role=status]')
   const url=assetURL('/api/movie/'+row.key)
-  let result
-  const render=source=>{
+  const render=()=>{
     const player=document.createElement('video')
     player.controls=true
     player.playsInline=true
-    player.preload='metadata'
-    player.src=source
+    player.preload='auto'
+    player.autoplay=true
+    player.onloadedmetadata=()=>{status.textContent=''}
     player.onerror=()=>{if(!signal.aborted)status.textContent='This browser cannot play the MP4. Try downloading it.'}
+    player.src=url
     root.prepend(player)
-    button.innerHTML=icon('Download',16)+'Download MP4'
-  }
-  if(hosted){
-    if(!published){
-      button.remove()
-      status.textContent='This edition has no verified MP4 for this cutscene.'
-      return
-    }
-    render(url)
   }
   async function prepare(){
-    button.disabled=true
-    status.textContent='Decoding and checking the complete movie…'
+    if(hosted){
+      if(!published){status.textContent='This edition has no verified MP4 for this cutscene.';return}
+      render()
+      return
+    }
     try{
-      const response=await checked(await fetch(url,{method:'POST',headers:{'X-AG-Local':'1'},signal}))
-      result=await response.blob()
-      if(signal.aborted)return
-      const object=URL.createObjectURL(result)
-      signal.addEventListener('abort',()=>URL.revokeObjectURL(object),{once:true})
-      render(object)
-      status.textContent='MP4 ready.'
+      // The first byte starts conversion and reports a useful error without loading the movie into memory.
+      const response=await checked(await fetch(url,{headers:{Range:'bytes=0-0'},signal}))
+      await response.arrayBuffer()
+      if(!signal.aborted)render()
     }catch(error){if(!signal.aborted)status.textContent=error.message}
-    finally{button.disabled=false}
   }
-  button.onclick=async()=>{
-    if(!hosted&&!result)return prepare()
-    button.disabled=true
-    try{download(result||await readDownload('movie/'+row.key,signal),row.id+'.mp4')}
-    catch(error){if(!signal.aborted)status.textContent=error.message}
-    finally{button.disabled=false}
-  }
+  prepare()
   attach(root,row.key,null,signal,()=>{
     row.sourceKind='MP4'
     movie(root,archive,row,signal)
     if($('#audioPanel'))bank($('#audioPanel'),archive,row,signal)
     const source=$('#assetDetails .videoCover small')
     if(source)source.textContent='CRI Sofdec · MP4 attached'
-    $('#convertMovie').click()
   })
 }
 
@@ -138,13 +122,24 @@ async function bank(root,archive,row,signal){
       const meta=[t.codec,t.duration&&Number(t.duration).toFixed(2)+' s',t.channels&&t.channels+' ch',t.sampleRate&&t.sampleRate+' Hz',t.sourceKind]
       detail.innerHTML=`<small>${esc(meta.filter(Boolean).join(' · '))}</small><div class="mediaActions"></div><p role="status"></p>`
       const status=detail.querySelector('[role=status]')
+      if(row.kind==='audio'){
+        const primary=$('#primaryMediaDownload')
+        if(primary){
+          const token='audio/'+row.key+'/'+t.id
+          primary.dataset.download=token
+          primary.href=linkURL(token)
+          primary.download=row.id+'-'+t.id+'.wav'
+          primary.hidden=!!t.error||t.published===false
+        }
+      }
       if(t.error||t.published===false){
         status.textContent=t.error||'There is no verified WAV for this track on the CDN.'
       }else{
         const token='audio/'+row.key+'/'+t.id
         const sound=document.createElement('audio')
         sound.controls=true
-        sound.preload='none'
+        sound.preload='auto'
+        sound.autoplay=true
         sound.src=assetURL('/api/'+token)
         sound.onerror=()=>{status.textContent='This track could not be decoded. The original is available below.'}
         detail.querySelector('.mediaActions').append(sound)
@@ -158,6 +153,13 @@ async function bank(root,archive,row,signal){
           finally{save.disabled=false}
         }
         detail.querySelector('.mediaActions').append(save)
+        if(!hosted){
+          const convert=document.createElement('button')
+          convert.className='soft'
+          convert.textContent='FLAC / MP3'
+          convert.onclick=()=>{closePlayback();converter(archive.db,[row],t.id)}
+          detail.querySelector('.mediaActions').append(convert)
+        }
       }
       attach(detail,row.key,t.id,signal,()=>bank(root,archive,row,signal))
     }
@@ -168,6 +170,7 @@ async function bank(root,archive,row,signal){
 }
 
 export function playback(archive,row){
+  for(const player of document.querySelectorAll('.inlineMedia audio,.inlineMedia video'))player.pause()
   const {signal}=current=new AbortController()
   if($('#moviePanel'))movie($('#moviePanel'),archive,row,signal)
   if($('#audioPanel'))bank($('#audioPanel'),archive,row,signal)

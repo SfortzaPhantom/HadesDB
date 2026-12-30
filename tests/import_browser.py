@@ -59,7 +59,7 @@ def check(url, folder):
                              buffer=originals[folder/('b'*32+'.ys')]))
         p.wait_for_selector('#moviePanel video')
         with p.expect_download() as save:
-            p.locator('#convertMovie').click()
+            p.locator('#assetDetails a[data-download^="movie/"]').click()
         payload = save.value.path().read_bytes()
         assert payload[4:8] == b'ftyp' and len(payload) > 500
         print('Video imported, converted and downloaded', len(payload), flush=True)

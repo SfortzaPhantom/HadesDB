@@ -6,10 +6,15 @@ import {assetURL,hosted} from './source.js'
 import {Database} from './database.js'
 import {Archive} from './archive.js'
 import {exportModel} from './export.js'
+import {converter} from './converter.js'
 import {browse} from './files.js'
 import './hades.css'
 import {connect} from './settings.js'
 import {$,$$,icon,esc,labels,option,outfits,outfitName,identity,partName,num,imageView,modal,notify,download} from './ui.js'
+import {initTheme} from './theme.js'
+import './theme.css'
+
+initTheme()
 
 $$('[data-i]').forEach(n=>n.outerHTML=icon(n.dataset.i))
 let stage,db,current,variant,request,animation,profileView=false
@@ -22,7 +27,21 @@ const loading=(msg='')=>{
   $('#loader span').textContent=msg
   $('#renderExport').disabled=$('#export').disabled=$('#photo').disabled=!!msg||!stage?.model
 }
-const closePanels=()=>page.removeAttribute('data-panel')
+const closePanels=()=>{
+  page.removeAttribute('data-panel')
+  $('#filterLibrary').setAttribute('aria-expanded','false')
+}
+const menu=$('#menu')
+function toggleMenu(open){
+  menu.setAttribute('aria-expanded',String(open))
+  menu.innerHTML=icon(open?'X':'Menu')
+  if(open)closePanels()
+}
+menu.onclick=()=>toggleMenu(menu.getAttribute('aria-expanded')!=='true')
+document.addEventListener('click',e=>{
+  if(menu.getAttribute('aria-expanded')==='true'&&!e.composedPath().includes(menu))toggleMenu(false)
+  if(page.dataset.panel==='library'&&!e.target.closest('#library,#showLibrary'))closePanels()
+})
 const on=(id,value)=>$(id).classList.toggle('on',value)
 const showModalFile=key=>browse(raw,key).catch(e=>notify(e.message))
 function nav(view) {
@@ -45,7 +64,7 @@ async function route(){
     request?.abort();animation?.abort()
     loading()
     page.hidden=true;$('#catalog').hidden=false
-    $('#renderExport').hidden=$('#photo').hidden=$('#export').hidden=true
+    $('.divider').hidden=$('#renderExport').hidden=$('#photo').hidden=$('#export').hidden=true
     if(mode==='archive'){
       const section=kind?.split('?')[0]
       nav(['sigils','functors'].includes(section)?'referenceNav':['chapters','scripts','stories'].includes(section)?'storyNav':['events','event'].includes(section)?'eventsNav':'archiveNav')
@@ -66,7 +85,7 @@ async function route(){
   if(current!==g)dossier.dataset.section=0
   nav(profileView?'hero':'viewer')
   page.hidden=false;$('#catalog').hidden=true
-  $('#renderExport').hidden=$('#photo').hidden=$('#export').hidden=false
+  $('.divider').hidden=$('#renderExport').hidden=$('#photo').hidden=$('#export').hidden=false
   page.classList.toggle('profile',profileView)
   dossier.hidden=!profileView
   $('#inspector').hidden=profileView
@@ -76,7 +95,7 @@ async function route(){
   if(!still&&!stage)stage=new Stage($('#canvas'),syncPlayer)
   if(g.kind!=='raw'&&$('#category').value!==g.kind){$('#category').value=g.kind;$('#query').value=''}
   db.sidebar(g)
-  $('#list .active')?.scrollIntoView({block:'nearest'})
+  $('#list .active')?.scrollIntoView({block:'center'})
   const same=stage?.model?.key===v.key&&current===g
   request?.abort()
   request=new AbortController()
@@ -90,7 +109,7 @@ async function route(){
     page.classList.remove('focus')
     $('#stillProfile').innerHTML=`${g.portrait?`<img src="${esc(assetURL('/api/picture/'+g.portrait))}" alt="${esc(g.name)}">`:icon('UserRound',48)}
       <p>Model bundle missing from ${esc(db.catalog.source)} · ${esc(g.code)}. This profile uses the available game artwork.</p>`
-    $('#renderExport').hidden=$('#photo').hidden=$('#export').hidden=true
+    $('.divider').hidden=$('#renderExport').hidden=$('#photo').hidden=$('#export').hidden=true
   }else if(!same){
     animation?.abort()
     stage.playing=false
@@ -297,12 +316,13 @@ $('#focus').onclick=()=>{
   const mode=page.classList.toggle('focus')
   $('#focus').innerHTML=icon(mode?'Minimize':'Maximize')
 }
-const backgrounds=[['Hades','#555d88','#131322'],['Midnight','#1d2332','#060a12'],['Light','#f1f3f5','#bbc4cc'],['Blue','#456996','#162440'],['Sage','#48665c','#132423'],['Pink','#94657b','#392a42']]
+const backgrounds=[['Daylight','#eef4f7','#9aaec3'],['Midnight','#1d2332','#060a12'],['Light','#f1f3f5','#bbc4cc'],['Blue','#456996','#162440'],['Sage','#48665c','#132423'],['Pink','#94657b','#392a42'],['Hades','#555d88','#131322']]
 $('#swatches').innerHTML=backgrounds.map(([n,c,e],i)=>`<button title="${n}" style="background:linear-gradient(145deg,${c},${e})" data-bg="${i}"></button>`).join('')
 $$('[data-bg]').forEach((b,i)=>b.onclick=()=>{
   $$('[data-bg]').forEach(x=>x.classList.toggle('chosen',b===x))
   $('#stage').style.setProperty('--center',backgrounds[i][1]);$('#stage').style.setProperty('--edge',backgrounds[i][2])
-  $('#stage').classList.toggle('light',i===2)
+  $('#stage').classList.toggle('light',i===0||i===2)
+  $('#stage').classList.toggle('daylight',i===0)
 })
 $('[data-bg]').click()
 $$('[data-light]').forEach(b=>b.onclick=()=>{
@@ -337,12 +357,20 @@ $('#restore').onclick=()=>{
 $('#close').onclick=()=>$('#modal').close()
 $('#modal').onclick=e=>{if(e.target===$('#modal')&&!$('#close').disabled)$('#modal').close()}
 $('#modal').addEventListener('cancel',e=>{if($('#close').disabled)e.preventDefault()})
-$('#showLibrary').onclick=()=>page.dataset.panel='library'
+function showLibrary(){
+  page.dataset.panel='library'
+  $('#filterLibrary').setAttribute('aria-expanded','true')
+  $('#query').focus()
+  $('#list .active')?.scrollIntoView({block:'center'})
+}
+$('#showLibrary').onclick=showLibrary
+$('#filterLibrary').onclick=showLibrary
 $('#showSettings').onclick=()=>page.dataset.panel='settings'
 $$('.closePanel,#shade').forEach(b=>b.onclick=closePanels)
 $$('[data-nav]').forEach(b=>b.onclick=()=>location.hash='#catalog/'+b.dataset.nav)
 $('#viewer').onclick=()=>location.hash=current&&current.kind!=='raw'?routeTo(current,variant,false):'#view'
 $('#browse').onclick=()=>showModalFile()
+$('#openConverter').onclick=()=>converter(db)
 $('#archiveNav').onclick=()=>location.hash='#archive/gallery'
 $('#storyNav').onclick=()=>location.hash='#archive/chapters'
 $('#eventsNav').onclick=()=>location.hash='#archive/events'
@@ -391,11 +419,16 @@ window.addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey)&&e.code==='KeyK'){
     e.preventDefault();$('#modal').close();$('#global').click();return
   }
-  if($('#modal').open||e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return
+  if($('#modal').open)return
+  if(e.key==='Escape'){
+    if(menu.getAttribute('aria-expanded')==='true'){toggleMenu(false);menu.focus();return}
+    if(page.dataset.panel){closePanels();return}
+  }
+  if(e.altKey||e.ctrlKey||e.metaKey||['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName))return
   if(e.code==='Slash'){
     e.preventDefault()
     if(page.hidden)($('#mediaQuery')||$('#dbQuery'))?.focus()
-    else {page.dataset.panel='library';$('#query').focus()}
+    else showLibrary()
     return
   }
   if(page.hidden||!stage||page.classList.contains('still'))return

@@ -1,6 +1,7 @@
 import {zipSync,strToU8} from 'three/addons/libs/fflate.module.js'
 import {$,$$,icon,esc,modal,download,option} from './ui.js'
 import {fetchData,readClip} from './model.js'
+import {exportGLB} from './stage.js'
 import {hosted,assetURL,readDownload} from './source.js'
 import {browserMovie} from './browserMovie.js'
 import {bvh,motionJSON} from './bvh.js'
@@ -12,7 +13,7 @@ async function request(action,body,signal){
   return action.startsWith('finish')?r.blob():r.json()
 }
 
-async function movie(size,fps,frames,source,progress,signal){
+export async function movie(size,fps,frames,source,progress,signal){
   if(hosted)return browserMovie(size,fps,frames,source,progress,signal)
   const {key}=await request('start',JSON.stringify({...size,fps,frames}),signal)
   try{
@@ -94,14 +95,13 @@ export function slideshow(rows){
 }
 
 const filePart=name=>String(name).replace(/[^a-zA-Z0-9._ -]+/g,'_').replace(/^(\.+)|[. ]+$/g,'').slice(0,95)||'asset'
-async function glb(stage,scope,progress,signal){
-  if(scope==='current')return stage.glb()
-  if(scope==='none')return stage.glb([])
-  const clips=[],names=new Set(),m=stage.model
+export async function gameGLB(m,lock,scope,progress,signal){
+  if(scope==='none')return exportGLB(m,[])
+  const clips=[],names=new Set()
   for(const [i,entry] of m.data.clips.entries()){
     signal.throwIfAborted()
     progress(`Reading clip ${i+1} / ${m.data.clips.length} · ${entry.name}`,i/m.data.clips.length)
-    const data=await readClip(m,entry,stage.lock,signal)
+    const data=await readClip(m,entry,lock,signal)
     let name=entry.name
     if(names.has(name))name+='_'+(i+1)
     names.add(name)
@@ -109,7 +109,7 @@ async function glb(stage,scope,progress,signal){
   }
   progress(`Writing ${clips.length} animations to GLB…`,.97)
   signal.throwIfAborted()
-  return stage.glb(clips)
+  return exportGLB(m,clips)
 }
 
 async function pack(stage,group,variant,base,glbFile,still,video,extras,progress,signal){
@@ -214,7 +214,7 @@ export function exportModel(stage,group,v,archive){
     stage.playing=false
     const name=base+'.'+(format==='jpeg'?'jpg':format)
     try{
-      const glbFile=['glb','zip'].includes(format)?await glb(stage,scope,progress,signal):null
+      const glbFile=['glb','zip'].includes(format)?await (scope==='current'?stage.glb():gameGLB(model,stage.lock,scope,progress,signal)):null
       if(format==='glb')return {file:glbFile,name}
       signal.throwIfAborted()
       let still,video

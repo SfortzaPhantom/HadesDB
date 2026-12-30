@@ -15,6 +15,7 @@ import wave
 import av
 
 import cri_bank
+import cri_keys
 from cutscene_export import convert_movie, media_slot, movie_source, validate_import
 from inventory import CACHE, ROOT
 
@@ -26,6 +27,15 @@ _MAX_AUDIO = 128 << 20
 _CONVERSIONS = BoundedSemaphore(2)
 _INCOMPLETE = 'The audio ended before the declared duration. Supply a readable recording.'
 
+def hca_key():
+    return cri_keys.key()
+
+
+def hca_options(subkey=0):
+    key = hca_key()
+    return {'hca_lowkey': str(key & 0xffffffff), 'hca_highkey': str(key >> 32),
+            'hca_subkey': str(subkey)}
+
 
 @dataclass
 class _Track:
@@ -34,6 +44,7 @@ class _Track:
     offset: int = 0
     length: int = 0
     stream: int = 0
+    subkey: int = 0
 
 
 def _logical(inv, key):
@@ -82,8 +93,7 @@ def linked_awb(inv, key):
 
 
 def _wave_info(header, size):
-    # Recognize the high-bit variants of HCA header tags. The wave data is
-    # never changed and protected streams are never sent to the decoder.
+    # Recognize the high-bit variants of HCA header tags.
     tags = bytes(c & 0x7f for c in header)
     if tags.startswith(b'HCA\0') and tags[8:12] == b'fmt\0' and len(header) >= 30:
         channels = header[12]
@@ -98,8 +108,10 @@ def _wave_info(header, size):
         fields = dict(codec='HCA', channels=channels, sampleRate=rate,
                       duration=round(samples / rate, 4))
         mark = tags.find(b'ciph', 24, length)
-        if mark >= 0 and header[mark + 4:mark + 6] != b'\0\0':
-            fields['error'] = 'Protected HCA. Import a readable copy to listen.'
+        cipher = int.from_bytes(header[mark + 4:mark + 6], 'big') if mark >= 0 else 0
+        fields['cipher'] = cipher
+        if cipher not in (0, 56):
+            fields['error'] = f'Unsupported HCA cipher type {cipher}.'
         return fields
     if header.startswith(b'\x80\x00') and len(header) >= 20:
         rate, samples = struct.unpack_from('>II', header, 8)
@@ -114,21 +126,21 @@ def _wave_info(header, size):
     return dict(codec='Unknown', error='Unsupported waveform format. Import a readable copy.')
 
 
-def _bank(inv, key, logical):
-    path = inv.asset_path(key)
+def _read_bank(path, is_awb, external):
     tracks, fields = [], {}
 
     def add(data, source, span, external):
+        subkey = int.from_bytes(data[span[0] + 14:span[0] + 16], 'little')
         for wave_id, offset, length in cri_bank.waves(data, span):
             if not external and wave_id in prefetch:
                 continue
             cues = labels.get((external, wave_id), [])
             meta = _wave_info(data[offset:offset + min(length, 256)], length)
             meta.update(waveId=wave_id, size=length, name=cues[0] if cues else f'Wave {wave_id}',
-                        sourceKind='AWB' if external or logical.suffix.lower() == '.awb' else 'ACB')
+                        sourceKind='AWB' if external or is_awb else 'ACB')
             if len(cues) > 1:
                 meta['cues'] = cues
-            tracks.append(_Track(source, meta, offset, length))
+            tracks.append(_Track(source, meta, offset, length, subkey=subkey))
 
     with _mapped(path) as data:
         header = cri_bank.bank_header(data)
@@ -138,10 +150,9 @@ def _bank(inv, key, logical):
             add(data, path, embedded, False)
         expected = cri_bank.streaming_header(data, header)
     if expected:
-        awb = _match_awb(inv, logical, expected)
-        if awb:
-            fields['awbKey'] = awb
-            source = inv.asset_path(awb)
+        match = external(expected)
+        if match:
+            fields['awbKey'], source = match
             with _mapped(source) as data:
                 add(data, source, (0, len(data)), True)
         else:
@@ -151,8 +162,65 @@ def _bank(inv, key, logical):
     return tracks, fields
 
 
-def _open(file):
-    return av.open(file, options={'format_whitelist': _FORMATS, 'protocol_whitelist': ''})
+def _bank(inv, key, logical):
+    def external(expected):
+        awb = _match_awb(inv, logical, expected)
+        if awb:
+            return awb, inv.asset_path(awb)
+
+    return _read_bank(inv.asset_path(key), logical.suffix.lower() == '.awb', external)
+
+
+def standalone_bank(path, companion=None):
+    """Only join supplied banks when the ACB header matches the companion bytes."""
+    def external(expected):
+        if companion:
+            with companion.open('rb') as file:
+                if file.read(len(expected)) == expected:
+                    return '', companion
+            raise ValueError('The AWB header does not match this ACB.')
+
+    with path.open('rb') as file:
+        is_awb = file.read(4) == b'AFS2'
+    tracks, fields = _read_bank(path, is_awb, external)
+    if fields.get('audioError'):
+        raise ValueError(fields['audioError'])
+    return tracks
+
+
+def installed_companion(path, filename, inv):
+    """Resolve an uploaded ACB only after confirming its bytes against this installation."""
+    if not inv or not filename or '/' in filename or '\\' in filename or not filename.lower().endswith('.acb'):
+        return None
+    size = path.stat().st_size
+    matches = set()
+    for logical, key in inv.paths.items():
+        if PurePosixPath(logical).name != filename or not logical.lower().endswith('.acb'):
+            continue
+        source = inv.asset_path(key)
+        if source.stat().st_size == size and _same_bytes(path, source):
+            if awb := linked_awb(inv, key):
+                matches.add(awb)
+    return inv.asset_path(matches.pop()) if len(matches) == 1 else None
+
+
+def _same_bytes(left, right):
+    with left.open('rb') as a, right.open('rb') as b:
+        while chunk := a.read(256 << 10):
+            if chunk != b.read(len(chunk)):
+                return False
+        return not b.read(1)
+
+
+def _open(file, hca_subkey=0):
+    position = file.tell()
+    header = file.read(4)
+    file.seek(position)
+    options = {'format_whitelist': _FORMATS, 'protocol_whitelist': ''}
+    if bytes(c & 0x7f for c in header) == b'HCA\0':
+        options.update(hca_options(hca_subkey))
+        return av.open(file, format='hca', options=options)
+    return av.open(file, options=options)
 
 
 def _stream_fields(stream):
@@ -166,7 +234,7 @@ def _stream_fields(stream):
 def _movie(inv, key):
     path = movie_source(inv, key)
     kind = path.suffix[1:].upper() if path.suffix != '.ys' else 'USM'
-    tracks, pending = [], {}
+    tracks = []
     with path.open('rb') as file, _open(file) as movie:
         for i, stream in enumerate(movie.streams.audio):
             fields = _stream_fields(stream)
@@ -175,25 +243,6 @@ def _movie(inv, key):
                 name += f' · {stream.language}'
             fields.update(name=name, sourceKind=kind)
             tracks.append(_Track(path, fields, stream=i))
-            if kind == 'USM' and fields['codec'] == 'ADX' and fields['duration'] > 0.1:
-                pending[stream.index] = fields
-        # A partial ADX decoder can stop producing samples after a few blocks.
-        # Check for early EOF without decoding the movie's video or a whole bank.
-        if pending:
-            for n, packet in enumerate(movie.demux(*movie.streams.audio)):
-                if not pending or n >= 2048:
-                    break
-                index = packet.stream.index
-                if index not in pending or not packet.size:
-                    continue
-                try:
-                    frames = packet.decode()
-                    if any(f.is_corrupt or f.samples == 0 for f in frames):
-                        pending.pop(index)['error'] = _INCOMPLETE
-                    elif packet.pts is not None and packet.pts * packet.time_base >= 0.08:
-                        pending.pop(index)
-                except av.error.FFmpegError:
-                    pending.pop(index)['error'] = 'The original ADX track is unreadable.'
     return tracks, dict(sourceKind=kind)
 
 
@@ -257,18 +306,23 @@ def info(inv, key):
         return dict(tracks=[], audioTracks=0, audioError=str(exc))
 
 
-def _pcm(file, stream=0):
+def _pcm(file, stream=0, subkey=0):
     result = BytesIO()
     header = file.read(256)
     size = file.seek(0, 2)
     file.seek(0)
     if header.startswith(b'RIFF') and int.from_bytes(header[4:8], 'little') + 8 > size:
         raise ValueError('Incomplete WAV data.')
-    if header.startswith((b'HCA\0', b'\xc8\xc3\xc1\0', b'\x80\0')):
+    is_hca = bytes(c & 0x7f for c in header[:4]) == b'HCA\0'
+    trim_start, trim_length = 0, None
+    if is_hca or header.startswith(b'\x80\0'):
         fields = _wave_info(header, size)
         if fields.get('error'):
             raise ValueError(fields['error'])
-    with _open(file) as source, wave.open(result, 'wb') as output:
+        if is_hca:
+            blocks, trim_start, padding = struct.unpack_from('>IHH', header, 16)
+            trim_length = blocks * 1024 - trim_start - padding
+    with _open(file, subkey) as source, wave.open(result, 'wb') as output:
         if not 0 <= stream < len(source.streams.audio):
             raise ValueError('Missing audio stream.')
         track = source.streams.audio[stream]
@@ -279,14 +333,22 @@ def _pcm(file, stream=0):
         output.setparams((channels, 2, rate, 0, 'NONE', 'not compressed'))
         resampler = av.AudioResampler(format='s16', layout='mono' if channels == 1 else 'stereo', rate=rate)
         expected = round(track.duration * track.time_base * rate) if track.duration else 0
-        samples = 0
+        samples = written = 0
 
         def append(frames):
+            nonlocal written
             for frame in frames:
-                length = frame.samples * channels * 2
+                count, offset = frame.samples, 0
+                if trim_length is not None:
+                    offset = min(count, max(0, trim_start - written))
+                    count = max(0, min(count - offset, trim_start + trim_length - written - offset))
+                written += frame.samples
+                length = count * channels * 2
                 if result.tell() + length > _MAX_AUDIO:
                     raise ValueError('The decoded WAV exceeds 128 MiB.')
-                output.writeframesraw(memoryview(frame.planes[0])[:length])
+                if length:
+                    start = offset * channels * 2
+                    output.writeframesraw(memoryview(frame.planes[0])[start:start + length])
 
         for frame in source.decode(track):
             if frame.is_corrupt:
@@ -310,9 +372,17 @@ def _decode(track):
     error = track.metadata.get('error')
     if error:
         raise ValueError(error)
-    if not _CONVERSIONS.acquire(blocking=False):
-        raise ValueError('Another recording is being decoded. Try again shortly.')
+    if not _CONVERSIONS.acquire(timeout=600):
+        raise ValueError('The audio conversion queue timed out. Try again shortly.')
     try:
+        if track.metadata.get('sourceKind') == 'USM':
+            from cutscene_export import _usm_audio_files, _usm_encrypted, _usm_keys
+            CACHE.mkdir(exist_ok=True)
+            _, audio_key = _usm_keys(hca_key())
+            with _usm_audio_files(track.path, audio_key, _usm_encrypted(track.path)) as files:
+                if not 0 <= track.stream < len(files):
+                    raise ValueError('Missing USM audio channel.')
+                return _pcm(files[track.stream][1])
         with track.path.open('rb') as file:
             if track.length:
                 if track.length > _MAX_AUDIO:
@@ -321,8 +391,8 @@ def _decode(track):
                 data = file.read(track.length)
                 if len(data) != track.length:
                     raise ValueError(_INCOMPLETE)
-                return _pcm(BytesIO(data))
-            return _pcm(file, track.stream)
+                return _pcm(BytesIO(data), subkey=track.subkey)
+            return _pcm(file, track.stream, track.subkey)
     except av.error.FFmpegError as exc:
         raise ValueError('Could not decode this recording completely. Import a readable copy.') from exc
     finally:
@@ -338,7 +408,8 @@ def _select(inv, key, track):
 
 def convert_audio(inv, key, track=0):
     """Return a complete PCM WAV from a selected waveform or movie track."""
-    return _decode(_select(inv, key, track))
+    with cri_keys.installation(inv):
+        return _decode(_select(inv, key, track))
 
 
 def import_media(inv, key, track, extension, stream, size):

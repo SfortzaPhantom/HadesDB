@@ -96,7 +96,7 @@ def check(p):
     page.locator('#assetDetails a[href^="#archive/video"]').first.click()
     page.wait_for_selector('.videoCover')
     assert '1010910' in page.inner_text('.videoCover')
-    assert get('#assetDetails a.accent').startswith(b'CRID')
+    assert get('#assetDetails a[href^="/api/download/original/"]').startswith(b'CRID')
     page.click('#close')
     page.select_option('#sortMedia','duration')
     page.select_option('[data-facet="series"]','Main Story')

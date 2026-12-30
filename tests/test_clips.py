@@ -61,6 +61,14 @@ class TestClip(unittest.TestCase):
         self.assertEqual(scale["values"], [1, 1, 2])
         json.dumps(result, allow_nan=False)
 
+    def test_timeline_without_rig(self):
+        clip = clips.timeline_clip(SimpleNamespace(read_typetree=example))
+        self.assertEqual(clip['tracks'][0]['pathHash'], crc32(b'rig/head'))
+        self.assertEqual(clip['tracks'][0]['times'], [0, .5, 1])
+        self.assertEqual(clip['curves'], example()['m_MuscleClip']['m_Clip']['data'])
+        self.assertEqual(clip['bindings'], example()['m_ClipBindingConstant']['genericBindings'])
+        json.dumps(clip, allow_nan=False)
+
     def test_exact_or_unambiguous_only(self):
         obj = SimpleNamespace(read_typetree=example)
         paths = {"A/rig/head": 1, "B/rig/head": 2}

@@ -9,6 +9,7 @@ import threading
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 import av
 from PIL import Image
@@ -55,7 +56,7 @@ class DeliveryTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory())).resolve()
         for module in ('inventory', 'archive', 'server', 'cdn_origin', 'cdn_export',
-                       'local_settings', 'cutscene_export', 'audio_media'):
+                       'local_settings', 'cutscene_export', 'audio_media', 'media_cache'):
             self.enterContext(patch(module + '.CACHE', self.root / '.cache'))
         for module in ('cutscene_export', 'audio_media'):
             self.enterContext(patch(module + '.ROOT', self.root))
@@ -125,6 +126,36 @@ class DeliveryTests(unittest.TestCase):
             self.data(local, path, method='POST', body=b'invalid', status=422)
             self.assertEqual(self.request(local, url)[1], cached)
 
+    def test_file_conversion_without_installation(self):
+        local = server.LocalServer(('127.0.0.1', 0), server.Handler)
+        bank = _awb([_wav(145), _wav(270)])
+        acb = _acb(bank, True)
+        with serving(local):
+            for target, mime in [('flac', 'audio/flac'), ('mp3', 'audio/mpeg')]:
+                _, data = self.request(local, '/api/convert/file/' + target, method='POST',
+                                       body=_wav(), mime=mime)
+                with av.open(BytesIO(data)) as encoded:
+                    samples = sum(f.samples for f in encoded.decode(audio=0))
+                    # Low-rate MP3 has a decoder delay of up to one frame.
+                    self.assertAlmostEqual(samples, 3000, delta=576 if target == 'mp3' else 0)
+            _, data = self.request(local, '/api/convert/file/mp4', method='POST',
+                                   body=_test_cutscene(), mime='video/mp4')
+            with av.open(BytesIO(data)) as video:
+                self.assertEqual([s.cctx.name for s in video.streams], ['h264', 'aac'])
+                self.assertEqual(len(list(video.decode(video=0))), 24)
+            _, data = self.request(local, '/api/convert/bank/wav', method='POST',
+                                   headers={'X-AG-AWB-Size': str(len(bank))}, body=acb + bank,
+                                   mime='application/zip')
+            with ZipFile(BytesIO(data)) as result:
+                index = json.loads(result.read('manifest.json'))
+                self.assertEqual([t['waveId'] for t in index], [5, 7])
+                self.assertEqual(result.read(index[0]['file']), _wav(145))
+            self.request(local, '/api/convert/bank/wav', method='POST', body=acb, status=422)
+            self.request(local, '/api/convert/file/mp4', method='POST',
+                         body=_test_cutscene()[:-50], status=422)
+            self.request(local, '/api/convert/file/mp4', method='GET', status=409)
+            self.assertIsNone(local.library)
+
     def test_setup_import_and_cdn(self):
         local = server.LocalServer(('127.0.0.1', 0), server.Handler)
         local.lock = threading.Lock()
@@ -156,8 +187,25 @@ class DeliveryTests(unittest.TestCase):
             self.assertEqual(result['sourceKind'], 'WAV')
             self.assertEqual(self.request(local, audio_path)[1], wav)
             self.assertEqual(self.request(local, f'/api/audio/{self.audio}/1')[1], _wav(270))
+            _, data = self.request(local, f'/api/convert/bank/{self.audio}/wav', method='POST',
+                                   body=b'', mime='application/zip')
+            with ZipFile(BytesIO(data)) as result:
+                index = json.loads(result.read('manifest.json'))
+                self.assertEqual(result.read(index[0]['file']), wav)
+                self.assertEqual(result.read(index[1]['file']), _wav(270))
             self.check_range(local, audio_path, wav, 'audio/wav')
             movie_path = '/api/movie/' + self.movie
+            _, automatic = self.request(local, movie_path, mime='video/mp4')
+            self.check_range(local, movie_path, automatic, 'video/mp4')
+            _, bundle = self.request(local, '/api/zip', method='POST', body=json.dumps([
+                dict(id='movie/' + self.movie, label='scene'),
+                dict(id='bank/' + self.audio, label='voices'),
+            ]).encode(), mime='application/zip')
+            with ZipFile(BytesIO(bundle)) as result:
+                report = json.loads(result.read('media-report.json'))
+                self.assertEqual(len(report), 3)
+                self.assertTrue(all('file' in item for item in report))
+                self.assertEqual(result.read(report[1]['file']), wav)
             _, converted = self.request(local, movie_path, method='POST', body=b'', mime='video/mp4')
             result = self.data(local, f'/api/import/{self.movie}/movie/mp4', method='POST', body=converted)
             self.assertEqual(result['sourceKind'], 'MP4')
