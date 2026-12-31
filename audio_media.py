@@ -16,6 +16,7 @@ import av
 
 import cri_bank
 import cri_keys
+import hca_runtime
 from cutscene_export import convert_movie, media_slot, movie_source, validate_import
 from inventory import CACHE, ROOT
 
@@ -26,6 +27,7 @@ _FORMATS = 'wav,flac,ogg,mp3,mov,mp4,m4a,3gp,3g2,mj2,aac,matroska,webm,adx,hca,u
 _MAX_AUDIO = 128 << 20
 _CONVERSIONS = BoundedSemaphore(2)
 _INCOMPLETE = 'The audio ended before the declared duration. Supply a readable recording.'
+
 
 def hca_key():
     return cri_keys.key()
@@ -212,13 +214,14 @@ def _same_bytes(left, right):
         return not b.read(1)
 
 
-def _open(file, hca_subkey=0):
+def _open(file):
     position = file.tell()
     header = file.read(4)
     file.seek(position)
     options = {'format_whitelist': _FORMATS, 'protocol_whitelist': ''}
     if bytes(c & 0x7f for c in header) == b'HCA\0':
-        options.update(hca_options(hca_subkey))
+        # Metadata only. HCA PCM is decoded by vgmstream.
+        options.update(hca_options())
         return av.open(file, format='hca', options=options)
     return av.open(file, options=options)
 
@@ -306,6 +309,30 @@ def info(inv, key):
         return dict(tracks=[], audioTracks=0, audioError=str(exc))
 
 
+def _hca_pcm(file, header, size, subkey):
+    fields = _wave_info(header, size)
+    if fields.get('error'):
+        raise ValueError(fields['error'])
+    if fields['codec'] != 'HCA' or not 8000 <= fields['sampleRate'] <= 192000:
+        raise ValueError('Unsupported HCA header or sample rate.')
+    blocks, delay, padding = struct.unpack_from('>IHH', header, 16)
+    samples = blocks * 1024 - delay - padding
+    channels = min(fields['channels'], 2)
+    if samples * channels * 2 + 44 > _MAX_AUDIO:
+        raise ValueError('The decoded WAV exceeds 128 MiB.')
+    try:
+        data = hca_runtime.decode(file, hca_key(), subkey)
+        with wave.open(BytesIO(data), 'rb') as wav:
+            if (wav.getframerate(), wav.getnchannels(), wav.getsampwidth(), wav.getnframes()) != (
+                    fields['sampleRate'], channels, 2, samples):
+                raise ValueError('The decoded HCA does not match the waveform header.')
+            if len(data) < samples * channels * 2 + 44 or len(wav.readframes(samples)) != samples * channels * 2:
+                raise ValueError(_INCOMPLETE)
+    except (wave.Error, EOFError, OSError) as exc:
+        raise ValueError('Could not decode the HCA waveform completely.') from exc
+    return data
+
+
 def _pcm(file, stream=0, subkey=0):
     result = BytesIO()
     header = file.read(256)
@@ -313,16 +340,19 @@ def _pcm(file, stream=0, subkey=0):
     file.seek(0)
     if header.startswith(b'RIFF') and int.from_bytes(header[4:8], 'little') + 8 > size:
         raise ValueError('Incomplete WAV data.')
-    is_hca = bytes(c & 0x7f for c in header[:4]) == b'HCA\0'
-    trim_start, trim_length = 0, None
-    if is_hca or header.startswith(b'\x80\0'):
+    if bytes(c & 0x7f for c in header[:4]) == b'HCA\0':
+        if stream != 0:
+            raise ValueError('Missing audio stream.')
+        return _hca_pcm(file, header, size, subkey)
+    trim_length = None
+    if header.startswith(b'\x80\0'):
         fields = _wave_info(header, size)
         if fields.get('error'):
             raise ValueError(fields['error'])
-        if is_hca:
-            blocks, trim_start, padding = struct.unpack_from('>IHH', header, 16)
-            trim_length = blocks * 1024 - trim_start - padding
-    with _open(file, subkey) as source, wave.open(result, 'wb') as output:
+        # ADX demux duration includes its footer as another 32-sample block.
+        # The authored sample count in the header is authoritative.
+        trim_length = int.from_bytes(header[12:16], 'big')
+    with _open(file) as source, wave.open(result, 'wb') as output:
         if not 0 <= stream < len(source.streams.audio):
             raise ValueError('Missing audio stream.')
         track = source.streams.audio[stream]
@@ -332,40 +362,52 @@ def _pcm(file, stream=0, subkey=0):
             raise ValueError('Unsupported channel count or sample rate.')
         output.setparams((channels, 2, rate, 0, 'NONE', 'not compressed'))
         resampler = av.AudioResampler(format='s16', layout='mono' if channels == 1 else 'stereo', rate=rate)
-        expected = round(track.duration * track.time_base * rate) if track.duration else 0
+        expected = (trim_length if trim_length is not None else
+                    round(track.duration * track.time_base * rate) if track.duration else 0)
         samples = written = 0
 
         def append(frames):
             nonlocal written
             for frame in frames:
-                count, offset = frame.samples, 0
+                count = frame.samples
                 if trim_length is not None:
-                    offset = min(count, max(0, trim_start - written))
-                    count = max(0, min(count - offset, trim_start + trim_length - written - offset))
+                    count = max(0, min(count, trim_length - written))
                 written += frame.samples
                 length = count * channels * 2
                 if result.tell() + length > _MAX_AUDIO:
                     raise ValueError('The decoded WAV exceeds 128 MiB.')
                 if length:
-                    start = offset * channels * 2
-                    output.writeframesraw(memoryview(frame.planes[0])[start:start + length])
+                    output.writeframesraw(memoryview(frame.planes[0])[:length])
 
         for frame in source.decode(track):
             if frame.is_corrupt:
                 raise ValueError('Damaged audio frame.')
             if not frame.samples:
-                if expected and samples + 31 < expected:
+                if expected and written + 31 < expected:
                     raise ValueError(_INCOMPLETE)
                 continue
             samples += frame.samples
             append(resampler.resample(frame))
+            if trim_length is not None and written >= trim_length:
+                break
         append(resampler.resample(None))
         # A final ADX or AAC block can extend beyond the declared endpoint.
         # A partial stream must never be published as a complete recording.
-        tolerance = 31 if track.cctx.name == 'adpcm_adx' else 2048
-        if not samples or samples + tolerance < expected:
+        tolerance = 0 if trim_length is not None else 2048
+        if not samples or written + tolerance < expected:
             raise ValueError(_INCOMPLETE)
     return result.getvalue()
+
+
+def usm_pcm(path, stream):
+    """Extract the same authored audio for a loose USM and an indexed cutscene."""
+    from cutscene_export import _usm_audio_files, _usm_encrypted, _usm_keys
+    CACHE.mkdir(exist_ok=True)
+    _, audio_key = _usm_keys(hca_key())
+    with _usm_audio_files(path, audio_key, _usm_encrypted(path)) as files:
+        if not 0 <= stream < len(files):
+            raise ValueError('Missing USM audio channel.')
+        return _pcm(files[stream][1])
 
 
 def _decode(track):
@@ -376,13 +418,7 @@ def _decode(track):
         raise ValueError('The audio conversion queue timed out. Try again shortly.')
     try:
         if track.metadata.get('sourceKind') == 'USM':
-            from cutscene_export import _usm_audio_files, _usm_encrypted, _usm_keys
-            CACHE.mkdir(exist_ok=True)
-            _, audio_key = _usm_keys(hca_key())
-            with _usm_audio_files(track.path, audio_key, _usm_encrypted(track.path)) as files:
-                if not 0 <= track.stream < len(files):
-                    raise ValueError('Missing USM audio channel.')
-                return _pcm(files[track.stream][1])
+            return usm_pcm(track.path, track.stream)
         with track.path.open('rb') as file:
             if track.length:
                 if track.length > _MAX_AUDIO:
@@ -448,7 +484,8 @@ def import_media(inv, key, track, extension, stream, size):
                 with convert_movie(source) as converted:
                     shutil.copyfileobj(converted, stage, length=1 << 20)
             else:
-                stage.write(_decode(_Track(source, {})))
+                with cri_keys.installation(inv):
+                    stage.write(_decode(_Track(source, {})))
             length = stage.tell()
             stage.close()
             if movie:

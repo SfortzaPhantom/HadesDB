@@ -143,6 +143,10 @@ class DeliveryTests(unittest.TestCase):
             with av.open(BytesIO(data)) as video:
                 self.assertEqual([s.cctx.name for s in video.streams], ['h264', 'aac'])
                 self.assertEqual(len(list(video.decode(video=0))), 24)
+            _, data = self.request(local, '/api/convert/file/wav', method='POST',
+                                   body=_test_cutscene(), mime='audio/wav')
+            with av.open(BytesIO(data)) as audio:
+                self.assertEqual(sum(f.samples for f in audio.decode(audio=0)), 48000)
             _, data = self.request(local, '/api/convert/bank/wav', method='POST',
                                    headers={'X-AG-AWB-Size': str(len(bank))}, body=acb + bank,
                                    mime='application/zip')

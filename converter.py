@@ -138,7 +138,9 @@ def convert(source, size, target, *, bank=False, companion_size=0, track=0, inv=
                     yield output, 'zip'
             else:
                 with path.open('rb') as file:
-                    wav = audio_media._pcm(file, track)
+                    is_usm = file.read(4) == b'CRID'
+                    file.seek(0)
+                    wav = audio_media.usm_pcm(path, track) if is_usm else audio_media._pcm(file, track)
                 yield BytesIO(encode_sound(wav, target)), target
     except (av.error.FFmpegError, struct.error, IndexError, TypeError) as error:
         raise ValueError('Incomplete or unsupported media stream.') from error

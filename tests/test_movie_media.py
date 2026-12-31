@@ -118,6 +118,17 @@ def _encrypted_cutscene(source, key):
 
 
 class MovieTests(unittest.TestCase):
+    def test_audio_stops_at_authored_end_before_invalid_footer(self):
+        from types import SimpleNamespace
+        from cutscene_export import _usm_sound_frames
+
+        def decode(**kwargs):
+            yield SimpleNamespace(samples=32, pts=None, is_corrupt=False)
+            raise ValueError('Invalid footer')
+
+        source = SimpleNamespace(start_time=0, decode=decode)
+        self.assertEqual(len(list(_usm_sound_frames(source, 1, 32))), 1)
+
     def test_encrypted_usm_video_and_audio(self):
         key = 0x15E887143BFF51C6
         with tempfile.TemporaryDirectory() as folder, patch('audio_media.hca_key', return_value=key):

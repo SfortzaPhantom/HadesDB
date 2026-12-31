@@ -13,7 +13,7 @@ from cutscene_export import movie_source, play_movie
 from inventory import CACHE
 
 # Change this when decoding or output settings change.
-REVISION = 1
+REVISION = 3
 _LOCKS = tuple(Lock() for _ in range(128))
 
 

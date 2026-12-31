@@ -28,7 +28,7 @@ SERVER = (
     'clips.py', 'stickers.py', 'movie_media.py', 'cutscene_export.py', 'video_export.py',
     'cdn_export.py', 'cdn_origin.py', 'tools/github_release.py',
     'tools/windows_release.py', 'Start Server.cmd', 'Start CDN.cmd', 'game_text.py', 'audio_media.py',
-    'chibi_names.py', 'cri_bank.py', 'cri_keys.py', 'events.py', 'gallery.py', 'local_settings.py', 'artwork.py',
+    'chibi_names.py', 'cri_bank.py', 'cri_keys.py', 'hca_runtime.py', 'events.py', 'gallery.py', 'local_settings.py', 'artwork.py',
 )
 # Archive metadata for installed game scripts is rebuilt by story_index._archive.
 # Only ship the lookup tables used by the reader and their source notes.

@@ -4,6 +4,7 @@ from fractions import Fraction
 from functools import lru_cache
 from hashlib import sha256
 from heapq import merge
+from io import BytesIO
 from pathlib import Path, PurePosixPath
 import re
 import shutil
@@ -305,18 +306,22 @@ def _usm_video_frames(source, video, key):
             yield (frame.pts * frame.time_base if frame.pts is not None else Fraction(0), 0, frame)
 
 
-def _usm_sound_frames(source, index):
+def _usm_sound_frames(source, index, expected=None):
     origin = Fraction(source.start_time or 0, av.time_base)
+    samples = 0
     for frame in source.decode(audio=0):
         if frame.is_corrupt:
             raise ValueError('The movie contains a damaged audio frame or the CRI key is incorrect.')
         if frame.pts is not None and frame.time_base:
             frame.pts -= round(origin / frame.time_base)
+        samples += frame.samples
         yield (frame.pts * frame.time_base if frame.pts is not None else Fraction(0), index, frame)
+        if expected is not None and samples >= expected:
+            break
 
 
 def _transcode_usm(path, source, output, reserve_bytes):
-    from audio_media import hca_key, hca_options
+    from audio_media import hca_key, _pcm
     video_key, audio_key = _usm_keys(hca_key())
     encrypted = _usm_encrypted(path)
     if not source.streams.video:
@@ -339,9 +344,10 @@ def _transcode_usm(path, source, output, reserve_bytes):
             fmt = 'adx' if magic[:2] == b'\x80\x00' else 'hca' if bytes(x & 0x7f for x in magic[:3]) == b'HCA' else None
             if not fmt:
                 raise ValueError(f'Unsupported USM audio codec in channel {channel}.')
-            options = {'protocol_whitelist': '', 'format_whitelist': 'adx,hca'}
             if fmt == 'hca':
-                options.update(hca_options())
+                file = stack.enter_context(BytesIO(_pcm(file)))
+                fmt = 'wav'
+            options = {'protocol_whitelist': '', 'format_whitelist': fmt}
             sound = stack.enter_context(av.open(file, format=fmt, options=options))
             if not sound.streams.audio:
                 raise ValueError(f'No audio stream in USM channel {channel}.')
@@ -367,7 +373,8 @@ def _transcode_usm(path, source, output, reserve_bytes):
 
         counts = [0] * len(targets)
         generators = [_usm_video_frames(source, video, video_key if encrypted else None)]
-        generators.extend(_usm_sound_frames(sound, i) for i, sound in enumerate(sounds, 1))
+        generators.extend(_usm_sound_frames(sound, i, expected_audio[i - 1])
+                          for i, sound in enumerate(sounds, 1))
         for _, index, frame in merge(*generators, key=lambda row: row[0]):
             if index == 0:
                 if counts[0] % 60 == 0 and shutil.disk_usage(CACHE).free < reserve_bytes:
