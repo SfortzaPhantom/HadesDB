@@ -112,7 +112,29 @@ def _euler_to_quaternion(angles):
 
 def decode(obj, paths: dict[str, int], shapes: dict[int, list[str]] | None = None) -> dict:
     """Sample Unity's dense and streamed curves at the clip's authored rate."""
+    return _decode(obj.read_typetree(), _path_index(paths), shapes)
+
+
+def timeline_clip(obj):
+    """Keep the original bindings and curve banks. A timeline may have no prefab rig."""
     clip = obj.read_typetree()
+    muscle = clip['m_MuscleClip']
+    bindings = clip['m_ClipBindingConstant']['genericBindings']
+    hashes = {b['path'] & 0xFFFFFFFF for b in bindings if b['typeID'] == 4}
+    result = dict(_info(clip), start=muscle['m_StartTime'], curves=muscle['m_Clip']['data'],
+                  bindings=bindings, tracks=[])
+    for binding in bindings:
+        if script := binding.get('script'):
+            script['m_PathID'] = str(script['m_PathID'])
+    if hashes:
+        tracks = _decode(clip, {key: key for key in hashes})['tracks']
+        for track in tracks:
+            track['pathHash'] = track.pop('node')
+        result['tracks'] = tracks
+    return result
+
+
+def _decode(clip, indices, shapes=None):
     meta = _info(clip)
     muscle = clip["m_MuscleClip"]
     duration, fps = meta["duration"], meta["fps"]
@@ -123,7 +145,6 @@ def decode(obj, paths: dict[str, int], shapes: dict[int, list[str]] | None = Non
     times[-1] = duration
     curves, dynamic = _sample_curves(muscle["m_Clip"]["data"], times + muscle["m_StartTime"])
     stamps = times.tolist()
-    indices = _path_index(paths)
     # Unity's BlendShape binding uses the hash of the raw channel name. The
     # order of the channels can differ between a battle mesh and a UI mesh.
     morphs = {

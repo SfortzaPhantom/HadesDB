@@ -1,6 +1,6 @@
 # Global media support
 
-Global 293/303 exposed 322 USM movies. None decoded completely in the reference scan. The bank reader identified 41,880 protected HCA tracks and 544 incomplete embedded ADX tracks. These results describe that build only. The reader can inspect metadata, save available originals and import readable replacements. See [local setup](../docs/LOCAL.md) and [the CDN workflow](../docs/SERVER.md#media).
+The initial Global 293/303 scan identified 322 USM movies, 41,880 encrypted HCA tracks and 544 ADX tracks flagged as incomplete. The current reader resolves the CRI key, applies the AFS2 subkey for HCA and uses the authored ADX sample count to stop before the footer. On Global 2.23.303 the English and Japanese versions of `story_1041701` each decoded to 960 frames and four 32-second audio streams. These checks cover selected files. See [local setup](../docs/LOCAL.md) and [the CDN workflow](../docs/SERVER.md#media).
 
 ## Earlier PC sample
 

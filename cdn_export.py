@@ -18,6 +18,7 @@ import audio_media
 import gallery
 import events
 import catalog
+import cri_keys
 from cutscene_export import convert_movie, movie_source
 from inventory import CACHE, Inventory
 import materials
@@ -277,6 +278,9 @@ class Export:
                 else:
                     items = self.lib.contents(key)
                     self.metadata('contents/' + key, items)
+                if (archive.media_type(self.inv.names.get(key, ''), {}) == 'timeline'
+                        and any(item['type'] == 'AnimationClip' for item in items)):
+                    self.asset(f'timeline/{key}.json', archive.timeline, self.lib, key)
                 for item in items:
                     number = str(int(item['id']))
                     if item['type'] == 'Mesh':
@@ -362,6 +366,10 @@ class Export:
             self.metadata('bank/' + key, dict(info, tracks=tracks))
 
     def run(self):
+        with cri_keys.installation(self.inv):
+            return self._run()
+
+    def _run(self):
         section = self.args.section
         groups = catalog.catalog(self.inv) if section in ('all', 'index', 'models', 'media') else None
         media = archive.build(self.inv) if section in ('all', 'index', 'media', 'audio') else None

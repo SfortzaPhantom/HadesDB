@@ -10,7 +10,8 @@ from unittest.mock import patch
 import av
 import numpy as np
 
-from cutscene_export import convert_movie, movie_source, source_kind
+from cutscene_export import (_decrypt_usm_video, _usm_encrypted, _usm_keys, convert_movie,
+                             movie_source, source_kind, usm_key_fingerprint)
 from inventory import DEFAULT
 from movie_media import appearance, info
 
@@ -43,15 +44,17 @@ def _usm_table(name, fields):
     return header + columns + row + names
 
 
-def _test_cutscene():
+def _test_cutscene(detailed=False):
     """One second of generated gray levels and stereo silence in an actual USM."""
     video = BytesIO()
+    rng = np.random.default_rng(42)
     with av.open(video, 'w', format='ivf') as output:
         stream = output.add_stream('libvpx-vp9', rate=24)
         stream.cctx.width, stream.cctx.height = 64, 32
         stream.cctx.pix_fmt = 'yuv420p'
         for i in range(24):
-            image = np.full((32, 64, 3), i * 10, dtype=np.uint8)
+            image = (rng.integers(0, 256, (32, 64, 3), dtype=np.uint8) if detailed
+                     else np.full((32, 64, 3), i * 10, dtype=np.uint8))
             frame = av.VideoFrame.from_ndarray(image, format='rgb24')
             frame.pts = i
             output.mux(stream.encode(frame))
@@ -60,7 +63,11 @@ def _test_cutscene():
     with av.open(audio, 'w', format='adx') as output:
         stream = output.add_stream('adpcm_adx', rate=48000)
         stream.cctx.layout = 'stereo'
-        silence = av.AudioFrame.from_ndarray(np.zeros((1, 96000), dtype=np.int16),
+        samples = np.zeros((1, 96000), dtype=np.int16)
+        if detailed:
+            tone = (9000 * np.sin(np.arange(48000) * (2 * np.pi * 440 / 48000))).astype(np.int16)
+            samples[0] = np.repeat(tone, 2)
+        silence = av.AudioFrame.from_ndarray(samples,
                                              format='s16', layout='stereo')
         silence.sample_rate = 48000
         output.mux(stream.encode(silence))
@@ -84,7 +91,75 @@ def _test_cutscene():
     return data
 
 
+def _encrypted_cutscene(source, key):
+    video_key, audio_key = _usm_keys(key)
+    result = bytearray(source)
+    pos = 0
+    while pos < len(result):
+        kind, length, skip, padding, _, role = struct.unpack_from('>4sIHHB2xB', result, pos)
+        start, end = pos + 8 + skip, pos + 8 + length - padding
+        data = bytearray(result[start:end])
+        if role == 0 and kind == b'@SFV' and len(data) >= 0x240:
+            rolling = bytearray(video_key)
+            for i in range(256):
+                rolling[i % 32] ^= data[0x140 + i]
+                data[0x40 + i] ^= rolling[i % 32]
+            for i in range(256, len(data) - 0x40):
+                j = 0x40 + i
+                plain = data[j]
+                data[j] ^= rolling[32 + i % 32]
+                rolling[32 + i % 32] = plain ^ video_key[32 + i % 32]
+        if role == 0 and kind == b'@SFA':
+            for i in range(0x140, len(data)):
+                data[i] ^= audio_key[i % 32]
+        result[start:end] = data
+        pos += 8 + length
+    return result
+
+
 class MovieTests(unittest.TestCase):
+    def test_audio_stops_at_authored_end_before_invalid_footer(self):
+        from types import SimpleNamespace
+        from cutscene_export import _usm_sound_frames
+
+        def decode(**kwargs):
+            yield SimpleNamespace(samples=32, pts=None, is_corrupt=False)
+            raise ValueError('Invalid footer')
+
+        source = SimpleNamespace(start_time=0, decode=decode)
+        self.assertEqual(len(list(_usm_sound_frames(source, 1, 32))), 1)
+
+    def test_encrypted_usm_video_and_audio(self):
+        key = 0x15E887143BFF51C6
+        with tempfile.TemporaryDirectory() as folder, patch('audio_media.hca_key', return_value=key):
+            path = Path(folder) / 'movie.ys'
+            original = _test_cutscene(detailed=True)
+            encrypted = _encrypted_cutscene(original, key)
+            self.assertNotEqual(original, encrypted)
+            path.write_bytes(encrypted)
+            self.assertTrue(_usm_encrypted(path))
+            with convert_movie(path) as output, av.open(output) as movie:
+                self.assertEqual(len(list(movie.decode(video=0))), 24)
+            with convert_movie(path) as output, av.open(output) as movie:
+                frames = list(movie.decode(audio=0))
+                self.assertEqual(sum(f.samples for f in frames), 48000)
+                self.assertGreater(max(float(np.abs(f.to_ndarray()).max()) for f in frames), .05)
+            self.assertEqual(path.read_bytes(), encrypted)
+            with patch('audio_media.hca_key', return_value=0x1234), self.assertRaises(ValueError):
+                with convert_movie(path):
+                    self.fail('An incorrect CRI key was accepted')
+
+    def test_cipher_key_fingerprint_and_roundtrip(self):
+        key = 0x15E887143BFF51C6
+        video_key, _ = _usm_keys(key)
+        self.assertEqual(len(video_key), 64)
+        with patch('audio_media.hca_key', return_value=key):
+            fingerprint = usm_key_fingerprint()
+        with patch('audio_media.hca_key', return_value=key + 1):
+            self.assertNotEqual(fingerprint, usm_key_fingerprint())
+        data = bytes(range(256)) * 4
+        self.assertEqual(_decrypt_usm_video(data[:575], video_key), data[:575])
+
     def test_convert_usm_and_mp4(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'movie.ys'

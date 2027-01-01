@@ -1,4 +1,4 @@
-"""Loopback, read-only Hades origin for a pull CDN. No generated assets are written."""
+"""Loopback, read-only Hades origin with a private decoded-media cache."""
 import argparse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -10,9 +10,10 @@ from urllib.parse import urlsplit
 import archive
 import artwork
 import audio_media
+import media_cache
 import catalog
 import events
-from cdn_export import READ_ERRORS, available_movies, bank_keys, encode, hero_data, scripts, searchable
+from cdn_export import READ_ERRORS, available_movies, bank_keys, encode, hero_data, movie_keys, scripts, searchable
 from inventory import CACHE, Inventory
 import materials
 from models import Library
@@ -45,7 +46,9 @@ class Origin:
         self.lock = threading.Lock()
         self.output = output.resolve()
         self.active = set(inv.paths.values()) | set(inv.cabs.values())
-        self.movies = set(available_movies(inv, self.output))
+        self.verified_movies = set(available_movies(inv, self.output))
+        # A pull origin can convert installed movies on demand. Static exports list verified files only.
+        self.movies = set(movie_keys(inv))
         self.prepared = self.matches_index()
         self.groups = self.index('catalog', catalog.catalog)
         self.media = self.index('archive', archive.build)
@@ -131,14 +134,16 @@ class Origin:
                 return self.ready(path) or encode(story_lines(self.inv, match[1]))
         if match := re.fullmatch(r'api/movie/' + KEY + r'\.mp4', path):
             if match[1] in self.movies:
-                return local_file(self.output, path)
+                if match[1] in self.verified_movies and (ready := local_file(self.output, path)):
+                    return ready
+                return media_cache.movie(self.inv, match[1])
         if match := re.fullmatch(r'api/bank/' + KEY + r'\.json', path):
             if match[1] in self.banks:
                 # The pull origin can decode a validated track even before a static export.
                 return encode(audio_media.info(self.inv, match[1]))
         if match := re.fullmatch(r'api/audio/' + KEY + r'/(\d{1,6})\.wav', path):
             if match[1] in self.banks:
-                return self.ready(path) or audio_media.convert_audio(self.inv, match[1], int(match[2]))
+                return self.ready(path) or media_cache.sound(self.inv, match[1], int(match[2]))
         if match := re.fullmatch(r'api/original/' + KEY + r'\.ys', path):
             if match[1] in self.inv.art_sizes:
                 return artwork.ensure(self.inv, match[1])
@@ -159,6 +164,9 @@ class Origin:
         if match := re.fullmatch(r'api/contents/' + KEY + r'\.json', path):
             key = self.bundle(match[1])
             return self.ready(path) or encode(self.lib.contents(key))
+        if match := re.fullmatch(r'api/timeline/' + KEY + r'\.json', path):
+            key = self.bundle(match[1])
+            return self.ready(path) or encode(archive.timeline(self.lib, key))
         if match := re.fullmatch(r'api/(texture|icon)/' + KEY + '/' + NUMBER + r'\.png', path):
             ref = self.bundle(match[2]) + '/' + match[3]
             if match[1] == 'texture':
@@ -220,6 +228,9 @@ class Handler(BaseHTTPRequestHandler):
                 path = 'index.html'
             if client and re.fullmatch(r'index\.html|app\.(?:js|css)|config\.js|logo\.svg|[\w.-]+\.woff2', path):
                 body = local_file(client, path)
+            elif re.fullmatch(r'api/(?:movie/' + KEY + r'\.mp4|audio/' + KEY + r'/\d{1,6}\.wav)', path):
+                # Decoding must not hold the index lock while other requests browse the catalog.
+                body = self.server.origin.route(path)
             elif ((art := re.fullmatch(r'api/(?:picture|preview|original)/' + KEY + r'\.(?:png|ys)', path))
                   and art[1] in self.server.origin.inv.art_sizes):
                 body = self.server.origin.route(path)

@@ -21,6 +21,16 @@ def manifest(folder, filename, paths, build=1):
 
 
 class RegionalInventoryTests(unittest.TestCase):
+    def test_combat_text_without_mesh_is_not_a_model(self):
+        from catalog import catalog
+        path = 'hptips/absorbhptips@en.ys'
+        key = 'a' * 32
+        inv = SimpleNamespace(region='global', version='test', build=303, source='Global',
+                              paths={path: key}, entries={key: dict(complete=True, counts={'23': 1, '33': 1})})
+        with patch('catalog.game_names', return_value=dict(heroes={}, enemies={}, source='test')):
+            self.assertEqual(catalog(inv)['entries'], [])
+        self.assertIn(path, inv.paths)
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)

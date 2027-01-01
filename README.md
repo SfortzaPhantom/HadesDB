@@ -26,7 +26,7 @@ Local starts rendering missing model thumbnails when you open a connected cache.
 2. Open [the local reader](http://127.0.0.1:48931/) and choose **Browse** or **Find installation**. Select the Global launcher, game folder or cache containing a manifest and keyed `.ys` files.
 3. Click **Connect**. Use **Settings** to change the folder and **Refresh index** after the game downloads new files.
 
-The reader keeps game files read-only. It can fetch missing illustrations from the official resource host into `.cache/art/`. Use `Hades.exe --offline` to restrict artwork to installed files. For protected or incomplete recordings, attach a readable copy through the [local reader](docs/LOCAL.md#browse-content).
+The reader keeps game files read-only. It can fetch missing illustrations from the official resource host into `.cache/art/`. Use `Hades.exe --offline` to restrict artwork to installed files. Global CRI audio and cutscenes are decoded automatically for previews and downloads. See the [local reader guide](docs/LOCAL.md#browse-content) for cache and key settings.
 
 ### Server
 

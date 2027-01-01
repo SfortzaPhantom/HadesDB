@@ -54,6 +54,12 @@ Upload the **contents of the output folder** so that `api/catalog.json` sits dir
 
 ## Media
 
+The producer and pull origin resolve the CRI key from their selected installation automatically. The key stays on the server and is never sent to the browser. The known Global key is used when no local configuration can be verified. No site visitor needs to enter a key. An optional `HADES_HCA_KEY` override is available to the operator.
+
+The producer uses vgmstream r2168 for HCA. Hades-Server.zip includes the Windows x64 decoder under `vendor/`. On Linux x64 and macOS, or from source, Hades downloads the matching [release archive](https://github.com/vgmstream/vgmstream/releases/tag/r2168) on first use. For offline use, place the unmodified platform ZIP in `vendor/` before starting. The producer verifies its SHA-256. After upgrading an existing static dataset, regenerate the audio and movies sections in a fresh directory or use `--force` to replace previously decoded tracks.
+
+The hosted converter handles GLB, images and indexed models in the browser. It can download published MP4 and WAV resources. Local file audio/video processing and bank conversions use the private reader described in [Local setup](LOCAL.md#convert-files-and-game-assets). For static hosting, the `files` section generates `api/timeline/<key>.json` for timeline bundles with embedded clips. Run that section again for an older dataset to include those files. The pull origin serves the same JSON on demand.
+
 Attach readable recordings through the local UI. Copy the versioned `movies/global/<build>/` and `audio/global/<build>/` folders to the producer if it runs elsewhere. A file such as `movies/SofdecAsset/story/story_1010910.mp4` can also mirror the logical movie path. Run these steps before restarting the origin.
 
 ```powershell
@@ -62,4 +68,4 @@ Attach readable recordings through the local UI. Copy the versioned `movies/glob
 .venv\Scripts\python.exe cdn_export.py --cache $cache --region global --fetch-art --output $target --section index
 ```
 
-Review `unavailable` counts. An empty `api/movies.json` is valid if nothing decoded completely. A bank can expose cue names even when a recording is protected or missing. Check a published WAV and MP4 with a Range request. For example, `curl.exe -i -r 0-15 https://cdn.example.org/api/audio/KEY/0.wav` should return status 206 and `audio/wav` for a published track. No protected recording is bundled with Hades.
+Review `unavailable` counts. Static exports list verified MP4s in `api/movies.json`. The pull origin also lists installed USMs that it can attempt to convert on demand. The first request may take time. The origin caches decoded files under its private `.cache/decoded/` directory, outside the publish directory. A bank can expose cue names when a recording is missing or incomplete. Check a WAV and MP4 with a Range request. For example, `curl.exe -i -r 0-15 https://cdn.example.org/api/audio/KEY/0.wav` should return status 206 and `audio/wav` for an available track. Keep the decoded cache private and serve the origin behind a read-only HTTPS proxy.

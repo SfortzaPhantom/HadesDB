@@ -151,6 +151,9 @@ def main():
         runtime()
         return
     assets = client()
+    sys.path.insert(0, str(ROOT))
+    from hca_runtime import package
+    decoder = package('win64')
     local_config = (ROOT / 'public/config.js').read_bytes()
     if local_config.splitlines()[-1].strip() != b'window.HADES_CDN = null':
         raise ValueError('Restore the local API default in public/config.js.')
@@ -159,6 +162,7 @@ def main():
         if files['Hades.exe'].parent.name != build_id(backend()):
             raise RuntimeError('Python sources changed during the build. Run again.')
         files.update(licenses(True))
+        files['vendor/' + decoder.name] = decoder
         files.update({name: ROOT / name for name in source.REFERENCES})
         files.update({'public/' + name: data for name, data in assets.items()})
         files['public/config.js'] = local_config
@@ -168,6 +172,7 @@ def main():
         write_zip('Hades-Local.zip', files)
     files = {name: ROOT / name for name in source.FILES}
     files.update(licenses(False))
+    files['vendor/' + decoder.name] = decoder
     files.update({'client/' + name: data for name, data in assets.items()})
     files['client/config.js'] = b'window.HADES_CDN = "/"\n'
     write_zip('Hades-Server.zip', files)

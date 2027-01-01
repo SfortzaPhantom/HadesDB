@@ -7,7 +7,7 @@ from pathlib import Path
 from inventory import ROOT
 from game_names import game_names
 
-ARCHIVE_VERSION = 4
+ARCHIVE_VERSION = 5
 
 VARIANTS = {
     "ui_tpose": "High detail", "_tpose": "Combat", "ui_main": "Lobby",
@@ -72,6 +72,10 @@ def catalog(inv, include_unavailable=False):
         if not inv.entries[key].get('complete'):
             continue
         if not (counts.keys() & {'23', '137', '43'}):
+            continue
+        # Combat text uses a MeshRenderer with an empty MeshFilter until runtime.
+        # Keep these bundles in Files and skip their automatic model previews.
+        if path.startswith('hptips/') and not counts.keys() & {'137', '43'}:
             continue
         file = Path(path).stem
         kind, code, name, outfit, mode, rank = 'prop', file, file, '', '', 0

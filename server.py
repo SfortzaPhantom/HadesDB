@@ -14,15 +14,17 @@ from tempfile import NamedTemporaryFile
 from shutil import copyfileobj
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit, parse_qs, unquote
 from urllib.request import urlopen
 from PIL import Image
 
 from catalog import catalog, files, profiles
 from inventory import CACHE, ROOT
-from cutscene_export import play_movie
 from cdn_origin import byte_range
 import audio_media
+import converter
+import media_cache
+import cri_keys
 import local_settings
 import events
 import stickers
@@ -126,10 +128,10 @@ class Handler(BaseHTTPRequestHandler):
         size = file.seek(0, 2)
         file.seek(0)
         self.send_response(200)
-        self.send_header('Content-Type', 'video/mp4' if name.endswith('.mp4') else
+        self.send_header('Content-Type', converter.FORMATS.get(name.rsplit('.',1)[-1],
                          'image/webp' if name.endswith('.webp') else
-                         'image/jpeg' if name.endswith('.jpg') else 'application/zip' if name.endswith('.zip') else
-                         'image/png' if name.endswith('.png') else 'application/octet-stream')
+                         'image/jpeg' if name.endswith('.jpg') else
+                         'image/png' if name.endswith('.png') else 'application/octet-stream'))
         self.send_header('Content-Disposition', f'attachment; filename="{name}"')
         self.send_header('Content-Length', str(size))
         self.send_header('Cache-Control', 'no-store')
@@ -145,14 +147,32 @@ class Handler(BaseHTTPRequestHandler):
         movie = re.fullmatch(r'/api/movie/([a-f0-9]{32})', url.path)
         portrait = re.fullmatch(r'/api/portraits/([a-f0-9]{32})', url.path)
         upload = re.fullmatch(r'/api/import/([a-f0-9]{32})/(movie|\d{1,6})/([a-z0-9]{2,5})', url.path)
+        convert = re.fullmatch(r'/api/convert/(file|bank)/(wav|flac|mp3|mp4)', url.path)
+        bank = re.fullmatch(r'/api/convert/bank/([a-f0-9]{32})/(wav|flac|mp3)', url.path)
         hosts = (f'127.0.0.1:{port}', f'localhost:{port}')
-        if ((not video and not movie and not upload and not portrait and self.path not in ('/api/refresh', '/api/zip', '/api/settings')) or self.headers.get('Host') not in hosts
+        if ((not any((video, movie, upload, convert, bank, portrait)) and self.path not in ('/api/refresh', '/api/zip', '/api/settings')) or self.headers.get('Host') not in hosts
                 or self.headers.get('X-AG-Local') != '1' or self.headers.get('Origin') not in
                 {f'http://{h}' for h in hosts}):
             self.close_connection = True
             return self.send(b'Forbidden', 'text/plain', 403)
         try:
             length = int(self.headers.get('Content-Length',0))
+            if bank:
+                self.close_connection = True
+                if length or self.headers.get('Transfer-Encoding') or not self.server.library:
+                    raise ValueError('Choose an indexed sound bank.')
+                with converter.game_bank(self.server.library.inv, bank[1], bank[2]) as output:
+                    return self.attachment(output, 'Hades-bank.zip')
+            if convert and not self.headers.get('Transfer-Encoding'):
+                self.close_connection = True
+                companion = int(self.headers.get('X-AG-AWB-Size', '0'))
+                track = int(self.headers.get('X-AG-Track', '0'))
+                filename = unquote(self.headers.get('X-AG-Name', '')[:768])
+                inv = self.server.library.inv if self.server.library else None
+                with cri_keys.installation(inv), converter.convert(self.rfile, length, convert[2], bank=convert[1]=='bank',
+                                       companion_size=companion, track=track,
+                                       inv=inv, filename=filename) as (output, ext):
+                    return self.attachment(output, 'Hades.' + ext)
             if upload and not self.headers.get('Transfer-Encoding'):
                 self.close_connection = True
                 track = None if upload[2]=='movie' else int(upload[2])
@@ -177,7 +197,7 @@ class Handler(BaseHTTPRequestHandler):
             if movie:
                 inv = self.server.library.inv
                 name = archive.safe_name(inv.names[movie[1]].rsplit('/', 1)[-1][:-4])
-                with play_movie(inv, movie[1]) as stream:
+                with media_cache.movie(inv, movie[1]).open('rb') as stream:
                     return self.attachment(stream, name+'.mp4')
             if video:
                 result = self.server.encoders.route(video[1],parse_qs(url.query),body)
@@ -187,7 +207,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(encode(result),'application/json')
             if self.path == '/api/zip':
                 with self.server.lock:
-                    stream = archive.write_selection(self.server.library,json.loads(body))
+                    library = self.server.library
+                stream = archive.write_selection(library,json.loads(body),self.server.lock)
                 with stream:
                     return self.attachment(stream,'Hades.zip')
             with self.server.lock:
@@ -222,7 +243,7 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(data)
 
     def do_HEAD(self):
-        if self.path.startswith(('/api/audio/', '/api/bank/')):
+        if self.path.startswith(('/api/audio/', '/api/movie/', '/api/bank/')):
             return self.do_GET()
         self.send(b'', 'text/plain', 405)
 
@@ -248,6 +269,39 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         if self.command != 'HEAD':
             self.wfile.write(memoryview(wav)[start:end])
+
+    def media_file(self, path, mime):
+        """Stream a completed conversion with byte ranges for browser seeking."""
+        with path.open('rb') as file:
+            size = file.seek(0, 2)
+            header = self.headers.get('Range')
+            try:
+                start, end = byte_range(header, size)
+            except ValueError:
+                self.send_response(416)
+                self.send_header('Content-Range', f'bytes */{size}')
+                self.send_header('Content-Length', '0')
+                self.end_headers()
+                return
+            self.send_response(206 if header else 200)
+            self.send_header('Content-Type', mime)
+            self.send_header('Content-Length', str(end-start))
+            self.send_header('Accept-Ranges', 'bytes')
+            self.send_header('Cache-Control', 'private, no-store')
+            self.send_header('Cross-Origin-Resource-Policy', 'same-origin')
+            if header:
+                self.send_header('Content-Range', f'bytes {start}-{end-1}/{size}')
+            self.end_headers()
+            if self.command == 'HEAD':
+                return
+            file.seek(start)
+            remaining = end-start
+            while remaining:
+                block = file.read(min(remaining, 256 << 10))
+                if not block:
+                    break
+                self.wfile.write(block)
+                remaining -= len(block)
 
     def do_GET(self):
         try:
@@ -275,7 +329,12 @@ class Handler(BaseHTTPRequestHandler):
         if path.startswith(('/api/', '/portraits/')) and self.server.library is None:
             return self.send(encode(dict(error='Connect Global in Settings.')), 'application/json', 409)
         if m := re.fullmatch(r'/api/audio/([a-f0-9]{32})/(\d{1,6})', path):
-            return self.sound(audio_media.convert_audio(self.server.library.inv, m[1], int(m[2])))
+            return self.media_file(media_cache.sound(self.server.library.inv, m[1], int(m[2])), 'audio/wav')
+        if m := re.fullmatch(r'/api/movie/([a-f0-9]{32})', path):
+            return self.media_file(media_cache.movie(self.server.library.inv, m[1]), 'video/mp4')
+        if m := re.fullmatch(r'/api/bank-export/([a-f0-9]{32})', path):
+            with converter.game_bank(self.server.library.inv, m[1], 'wav') as output:
+                return self.attachment(output, 'Hades-audio.zip')
         if path == '/api/catalog':
             return self.send(self.server.catalog, 'application/json')
         if path == '/api/events':
@@ -352,6 +411,8 @@ class Handler(BaseHTTPRequestHandler):
             return encode(lib.animation(m[1], m[2], query.get('lock') != ['0'])), 'application/json'
         if m := re.fullmatch(r'/api/contents/([0-9a-f]{32})', path):
             return encode(lib.contents(m[1])), 'application/json'
+        if m := re.fullmatch(r'/api/timeline/([0-9a-f]{32})', path):
+            return encode(archive.timeline(lib, m[1])), 'application/json'
         if m := re.fullmatch(r'/api/texture/([0-9a-f]{32}/-?\d+)', path):
             return lib.texture(m[1], 256 if 'preview' in query else 2048), 'image/png'
         raise KeyError("Entry not found")

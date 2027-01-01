@@ -2,6 +2,7 @@
 import json
 from pathlib import PurePosixPath
 import re
+import struct
 from tempfile import SpooledTemporaryFile
 from zipfile import ZipFile, ZIP_STORED
 
@@ -280,6 +281,28 @@ def build(inv):
                 stages=index.get('stages', {}), **reference)
 
 
+def timeline(lib, key):
+    """Export embedded clips alone, preserving their signed Unity object identifiers."""
+    import clips
+    path = lib.inv.names.get(key, '')
+    if media_type(path, {}) != 'timeline' or lib.inv.paths.get(path) != key:
+        raise KeyError('Unknown timeline')
+    result = dict(path=path, key=key, clips=[], errors=[])
+    for item in lib.contents(key):
+        if item['type'] != 'AnimationClip':
+            continue
+        ref = key + '/' + item['id']
+        try:
+            data = clips.timeline_clip(lib.obj(ref, 'AnimationClip'))
+            json.dumps(data, allow_nan=False)
+            result['clips'].append(dict(id=item['id'], path=item['path'], **data))
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError, struct.error) as error:
+            result['errors'].append(dict(id=item['id'], error=str(error)))
+    if not result['clips']:
+        raise ValueError('This timeline contains no readable embedded clips.')
+    return result
+
+
 def art_library(lib, key):
     """Keep downloads separate from the installed inventory and Unity LRU."""
     if key not in getattr(lib.inv, 'art_sizes', {}):
@@ -370,19 +393,20 @@ def resolve_download(lib, token):
     raise ValueError('Invalid object reference')
 
 
-def write_selection(lib, selection):
+def write_selection(lib, selection, lock=None):
     if not isinstance(selection,list) or not 1 <= len(selection) <= 64:
         raise ValueError('Choose between 1 and 64 items per ZIP.')
+    from contextlib import nullcontext
+    import media_cache
     archive = SpooledTemporaryFile(max_size=16 << 20,dir=CACHE)
     try:
         with ZipFile(archive,mode='w',compression=ZIP_STORED) as output:
             seen = set()
-            for item in selection:
-                if not isinstance(item,dict) or not isinstance(item.get('id'),str):
-                    raise ValueError('Invalid selection')
-                name,body = resolve_download(lib,item['id'])
+            report = []
+
+            def add(name, body, label):
                 suffix = PurePosixPath(name).suffix
-                stem = safe_name(item.get('label') or PurePosixPath(name).stem)
+                stem = safe_name(label or PurePosixPath(name).stem)
                 name = stem + suffix
                 i = 1
                 while name.lower() in seen:
@@ -396,6 +420,44 @@ def write_selection(lib, selection):
                     output.writestr(name,body)
                 else:
                     output.write(body,name)
+                return name
+
+            for item in selection:
+                if not isinstance(item,dict) or not isinstance(item.get('id'),str):
+                    raise ValueError('Invalid selection')
+                token, label = item['id'], item.get('label')
+                media = re.fullmatch(r'(movie|bank|timeline)/([0-9a-f]{32})', token)
+                if not media:
+                    with lock or nullcontext():
+                        name, body = resolve_download(lib, token)
+                    add(name, body, label)
+                    continue
+                kind, key = media.groups()
+                try:
+                    if kind == 'movie':
+                        name = add('movie.mp4', media_cache.movie(lib.inv, key), label)
+                        report.append(dict(id=token, file=name))
+                    elif kind == 'timeline':
+                        data = json.dumps(timeline(lib, key), ensure_ascii=False, allow_nan=False).encode()
+                        name = add('timeline.json', data, label)
+                        report.append(dict(id=token, file=name))
+                    else:
+                        tracks, fields = audio_media._tracks(lib.inv, key)
+                        if not tracks:
+                            raise ValueError(fields.get('audioError', 'No audio tracks.'))
+                        for index, track in enumerate(tracks):
+                            entry = dict(id=f'{token}/{index}')
+                            try:
+                                body = media_cache.sound(lib.inv, key, index)
+                                name = add('audio.wav', body, f'{label or key}-{index:04d}-{track.metadata["name"]}')
+                                entry['file'] = name
+                            except (ValueError, KeyError, OSError) as exc:
+                                entry['error'] = str(exc)
+                            report.append(entry)
+                except (ValueError, KeyError, OSError) as exc:
+                    report.append(dict(id=token, error=str(exc)))
+            if report:
+                output.writestr('media-report.json', json.dumps(report, ensure_ascii=False, indent=2))
         archive.seek(0)
         return archive
     except BaseException:

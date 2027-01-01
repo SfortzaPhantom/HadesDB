@@ -80,6 +80,29 @@ function details(a,section,r){
   return [body,chat,story,stage,alternate].filter(Boolean).join('')||'<p>The text is missing from this collection.</p>'
 }
 
+function opponents(a,result,rows){
+  const p=a.params
+  result.innerHTML=`<div class="opponents">${rows.map((r,i)=>
+    `<button data-index="${i}" title="${esc(title(r,'opponents'))}">
+      ${r.cover?`<img loading="lazy" src="${picture(r.cover,true)}" alt="">`:icon('Skull',40)}
+      <small>${esc(r.id)}</small><b>${esc(title(r,'opponents'))}</b>
+    </button>`).join('')}</div>`
+  function open(pos){
+    const row=rows[pos]
+    if(!row)return
+    p.delete('entry')
+    p.set('open',entryID(row))
+    a.sync()
+    modal(title(row,'opponents'),`<article id="assetDetails" class="gArticle">
+      <div class="gArticleHead"><span class="crumb">${esc(row.group)} · ${esc(row.id)}</span>
+      ${arrows(pos,rows.length)}</div>${details(a,'opponents',row)}</article>`)
+    $('.gArticle .previous').onclick=()=>open(pos-1)
+    $('.gArticle .next').onclick=()=>open(pos+1)
+  }
+  result.querySelectorAll('button[data-index]').forEach(button=>button.onclick=()=>open(Number(button.dataset.index)))
+  if(p.has('open')||p.has('entry'))open(rows.findIndex(r=>entryID(r)===(p.get('open')||p.get('entry'))))
+}
+
 function directory(a,section,result,rows){
   const p=a.params
   result.innerHTML=`<div class="gSplit"><div class="gIndex">${rows.map((r,i)=>
@@ -181,11 +204,13 @@ export function showGallery(a,root){
   const searchable=rows.map(r=>norm([r.title,r.id,r.original,r.group,r.detail,r.stem,r.cue,r.author,r.stage,r.story,
     r.alternate?.title,r.alternate?.detail,...(r.info||[]),...(r.skills||[]).map(s=>s.title+' '+s.detail),
     ...(r.chat||[]).map(line=>line.speaker+' '+line.text)].filter(Boolean).join(' ')))
-  root.innerHTML=`<section class="gBrowser">
+  root.innerHTML=`<section class="gBrowser ${section==='opponents'?'enemyBrowser':''}">
     <div class="gHeading">
       <a class="inline" href="#archive/gallery">${icon('ArrowLeft',16)} Gallery</a>
       <h1>${label}</h1><span class="badge" id="matches"></span><div class="spacer"></div>${panel(...more[section])}
     </div>
+    ${section==='opponents'?`<div class="enemyTypes">${['',...groups].map((g,i)=>
+      `<button data-type="${esc(g)}">${icon(i?'Skull':'Grid2x2',22)}${esc(g||all)}<small>${g?rows.filter(r=>r.group===g).length:rows.length}</small></button>`).join('')}</div>`:''}
     <div class="filters">
       <label class="search">${icon('Search')}<input id="mediaQuery" placeholder="Search ${label.toLowerCase()}" aria-label="Search ${label}" type="search" value="${esc(p.get('q')||'')}"><kbd>/</kbd></label>
       <select id="gGroup" aria-label="${all}">${option('',all)}${groups.map(g=>option(g,g,g===p.get('group'))).join('')}</select>
@@ -196,6 +221,7 @@ export function showGallery(a,root){
   function render(event){
     const query=$('#mediaQuery').value.trim(), q=norm(query)
     const group=$('#gGroup').value, filter=$('#gFilter').value
+    root.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===group)))
     for(const [key,value] of [['group',group],['q',query],['filter',filter]]){
       if(value)p.set(key,value)
       else p.delete(key)
@@ -213,9 +239,14 @@ export function showGallery(a,root){
     $('#matches').textContent=num(matches.length)
     if(!matches.length){
       result.innerHTML=rows.length?'<p>No matching entries.</p>':`<p>This collection has no ${esc(label.toLowerCase())} index. ${panel(...more[section])}</p>`
-    }else if(section==='illustrations')illustrations(a,result,matches)
+    }else if(section==='opponents')opponents(a,result,matches)
+    else if(section==='illustrations')illustrations(a,result,matches)
     else directory(a,section,result,matches)
   }
   $('#mediaQuery').oninput=$('#gGroup').onchange=$('#gFilter').onchange=render
+  root.querySelectorAll('[data-type]').forEach(b=>b.onclick=e=>{
+    $('#gGroup').value=b.dataset.type
+    render(e)
+  })
   render()
 }

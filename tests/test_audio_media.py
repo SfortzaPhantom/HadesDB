@@ -1,6 +1,7 @@
 """Self-contained CRI directory, recording import, and English voice pack checks."""
 from io import BytesIO
 import json
+import os
 from pathlib import Path
 import struct
 from tempfile import TemporaryDirectory
@@ -8,6 +9,8 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import wave
+
+import av
 
 import audio_media as audio
 from cutscene_export import play_movie
@@ -73,6 +76,24 @@ def _acb(bank, streamed=False):
 
 
 class AudioTests(unittest.TestCase):
+    def test_adx_footer_does_not_count_as_missing_audio(self):
+        encoded = BytesIO()
+        with av.open(encoded, 'w', format='adx') as output:
+            stream = output.add_stream('adpcm_adx', rate=48000)
+            stream.cctx.layout = 'stereo'
+            frame = av.AudioFrame(format='s16', layout='stereo', samples=48000)
+            frame.sample_rate = 48000
+            frame.planes[0].update(bytes(frame.planes[0].buffer_size))
+            output.mux(stream.encode(frame))
+            output.mux(stream.encode())
+        encoded.seek(0)
+        with wave.open(BytesIO(audio._pcm(encoded))) as result:
+            self.assertEqual(result.getnframes(), 48000)
+            self.assertEqual(result.getframerate(), 48000)
+        # A corrupt or unrecognized footer must not be decoded after the authored end.
+        padded = BytesIO(encoded.getvalue() + bytes([255]) * 144)
+        with wave.open(BytesIO(audio._pcm(padded))) as result:
+            self.assertEqual(result.getnframes(), 48000)
     def setUp(self):
         self.root = Path(self.enterContext(TemporaryDirectory())).resolve()
         for module in ('audio_media', 'cutscene_export', 'inventory'):
@@ -120,17 +141,57 @@ class AudioTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audio.convert_audio(self.inv, key)
 
-    def test_protected_hca_reports_duration_and_rejects_audio(self):
+    def test_uploaded_acb_resolves_only_identical_installed_bank(self):
+        bank = _awb([_wav()])
+        content = _acb(bank, True)
+        key = self.install('Voice/en/line_0001.acb', content)
+        awb = self.install('Voice/en/line_0001.awb', bank)
+        upload = self.root / 'upload'
+        upload.write_bytes(content)
+        self.assertEqual(audio.installed_companion(upload, 'line_0001.acb', self.inv), self.inv.asset_path(awb))
+        self.assertIsNone(audio.installed_companion(upload, '../line_0001.acb', self.inv))
+        upload.write_bytes(content[:-1] + bytes([content[-1] ^ 1]))
+        self.assertIsNone(audio.installed_companion(upload, 'line_0001.acb', self.inv))
+        self.assertEqual(self.inv.asset_path(key).read_bytes(), content)
+
+    def test_hca_passes_awb_subkey_and_checks_authored_sample_count(self):
         data = (b'HCA\0' + struct.pack('>HH', 768, 48) + b'fmt\0' +
                 struct.pack('>IIHH', (2 << 24) | 48000, 48, 128, 1024) +
                 b'comp' + struct.pack('>H', 8) + bytes(8) + b'ciph\x00\x38' + bytes(4 + 8 * 48))
-        key = self.install('voices.awb', _awb([data]))
+        bank = bytearray(_awb([data]))
+        struct.pack_into('<H', bank, 14, 321)
+        key = self.install('voices.awb', bank)
         wave_info = audio.info(self.inv, key)['tracks'][0]
         self.assertEqual((wave_info['sampleRate'], wave_info['duration']), (48000, 1.0))
-        with self.assertRaisesRegex(ValueError, 'Protected'):
+        self.assertEqual(wave_info['cipher'], 56)
+
+        def decode(file, key, subkey):
+            self.assertEqual((file.read(), key, subkey), (data, 123, 321))
+            result = BytesIO()
+            with wave.open(result, 'wb') as sound:
+                sound.setparams((2, 2, 48000, 0, 'NONE', ''))
+                sound.writeframes(bytes(48000 * 4))
+            return result.getvalue()
+
+        with patch('audio_media.hca_key', return_value=123), patch('hca_runtime.decode', side_effect=decode):
+            with wave.open(BytesIO(audio.convert_audio(self.inv, key))) as result:
+                self.assertEqual(result.getnframes(), 48000)
+        with patch('hca_runtime.decode', return_value=_wav()), self.assertRaisesRegex(ValueError, 'header'):
             audio.convert_audio(self.inv, key)
-        with self.assertRaisesRegex(ValueError, 'Protected'):
-            audio.import_media(self.inv, key, 0, 'hca', BytesIO(data), len(data))
+        with patch('hca_runtime.decode', side_effect=ValueError('Failed to decode HCA')):
+            with self.assertRaisesRegex(ValueError, 'decode'):
+                audio.convert_audio(self.inv, key)
+            with self.assertRaisesRegex(ValueError, 'decode'):
+                audio.import_media(self.inv, key, 0, 'hca', BytesIO(data), len(data))
+
+    def test_hca_key_options_and_validation(self):
+        with patch.dict('os.environ', {'HADES_HCA_KEY': '0x123456789abcdef0'}):
+            self.assertEqual(audio.hca_key(), 0x123456789abcdef0)
+            self.assertEqual(audio.hca_options(321), dict(hca_lowkey=str(0x9abcdef0),
+                             hca_highkey=str(0x12345678), hca_subkey='321'))
+        for value in ('0', '-1', 'invalid', str(1 << 64)):
+            with patch.dict('os.environ', {'HADES_HCA_KEY': value}), self.assertRaises(ValueError):
+                audio.hca_key()
 
     def test_import_atomicity_and_build_isolation(self):
         original = _awb([_wav()])
@@ -199,3 +260,17 @@ class AudioTests(unittest.TestCase):
         self.assertEqual(inv.source_root(main), base)
         self.assertEqual(inv.relative_source(main), Path(main + '.ys'))
         self.assertEqual(inv.asset_path(main).read_bytes(), b'data')
+
+
+@unittest.skipUnless(os.environ.get('HADES_TEST_GLOBAL_CACHE'), 'Global game cache not specified')
+class InstalledAudioTests(unittest.TestCase):
+    def test_aether_gazer_encrypted_voice(self):
+        inv = Inventory(os.environ['HADES_TEST_GLOBAL_CACHE'], region='global')
+        key = inv.paths['Voice/en/story_v_chess_62204.acb']
+        info = audio.info(inv, key)
+        self.assertEqual(info['tracks'][0]['cipher'], 56)
+        self.assertTrue(info['awbKey'])
+        with wave.open(BytesIO(audio.convert_audio(inv, key))) as decoded:
+            duration = decoded.getnframes() / decoded.getframerate()
+            self.assertAlmostEqual(duration, info['tracks'][0]['duration'], places=3)
+            self.assertTrue(any(decoded.readframes(decoded.getnframes())))

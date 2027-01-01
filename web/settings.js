@@ -66,8 +66,10 @@ export async function connect(){
     <span class="crumb">HADES &nbsp; / &nbsp; GLOBAL</span>
     <h1>No game files connected</h1>
     <p>Connect an installation in Settings to explore characters, stories and the gallery.</p>
-    <button class="accent" id="emptySettings">${icon('Settings',17)}Open settings</button></div>`
+    <div class="row"><button class="accent" id="emptySettings">${icon('Settings',17)}Open settings</button>
+    <button class="soft" id="emptyConverter">${icon('Repeat',17)}Converter</button></div></div>`
   $('#emptySettings').onclick=$('#settings').onclick
+  $('#emptyConverter').onclick=()=>$('#openConverter').click()
   if(state.first||state.error)configure(state)
   return false
 }

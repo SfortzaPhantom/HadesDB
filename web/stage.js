@@ -78,7 +78,7 @@ export class Stage {
     controls.addEventListener('change',()=>this.dirty=true)
     let last=0
     const draw=now=>{
-      requestAnimationFrame(draw)
+      this.frameRequest=requestAnimationFrame(draw)
       const dt=Math.min(.09,(now-last)/1000)
       last=now
       if (document.hidden || !canvas.clientWidth || this.capturing) return
@@ -93,7 +93,20 @@ export class Stage {
       this.dirty=false
       update()
     }
-    requestAnimationFrame(draw)
+    this.frameRequest=requestAnimationFrame(draw)
+  }
+  dispose(){
+    cancelAnimationFrame(this.frameRequest)
+    this.resize.disconnect()
+    this.controls.dispose()
+    this.clearClip()
+    this.model?.dispose()
+    this.helper?.dispose()
+    this.pad.geometry.dispose()
+    this.pad.material.map.dispose()
+    this.pad.material.dispose()
+    this.renderer.dispose()
+    this.renderer.forceContextLoss()
   }
   setModel(model) {
     this.clearClip()
@@ -116,6 +129,7 @@ export class Stage {
     if(!this.model)return
     this.helper.visible=this.showBones
     const m=this.model
+    if(!m.uniforms)return
     m.uniforms.unlit.value=Number(this.shading==='unlit')
     m.uniforms.exposure.value=this.intensity
     m.uniforms.angleLight.value=this.angle*Math.PI/180
@@ -202,14 +216,17 @@ export class Stage {
     this.dirty=true
   }
   animate(raw, name) {
+    this.playClip(this.model.clipFrom(raw,name))
+  }
+  playClip(clip) {
     this.clearClip()
-    this.duration=raw.duration
-    this.clip=this.model.clipFrom(raw,name)
+    this.duration=clip.duration
+    this.clip=clip
     this.action=this.model.mixer.clipAction(this.clip)
     this.setLoop(this.loop)
     this.action.play()
     this.model.mixer.update(0)
-    this.playing=!!raw.duration
+    this.playing=!!this.duration
     this.dirty=true
   }
   setLoop(flag) {
@@ -235,9 +252,19 @@ export class Stage {
     const p=img.getContext('2d')
     if(!transparent){
       const bg=getComputedStyle(canvas.parentElement)
-      const grad=p.createRadialGradient(img.width/2,img.height*.44,0,img.width/2,img.height*.44,Math.max(img.height,img.width)*.76)
-      grad.addColorStop(0,bg.getPropertyValue('--center').trim())
-      grad.addColorStop(1,bg.getPropertyValue('--edge').trim())
+      const daylight=canvas.parentElement.classList.contains('daylight')
+      const grad=daylight?p.createLinearGradient(0,0,0,img.height):
+        p.createRadialGradient(img.width/2,img.height*.44,0,img.width/2,img.height*.44,Math.max(img.height,img.width)*.76)
+      if(daylight){
+        grad.addColorStop(0,'#acbed0')
+        grad.addColorStop(.69,'#dfe6eb')
+        grad.addColorStop(.76,'#f5f9fa')
+        grad.addColorStop(.87,'#afc2d4')
+        grad.addColorStop(1,'#b5cadf')
+      }else{
+        grad.addColorStop(0,bg.getPropertyValue('--center').trim())
+        grad.addColorStop(1,bg.getPropertyValue('--edge').trim())
+      }
       p.fillStyle=grad;p.fillRect(0,0,img.width,img.height)
     }
     p.drawImage(canvas,0,0)
@@ -276,51 +303,55 @@ export class Stage {
     }
   }
   async glb(clips=this.clip?[this.clip]:[]) {
-    const exporter=new GLTFExporter()
-    // Unity lists the most influential bone first, which is not necessarily the
-    // root. glTF can infer a common ancestor when the optional hint is absent.
-    exporter.register(writer=>({afterParse(){
-      for (const skin of writer.json.skins||[])delete skin.skeleton
-    }}))
-    const hidden=new Set(this.model.meshes.filter(m=>!m.visible).map(m=>m.name))
-    if(hidden.size===this.model.meshes.length)throw Error('Select a visible part first')
-    const animations=clips.map(c=>c.clone())
-    for(const c of animations)c.tracks=c.tracks.filter(t=>!hidden.has(t.name.split('.')[0]))
-    // Bake the viewer's X reflection into the clone and the animation curves.
-    // Skinned nodes can then live at scene level with identity transforms.
-    const root=clone(this.model.root), output=new T.Scene(), skinned=[], geometries=[]
-    const flip=new T.Matrix4().makeScale(-1,1,1)
-    root.scale.x=1
-    output.add(root)
-    root.traverse(n=>{
-      n.position.x*=-1
-      n.quaternion.y*=-1
-      n.quaternion.z*=-1
-      if(!n.isMesh||!n.visible)return
-      const g=n.geometry=n.geometry.clone()
-      geometries.push(g)
-      for(const a of [g.attributes.position,g.attributes.normal,...(g.morphAttributes.position||[])]){
-        for(let i=0;i<a.count;i++)a.setX(i,-a.getX(i))
-      }
-      const indices=g.index.array
-      for(let i=0;i<indices.length;i+=3){
-        const tmp=indices[i];indices[i]=indices[i+2];indices[i+2]=tmp
-      }
-      if(n.isSkinnedMesh){
-        n.skeleton.boneInverses=n.skeleton.boneInverses.map(b=>b.clone().premultiply(flip).multiply(flip))
-        skinned.push(n)
-      }
-    })
-    for(const n of skinned)output.add(n)
-    for(const c of animations)for(const track of c.tracks){
-      const v=track.values
-      if(track.name.endsWith('.position'))for(let i=0;i<v.length;i+=3)v[i]*=-1
-      if(track.name.endsWith('.quaternion'))for(let i=0;i<v.length;i+=4){v[i+1]*=-1;v[i+2]*=-1}
-    }
-    try {
-      const bin=await exporter.parseAsync(output,{binary:true,onlyVisible:true,trs:true,
-        animations:animations.filter(c=>c.tracks.length)})
-      return new Blob([bin],{type:'model/gltf-binary'})
-    } finally {geometries.forEach(g=>g.dispose())}
+    return exportGLB(this.model,clips)
   }
+}
+
+export async function exportGLB(model,clips) {
+  const exporter=new GLTFExporter()
+  // Unity lists the most influential bone first, which is not necessarily the
+  // root. glTF can infer a common ancestor when the optional hint is absent.
+  exporter.register(writer=>({afterParse(){
+    for (const skin of writer.json.skins||[])delete skin.skeleton
+  }}))
+  const hidden=new Set(model.meshes.filter(m=>!m.visible).map(m=>m.name))
+  if(hidden.size===model.meshes.length)throw Error('Select a visible part first')
+  const animations=clips.map(c=>c.clone())
+  for(const c of animations)c.tracks=c.tracks.filter(t=>!hidden.has(t.name.split('.')[0]))
+  // Bake the viewer's X reflection into the clone and the animation curves.
+  // Skinned nodes can then live at scene level with identity transforms.
+  const root=clone(model.root), output=new T.Scene(), skinned=[], geometries=[]
+  const flip=new T.Matrix4().makeScale(-1,1,1)
+  root.scale.x=1
+  output.add(root)
+  root.traverse(n=>{
+    n.position.x*=-1
+    n.quaternion.y*=-1
+    n.quaternion.z*=-1
+    if(!n.isMesh||!n.visible)return
+    const g=n.geometry=n.geometry.clone()
+    geometries.push(g)
+    for(const a of [g.attributes.position,g.attributes.normal,...(g.morphAttributes.position||[])]){
+      for(let i=0;i<a.count;i++)a.setX(i,-a.getX(i))
+    }
+    const indices=g.index.array
+    for(let i=0;i<indices.length;i+=3){
+      const tmp=indices[i];indices[i]=indices[i+2];indices[i+2]=tmp
+    }
+    if(n.isSkinnedMesh){
+      n.skeleton.boneInverses=n.skeleton.boneInverses.map(b=>b.clone().premultiply(flip).multiply(flip))
+      skinned.push(n)
+    }
+  })
+  for(const n of skinned)output.add(n)
+  for(const c of animations)for(const track of c.tracks){
+    const v=track.values
+    if(track.name.endsWith('.position'))for(let i=0;i<v.length;i+=3)v[i]*=-1
+    if(track.name.endsWith('.quaternion'))for(let i=0;i<v.length;i+=4){v[i+1]*=-1;v[i+2]*=-1}
+  }
+  try {
+    const bin=await exporter.parseAsync(output,{binary:true,onlyVisible:true,trs:true,
+      animations:animations.filter(c=>c.tracks.length)})
+    return new Blob([bin],{type:'model/gltf-binary'})
+  } finally {geometries.forEach(g=>g.dispose())}
 }

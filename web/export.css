@@ -1,8 +1,8 @@
 #exportForm fieldset{margin:0;padding:0;border:0;min-width:0}
 #exportForm fieldset>p:first-child{margin-top:0}
 .formats{display:flex;flex-wrap:wrap;gap:7px}
-.formats button{border:1px solid #354354;background:#1e2136;flex:1;padding:11px 9px;border-radius:8px;white-space:nowrap;min-width:70px;font-size:13px}
-.formats button.on{background:#a6bdff1c;color:var(--accent);border-color:#a6bdff9a}
+.formats button{border:1px solid var(--line);background:var(--soft);flex:1;padding:11px 9px;border-radius:8px;white-space:nowrap;min-width:70px;font-size:13px}
+.formats button.on{background:#d0dfed;color:var(--accent);border-color:var(--accent)}
 .settingsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin-block:20px;align-items:end}
 .settingsGrid label:not(.check){display:grid;gap:6px;color:var(--dim);font-size:12px}
 .settingsGrid label.check{min-height:39px}
@@ -10,8 +10,7 @@
 .jobProgress progress{width:100%;margin-top:16px;accent-color:var(--accent)}
 #exportStatus,.jobProgress p{white-space:normal;overflow-wrap:anywhere}
 #exportStatus{color:var(--accent)}
-#renderExport{color:#141a2d}
-@media(max-width:1440px){header #photo span,header #export span{display:none}header #photo,header #export{width:34px;padding:0}}
+#renderExport{color:white}
 #selectTools{flex-wrap:wrap}
 #selectTools select{height:30px;font-size:12px}
 @media(max-width:590px){
@@ -20,5 +19,3 @@
  #exportForm .dlgFoot small{width:100%}
  #renderExport span{display:none}
 }
-@media(max-width:440px){header #renderExport{width:28px}header:has(#renderExport:not([hidden])) #browse{display:none}}
-@media(max-width:355px){header:has(#renderExport:not([hidden])) #global{display:none}}
